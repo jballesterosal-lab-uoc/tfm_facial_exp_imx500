@@ -1,0 +1,17 @@
+2026-11-24 12:51:59,965 INFO : Running version 3.18.2 [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/uni/common/logger.py:179]
+2026-11-24 12:51:59,965 INFO : Converting resultados/prueba_conversion_s160/s160/imx500.onnx [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/uni/common/logger.py:179]
+2026-11-24 12:52:05,710 INFO : Wrote outputs to /tmp/tmp2mv2aoo1/imx500.uni-pytorch.um.pb [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/uni/common/logger.py:179]
+2026-11-24 12:52:05,712 INFO : Converted successfully [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/uni/common/logger.py:179]
+2026-11-24 12:52:07.119 INFO : CODE: [START] Starting SDSPconv
+2026-11-24 12:52:32.784 INFO : ConvFe conversion finished successfully
+2026-11-24 12:52:36.475 INFO : CBE component - DspConvParser has started conversion.
+2026-11-24 12:52:36.742 INFO : Dsp-Dnn-Parser finished successfully !
+2026-11-24 12:52:44.976 INFO : LogicModel generated successfully ! 
+2026-11-24 12:52:44.981 INFO : DspConvParser runs: 8535 [msec]
+2026-11-24 12:52:44.981 INFO : CBE component - DspConvParser finished conversion.
+2026-11-24 12:53:19.120 INFO : Converter Backend successfully completed!
+2026-11-24 12:53:19.121 INFO : Conversion time is 33.89 Seconds
+2026-11-24 12:53:22.792 INFO : packer zip successfully generated under /mnt/e/Estudios/Master UOC/TFM/tfm_facial_imx500/resultados/prueba_conversion_s160/s160/conversion/packerOut.zip
+2026-11-24 12:53:23.832 INFO : CODE: [OUTPUT] Output is in /mnt/e/Estudios/Master UOC/TFM/tfm_facial_imx500/resultados/prueba_conversion_s160/s160/conversion
+
+--- stderr ---
