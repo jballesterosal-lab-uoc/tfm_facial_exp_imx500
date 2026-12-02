@@ -1,0 +1,26 @@
+{
+  "python": "3.12.3",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "cpu_count": 8,
+  "device": "cuda",
+  "cuda": "12.4",
+  "cudnn": 90100,
+  "gpus": [
+    "NVIDIA GeForce RTX 3060"
+  ],
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "torchvision": "0.21.0+cu124",
+    "numpy": "2.5.4",
+    "pillow": "13.0.0",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.9.4"
+  },
+  "git": null,
+  "code_sha256": {
+    "entrenar_fp32.py": "66f2ba19b9c5bd7b905dfb405f25ab47618053e635439560beb406a1c6c03a29",
+    "abaw.py": "6c6894b8b8c1f238ea93d49ffe709c737894c85465cbf00daa26da2631e75a8b",
+    "modelo_facial.py": "52071b688d446744b4091dc840f4533edeb4a7e706c04754af7bcb6eca8b3bc7",
+    "metricas.py": "783869dee5142828d1809b172a488f6b5cbdb6545e90f9483c6dbd3eb8e5080d"
+  }
+}

@@ -1,0 +1,12 @@
+{"train_usable_frames": 474693, "val_eval_frames": 18262, "test_usable_frames": 279749, "train_counts": [149791, 13778, 5696, 7545, 75922, 53525, 26286, 142150], "class_weight_values": [0.7160856084226973, 2.3611018169304354, 3.6721703129252634, 3.19064277748548, 1.0058286121584374, 1.1979245563153242, 1.7094072982534063, 0.7350796055264041], "total_steps": 3713}
+época 01 | pérdida 1.5553 | F1 macro val 0.1386 | exactitud val 0.2804 | 54 s | mejor
+época 02 | pérdida 0.6998 | F1 macro val 0.1882 | exactitud val 0.3544 | 72 s | mejor
+época 03 | pérdida 0.4261 | F1 macro val 0.1952 | exactitud val 0.3899 | 63 s | mejor
+época 04 | pérdida 0.3392 | F1 macro val 0.2023 | exactitud val 0.3859 | 61 s | mejor
+época 05 | pérdida 0.2860 | F1 macro val 0.2202 | exactitud val 0.4485 | 60 s | mejor
+época 06 | pérdida 0.2403 | F1 macro val 0.2166 | exactitud val 0.4332 | 61 s
+época 07 | pérdida 0.2095 | F1 macro val 0.2758 | exactitud val 0.4947 | 86 s | mejor
+época 08 | pérdida 0.1745 | F1 macro val 0.2219 | exactitud val 0.4198 | 77 s
+época 09 | pérdida 0.1616 | F1 macro val 0.2243 | exactitud val 0.4303 | 70 s
+época 10 | pérdida 0.1507 | F1 macro val 0.2280 | exactitud val 0.4393 | 71 s
+Test FP32: F1 macro=0.2412; exactitud=0.4233 (época 7, F1 macro val=0.2758)
