@@ -1,0 +1,179 @@
+--- /home/claude/original/evaluar_test_sensor_piloto.py	2026-11-28 17:48:20.315149841 +0100
++++ evaluar_test_sensor.py	2026-11-28 17:48:51.589797222 +0100
+@@ -1,4 +1,14 @@
+-"""Evalúa los recortes del piloto mediante inyección en el IMX500."""
++"""Evalúa un paquete de tensores mediante inyección en el IMX500 (piloto COCO o modelo facial).
++
++Versión generalizada del evaluador del piloto (validado el 21/11/2026). La inyección
++(`inject_and_wait`) no cambia. Cambios:
++- El paquete puede tener cualquier número de clases y de muestras: las clases, la forma
++  de entrada y las referencias se leen de test.json, no se fijan las del piloto.
++- --continuar reanuda un resultado interrumpido (mismo modelo y mismo paquete).
++- Valores por defecto de las decisiones del 19 y el 21/11: 600 s de espera de arranque
++  y 20 reintentos.
++- El CSV incluye los logits del sensor y las predicciones de todas las referencias.
++"""
+ 
+ import argparse
+ import csv
+@@ -46,16 +56,17 @@
+     dataset = json.loads((folder / "test.json").read_text(encoding="utf-8"))
+     samples = dataset["samples"]
+     labels = dataset["labels"]
+-    if labels != ["bottle", "banana", "book"] or len(samples) != 45:
+-        raise ValueError("El paquete debe contener las tres clases y las 45 imágenes de prueba del piloto")
++    if not labels or not samples:
++        raise ValueError("El paquete no tiene clases o muestras")
++    channels, height, width = dataset["input_shape_chw"]
+     if (
+-        dataset["input_shape_chw"] != [3, 160, 160]
++        channels != 3
+         or dataset["input_format"] != "RGB"
+         or dataset["input_dtype"] != "uint8"
+         or dataset["input_scale"] != 1 / 256
+         or dataset["input_shift"] != 0
+     ):
+-        raise ValueError("El formato de los tensores difiere de la entrada del piloto")
++        raise ValueError("El formato de los tensores difiere de la entrada compilada (RGB uint8, escala 1/256)")
+     if len({sample["image_id"] for sample in samples}) != len(samples):
+         raise ValueError("Hay imágenes de origen repetidas")
+     payloads = []
+@@ -64,11 +75,11 @@
+         if folder.resolve() not in path.parents or file_sha256(path) != sample["tensor_sha256"]:
+             raise ValueError(f"Tensor incorrecto: {sample['tensor_file']}")
+         payload = path.read_bytes()
+-        if len(payload) != 3 * 160 * 160 or sample["expected_index"] not in range(len(labels)):
++        if len(payload) != channels * height * width or sample["expected_index"] not in range(len(labels)):
+             raise ValueError(f"Muestra incompatible: {sample['image_id']}")
+         payloads.append(payload)
+-    if np.bincount([sample["expected_index"] for sample in samples], minlength=3).tolist() != [15, 15, 15]:
+-        raise ValueError("La prueba debe contener 15 imágenes de cada clase")
++    if np.unique([sample["expected_index"] for sample in samples]).size != len(labels):
++        print("AVISO: el paquete no contiene todas las clases", flush=True)
+     return dataset, payloads
+ 
+ 
+@@ -134,8 +145,9 @@
+         raise RuntimeError("Esta versión de Picamera2 carece de las APIs de inyección requeridas. Consulta PRUEBA_SENSOR.md")
+     camera = IMX500(str(args.model), tensor_injection=True)
+     config = camera.config["input_tensor"]
+-    if camera.get_input_size() != (160, 160) or config["dtype"] != "unsigned" or config["input_format"] != "RGB":
+-        raise ValueError("El RPK debe corresponder al piloto RGB de 160 × 160 y entrada uint8")
++    _, height, width = dataset["input_shape_chw"]
++    if camera.get_input_size() != (width, height) or config["dtype"] != "unsigned" or config["input_format"] != "RGB":
++        raise ValueError(f"El RPK debe tener entrada RGB uint8 de {width} × {height}, como el paquete")
+     report["sensor_input_config"] = config
+     try:
+         report["picamera2_version"] = version("picamera2")
+@@ -151,14 +163,19 @@
+         try:
+             # Espera la primera captura para que el firmware esté preparado.
+             picam.capture_metadata(wait=args.startup_timeout)
++            total = len(payloads)
++            done = len(report["samples"])  # > 0 al reanudar con --continuar
+             for index, (sample, payload) in enumerate(zip(dataset["samples"], payloads), start=1):
++                if index <= done:
++                    continue
+                 result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+                 result.update({"image_id": sample["image_id"], "expected_index": sample["expected_index"]})
+                 report["samples"].append(result)
+                 write_report(args.output, report)
+                 expected = dataset["labels"][sample["expected_index"]]
+                 predicted = dataset["labels"][result["predicted_index"]]
+-                print(f"{index:02d}/45 imagen={sample['image_id']} real={expected} predicción={predicted}", flush=True)
++                print(f"{index:0{len(str(total))}d}/{total} imagen={sample['image_id']} real={expected} "
++                      f"predicción={predicted} intentos={result['attempts']}", flush=True)
+         finally:
+             picam.stop()
+ 
+@@ -166,7 +183,7 @@
+ def finish_report(report, dataset):
+     records = report["samples"]
+     if [record["image_id"] for record in records] != [sample["image_id"] for sample in dataset["samples"]]:
+-        raise ValueError("La secuencia de resultados no coincide con las 45 muestras de prueba")
++        raise ValueError("La secuencia de resultados no coincide con las muestras del paquete")
+     expected = [sample["expected_index"] for sample in records]
+     predicted = [sample["predicted_index"] for sample in records]
+     report["metrics"] = classification_metrics(expected, predicted, dataset["labels"])
+@@ -187,6 +204,11 @@
+     dnn = [sample["dnn_ms"] for sample in records if sample["dnn_ms"] is not None]
+     report["dnn_ms_median"] = float(np.median(dnn)) if dnn else None
+     report["dnn_ms_p95"] = float(np.percentile(dnn, 95)) if dnn else None
++    attempts = [sample["attempts"] for sample in records]
++    report["injection"] = {
++        "samples_with_reinjection": int(sum(a > 1 for a in attempts)), "max_attempts": int(max(attempts)),
++        "sum_injection_to_result_s": float(sum(sample["injection_to_result_ms"] for sample in records) / 1000),
++    }
+     report["status"] = "complete"
+ 
+ 
+@@ -196,8 +218,10 @@
+     parser.add_argument("--test", type=Path, default=Path("test"))
+     parser.add_argument("--output", type=Path, default=Path("resultado_sensor.json"))
+     parser.add_argument("--timeout", type=float, default=15, help="Segundos por intento de inyección")
+-    parser.add_argument("--startup-timeout", type=float, default=180)
+-    parser.add_argument("--retries", type=int, default=3)
++    parser.add_argument("--startup-timeout", type=float, default=600, help="Decisión del 19/11/2026")
++    parser.add_argument("--retries", type=int, default=20, help="Decisión del 21/11/2026 para ejecuciones largas")
++    parser.add_argument("--continuar", action="store_true",
++                        help="Reanuda --output si quedó a medias con el mismo modelo y el mismo paquete")
+     args = parser.parse_args()
+     if min(args.timeout, args.startup_timeout) <= 0 or args.retries < 1:
+         parser.error("Los tiempos y el número de intentos deben ser positivos")
+@@ -205,15 +229,28 @@
+         parser.error(f"No existe {args.model}")
+     dataset, payloads = load_test(args.test)
+     args.output.parent.mkdir(parents=True, exist_ok=True)
+-    # Reserva un resultado nuevo para conservar las pruebas anteriores.
+-    with args.output.open("x", encoding="utf-8"):
+-        pass
+-    report = {
+-        "status": "in_progress", "created_utc": datetime.now(timezone.utc).isoformat(),
+-        "model_sha256": file_sha256(args.model), "test_sha256": file_sha256(args.test / "test.json"),
+-        "model": str(args.model), "python": platform.python_version(), "platform": platform.platform(),
+-        "labels": dataset["labels"], "expected_sample_count": len(payloads), "samples": [],
+-    }
++    model_sha256, test_sha256 = file_sha256(args.model), file_sha256(args.test / "test.json")
++    if args.continuar and args.output.exists():
++        report = json.loads(args.output.read_text(encoding="utf-8"))
++        if report.get("status") == "complete":
++            parser.error(f"{args.output} ya está completo")
++        if (report["model_sha256"], report["test_sha256"]) != (model_sha256, test_sha256):
++            parser.error("El resultado a reanudar se obtuvo con otro modelo u otro paquete")
++        report["status"] = "in_progress"
++        report.pop("error", None)
++        report.setdefault("resumed_utc", []).append(datetime.now(timezone.utc).isoformat())
++        print(f"Reanudando tras {len(report['samples'])} muestras", flush=True)
++    else:
++        # Reserva un resultado nuevo para conservar las pruebas anteriores.
++        with args.output.open("x", encoding="utf-8"):
++            pass
++        report = {
++            "status": "in_progress", "created_utc": datetime.now(timezone.utc).isoformat(),
++            "model_sha256": model_sha256, "test_sha256": test_sha256,
++            "model": str(args.model), "python": platform.python_version(), "platform": platform.platform(),
++            "labels": dataset["labels"], "expected_sample_count": len(payloads), "samples": [],
++            "startup_timeout_s": args.startup_timeout, "retries": args.retries, "timeout_s": args.timeout,
++        }
+     write_report(args.output, report)
+     try:
+         evaluate(args, dataset, payloads, report)
+@@ -226,11 +263,15 @@
+     write_report(args.output, report)
+     with args.output.with_suffix(".csv").open("w", encoding="utf-8", newline="") as file:
+         writer = csv.writer(file)
+-        writer.writerow(["image_id", "expected", "sensor", "fp32", "onnx", "onnx_injected_input", "dnn_ms"])
++        backends = list(dataset["reference_metrics"])
++        class_count = len(dataset["labels"])
++        writer.writerow(["image_id", "expected", "sensor", *backends, "dnn_ms", "attempts",
++                         *(f"logit_{i}" for i in range(class_count))])
+         for sample, result in zip(dataset["samples"], report["samples"]):
+             indices = [sample["expected_index"], result["predicted_index"]]
+-            indices.extend(sample[name]["predicted_index"] for name in ("fp32", "onnx", "onnx_injected_input"))
+-            writer.writerow([sample["image_id"], *(dataset["labels"][i] for i in indices), result["dnn_ms"]])
++            indices.extend(sample[name]["predicted_index"] for name in backends)
++            writer.writerow([sample["image_id"], *(dataset["labels"][i] for i in indices), result["dnn_ms"],
++                             result["attempts"], *result["logits"]])
+     print(json.dumps({key: value for key, value in report.items() if key not in ("samples", "sensor_input_config")}, indent=2))
+ 
+ 
