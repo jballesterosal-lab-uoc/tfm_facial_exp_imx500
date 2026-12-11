@@ -1,0 +1,127 @@
+{
+  "ejecuciones": {
+    "mp_w50_s42": {
+      "variante": "mp_w50",
+      "semilla_calib": 42,
+      "metodo": "ptq",
+      "act": "MSE",
+      "pesos": "MSE",
+      "mp": 0.5,
+      "descripcion": "Precisión mixta de pesos, 50 % de W8",
+      "config_cuantizacion": {
+        "act": "MSE",
+        "pesos": "MSE",
+        "z_threshold": 16.0
+      },
+      "ru_max_bytes_pesos": 2200000.0,
+      "objetivo_bytes_pesos": 1100000.0,
+      "segundos_cuantizacion": 280.2,
+      "mct": {
+        "final_resource_utilization": {
+          "weights_memory": 1097984.0,
+          "activation_memory": Infinity,
+          "total_memory": Infinity,
+          "bops": Infinity
+        },
+        "mixed_precision_cfg": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1
+        ]
+      },
+      "onnx_bytes": 9032588,
+      "onnx_sha256": "805163ecca31739d15bac3522860d9fd25d1f9abdee6d557f3b2d5c250aa618e",
+      "f1_val": 0.23158971985802645,
+      "f1_test": 0.21301913084928883,
+      "vs_fp32_test": {
+        "concordancia": 0.8585,
+        "n_discrepancias": 283,
+        "ref_bien_var_mal": 80,
+        "ref_mal_var_bien": 64
+      },
+      "onnx_vs_torch": {
+        "n": 256,
+        "concordancia_pred": 0.98046875,
+        "max_abs_dif_logits": 0.75
+      },
+      "conversor": {
+        "comando": "imxconv-pt -i resultados/ptq/prueba2_mp_w50_mobilenetv2_s42/mp_w50_s42/modelo.onnx -o resultados/ptq/prueba2_mp_w50_mobilenetv2_s42/mp_w50_s42/conversor",
+        "codigo_salida": 0,
+        "segundos": 71.4,
+        "archivos": [
+          "conversor/dnnParams.xml",
+          "conversor/modelo.pbtxt",
+          "conversor/modelo_MemoryReport.json",
+          "conversor/packerOut.zip"
+        ]
+      },
+      "estado": "ok",
+      "bytes_pesos_teoricos": 1097984.0
+    }
+  },
+  "checkpoint_sha256": "58f9672e38d3adda8f70fce4d8951a9a8313fa37319a1157672b923118af6a4b",
+  "tpc_via": "edgemdt_tpc",
+  "tpc_bits": {
+    "bits_pesos": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "bits_activaciones": [
+      8,
+      16
+    ]
+  }
+}

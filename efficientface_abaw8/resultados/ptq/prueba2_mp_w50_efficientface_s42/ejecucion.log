@@ -1,0 +1,158 @@
+=== efficientface_s42 -> resultados/ptq/prueba2_mp_w50_efficientface_s42 (2026-12-09T16:48:17+01:00) · GPTQ_SLA=1
+GPTQ: use_hessian_sample_attention=True · GPTQHessianScoresConfig(per_sample=True, hessians_num_samples=None, norm_scores=False, log_norm=False, scale_log_norm=False, hessian_batch_size=32)
+Modelo: efficientface (1,276,318 parámetros), época 10, semilla 42
+{"entrenamiento": [474693, 210], "validacion": [2000, 31], "test": [2000, 69]}
+FP32 val: F1 macro 0.1843 · exactitud 0.3560 · n=2000
+FP32 test: F1 macro 0.2358 · exactitud 0.3520 · n=2000
+AVISO: --limite-fotogramas activo; se omite la comprobación FP32. Solo sirve para probar la cadena.
+TPC 4.0 (edgemdt_tpc): {'bits_pesos': [2, 4, 8, 16, 32], 'bits_activaciones': [8, 16]}
+
+=== mp_w50_s42: Precisión mixta de pesos, 50 % de W8 ===
+WARNING:Model Compression Toolkit:OperatorSetNames.DEPTHWISE_CONV is not in model.
+WARNING:Model Compression Toolkit:OperatorSetNames.DEPTHWISE_CONV is not in model.
+Statistics Collection: 0it [00:00, ?it/s]Statistics Collection: 1it [00:02,  2.36s/it]Statistics Collection: 2it [00:04,  2.44s/it]Statistics Collection: 3it [00:07,  2.41s/it]Statistics Collection: 4it [00:09,  2.38s/it]Statistics Collection: 5it [00:12,  2.42s/it]Statistics Collection: 6it [00:14,  2.40s/it]Statistics Collection: 7it [00:16,  2.37s/it]Statistics Collection: 8it [00:19,  2.39s/it]Statistics Collection: 9it [00:21,  2.38s/it]Statistics Collection: 10it [00:23,  2.37s/it]Statistics Collection: 11it [00:26,  2.37s/it]Statistics Collection: 12it [00:28,  2.37s/it]Statistics Collection: 13it [00:30,  2.36s/it]Statistics Collection: 14it [00:33,  2.36s/it]Statistics Collection: 15it [00:35,  2.38s/it]Statistics Collection: 16it [00:38,  2.37s/it]Statistics Collection: 17it [00:40,  2.38s/it]Statistics Collection: 18it [00:42,  2.41s/it]Statistics Collection: 19it [00:45,  2.38s/it]Statistics Collection: 20it [00:47,  2.37s/it]Statistics Collection: 21it [00:49,  2.36s/it]Statistics Collection: 22it [00:52,  2.36s/it]Statistics Collection: 23it [00:54,  2.37s/it]Statistics Collection: 24it [00:57,  2.35s/it]Statistics Collection: 25it [00:59,  2.36s/it]Statistics Collection: 26it [01:01,  2.37s/it]Statistics Collection: 27it [01:04,  2.36s/it]Statistics Collection: 28it [01:06,  2.34s/it]Statistics Collection: 29it [01:08,  2.29s/it]Statistics Collection: 30it [01:10,  2.29s/it]Statistics Collection: 31it [01:13,  2.31s/it]Statistics Collection: 32it [01:15,  2.27s/it]Statistics Collection: 32it [01:15,  2.36s/it]
+Calculating quantization parameters:   0%|          | 0/260 [00:00<?, ?it/s]Calculating quantization parameters:  17%|█▋        | 44/260 [00:00<00:01, 129.88it/s]Calculating quantization parameters:  22%|██▏       | 57/260 [00:00<00:02, 98.03it/s] Calculating quantization parameters:  33%|███▎      | 86/260 [00:00<00:01, 143.44it/s]Calculating quantization parameters:  55%|█████▌    | 144/260 [00:00<00:00, 254.33it/s]Calculating quantization parameters:  73%|███████▎  | 189/260 [00:00<00:00, 304.25it/s]Calculating quantization parameters:  87%|████████▋ | 227/260 [00:05<00:01, 23.77it/s] Calculating quantization parameters:  97%|█████████▋| 252/260 [00:11<00:00, 11.55it/s]Calculating quantization parameters: 100%|██████████| 260/260 [00:20<00:00, 12.90it/s]
+0it [00:00, ?it/s]1it [00:01,  1.39s/it]2it [00:02,  1.24s/it]3it [00:03,  1.17s/it]4it [00:04,  1.20s/it]5it [00:06,  1.20s/it]6it [00:07,  1.15s/it]7it [00:08,  1.12s/it]8it [00:09,  1.10s/it]9it [00:10,  1.13s/it]10it [00:11,  1.12s/it]11it [00:12,  1.11s/it]12it [00:13,  1.17s/it]13it [00:15,  1.33s/it]14it [00:16,  1.30s/it]15it [00:18,  1.30s/it]16it [00:19,  1.29s/it]17it [00:20,  1.27s/it]18it [00:21,  1.21s/it]19it [00:22,  1.17s/it]20it [00:23,  1.16s/it]21it [00:25,  1.17s/it]22it [00:26,  1.16s/it]23it [00:27,  1.12s/it]24it [00:28,  1.12s/it]25it [00:29,  1.16s/it]26it [00:30,  1.13s/it]27it [00:31,  1.13s/it]28it [00:33,  1.16s/it]29it [00:34,  1.13s/it]30it [00:35,  1.12s/it]31it [00:36,  1.10s/it]32it [00:37,  1.13s/it]33it [00:38,  1.19s/it]34it [00:39,  1.17s/it]35it [00:41,  1.14s/it]36it [00:42,  1.11s/it]37it [00:43,  1.13s/it]38it [00:44,  1.13s/it]39it [00:45,  1.11s/it]40it [00:46,  1.13s/it]41it [00:47,  1.16s/it]42it [00:49,  1.18s/it]43it [00:50,  1.15s/it]44it [00:51,  1.13s/it]45it [00:52,  1.12s/it]46it [00:53,  1.15s/it]47it [00:54,  1.12s/it]48it [00:55,  1.11s/it]49it [00:56,  1.13s/it]50it [00:58,  1.15s/it]51it [00:59,  1.12s/it]52it [01:00,  1.13s/it]53it [01:01,  1.15s/it]54it [01:02,  1.13s/it]55it [01:03,  1.12s/it]56it [01:04,  1.14s/it]57it [01:06,  1.16s/it]58it [01:07,  1.12s/it]59it [01:08,  1.10s/it]60it [01:09,  1.08s/it]61it [01:10,  1.09s/it]62it [01:11,  1.13s/it]63it [01:12,  1.15s/it]64it [01:13,  1.12s/it]65it [01:14,  1.12s/it]66it [01:16,  1.14s/it]67it [01:17,  1.16s/it]68it [01:18,  1.12s/it]69it [01:19,  1.11s/it]70it [01:20,  1.12s/it]71it [01:21,  1.15s/it]71it [01:21,  1.15s/it]
+Welcome to the CBC MILP Solver 
+Version: 2.10.3 
+Build Date: Dec 15 2019 
+
+command line - /home/jorgeba/venvs/imx/lib/python3.12/site-packages/pulp/apis/../solverdir/cbc/linux/i64/cbc /tmp/7fe7a9e9bc5f40df9b8ca00a390df7a9-pulp.mps -sec 60 -timeMode elapsed -solve -printingOptions all -solution /tmp/7fe7a9e9bc5f40df9b8ca00a390df7a9-pulp.sol (default strategy 1)
+At line 2 NAME          MODEL
+At line 3 ROWS
+At line 148 COLUMNS
+At line 1285 RHS
+At line 1429 BOUNDS
+At line 1643 ENDATA
+Problem MODEL has 143 rows, 284 columns and 639 elements
+Coin0008I MODEL read with 0 errors
+seconds was changed from 1e+100 to 60
+Option for timeMode changed from cpu to elapsed
+Continuous objective value is 0.0659345 - 0.00 seconds
+Cgl0004I processed model has 71 rows, 211 columns (211 integer (211 of which binary)) and 351 elements
+Cbc0038I Initial state - 2 integers unsatisfied sum - 0.842449
+Cbc0038I Pass   1: suminf.    0.14041 (2) obj. 0.0862319 iterations 9
+Cbc0038I Solution found of 0.372912
+Cbc0038I Before mini branch and bound, 207 integers at bound fixed and 0 continuous
+Cbc0038I Full problem 71 rows 211 columns, reduced to 1 rows 2 columns
+Cbc0038I Mini branch and bound improved solution from 0.372912 to 0.0677872 (0.00 seconds)
+Cbc0038I Round again with cutoff of 0.0675929
+Cbc0038I Reduced cost fixing fixed 111 variables on major pass 2
+Cbc0038I Pass   2: suminf.    0.42122 (2) obj. 0.0661396 iterations 3
+Cbc0038I Pass   3: suminf.    0.81528 (2) obj. 0.0675929 iterations 10
+Cbc0038I Pass   4: suminf.    1.26757 (4) obj. 0.0675929 iterations 16
+Cbc0038I Pass   5: suminf.    0.97591 (4) obj. 0.0675929 iterations 4
+Cbc0038I Pass   6: suminf.    0.49491 (2) obj. 0.0675929 iterations 4
+Cbc0038I Pass   7: suminf.    0.26605 (2) obj. 0.0661652 iterations 2
+Cbc0038I Pass   8: suminf.    0.65317 (2) obj. 0.0675929 iterations 1
+Cbc0038I Pass   9: suminf.    1.19959 (4) obj. 0.0675929 iterations 6
+Cbc0038I Pass  10: suminf.    0.75066 (2) obj. 0.0675929 iterations 4
+Cbc0038I Pass  11: suminf.    0.88964 (2) obj. 0.0670804 iterations 2
+Cbc0038I Pass  12: suminf.    0.56970 (4) obj. 0.0675929 iterations 7
+Cbc0038I Pass  13: suminf.    0.16846 (2) obj. 0.0675929 iterations 4
+Cbc0038I Pass  14: suminf.    0.80001 (2) obj. 0.0671928 iterations 3
+Cbc0038I Pass  15: suminf.    0.90851 (2) obj. 0.0675929 iterations 2
+Cbc0038I Pass  16: suminf.    0.79239 (4) obj. 0.0675929 iterations 9
+Cbc0038I Pass  17: suminf.    0.19531 (2) obj. 0.0675929 iterations 3
+Cbc0038I Pass  18: suminf.    0.88154 (4) obj. 0.0675929 iterations 2
+Cbc0038I Pass  19: suminf.    0.03585 (2) obj. 0.0675929 iterations 2
+Cbc0038I Pass  20: suminf.    0.03585 (2) obj. 0.0675929 iterations 0
+Cbc0038I Pass  21: suminf.    0.64883 (4) obj. 0.0675929 iterations 5
+Cbc0038I Pass  22: suminf.    0.64883 (4) obj. 0.0675929 iterations 0
+Cbc0038I Pass  23: suminf.    0.12734 (2) obj. 0.0666355 iterations 2
+Cbc0038I Pass  24: suminf.    0.38695 (2) obj. 0.0675929 iterations 1
+Cbc0038I Pass  25: suminf.    1.23772 (4) obj. 0.0675929 iterations 6
+Cbc0038I Pass  26: suminf.    1.03525 (4) obj. 0.0675929 iterations 1
+Cbc0038I Pass  27: suminf.    0.80054 (2) obj. 0.0672936 iterations 2
+Cbc0038I Pass  28: suminf.    0.88169 (2) obj. 0.0675929 iterations 1
+Cbc0038I Pass  29: suminf.    0.65134 (2) obj. 0.0665068 iterations 6
+Cbc0038I Pass  30: suminf.    0.05054 (2) obj. 0.0664558 iterations 1
+Cbc0038I Pass  31: suminf.    0.35887 (2) obj. 0.0675929 iterations 1
+Cbc0038I Rounding solution of 0.0669983 is better than previous of 0.0677872
+
+Cbc0038I Before mini branch and bound, 176 integers at bound fixed and 0 continuous
+Cbc0038I Full problem 71 rows 211 columns, reduced to 2 rows 17 columns
+Cbc0038I Mini branch and bound improved solution from 0.0669983 to 0.0663525 (0.01 seconds)
+Cbc0038I Round again with cutoff of 0.0662609
+Cbc0038I Reduced cost fixing fixed 130 variables on major pass 3
+Cbc0038I Pass  31: suminf.    0.84245 (2) obj. 0.0659345 iterations 26
+Cbc0038I Pass  32: suminf.    0.95363 (2) obj. 0.0662609 iterations 9
+Cbc0038I Pass  33: suminf.    0.46874 (2) obj. 0.0662609 iterations 2
+Cbc0038I Pass  34: suminf.    0.40800 (2) obj. 0.0661637 iterations 1
+Cbc0038I Pass  35: suminf.    0.46874 (2) obj. 0.0662609 iterations 1
+Cbc0038I Pass  36: suminf.    0.15292 (4) obj. 0.0662609 iterations 3
+Cbc0038I Pass  37: suminf.    0.03210 (2) obj. 0.0662484 iterations 1
+Cbc0038I Pass  38: suminf.    0.03993 (2) obj. 0.0662609 iterations 1
+Cbc0038I Pass  39: suminf.    0.14360 (4) obj. 0.0662609 iterations 4
+Cbc0038I Pass  40: suminf.    0.14360 (4) obj. 0.0662609 iterations 0
+Cbc0038I Pass  41: suminf.    0.72813 (2) obj. 0.0662609 iterations 2
+Cbc0038I Pass  42: suminf.    0.59765 (2) obj. 0.066052 iterations 1
+Cbc0038I Pass  43: suminf.    0.25520 (2) obj. 0.0662519 iterations 4
+Cbc0038I Pass  44: suminf.    0.25520 (2) obj. 0.0662519 iterations 0
+Cbc0038I Pass  45: suminf.    0.26084 (2) obj. 0.0662609 iterations 1
+Cbc0038I Pass  46: suminf.    1.01251 (4) obj. 0.0662609 iterations 3
+Cbc0038I Pass  47: suminf.    1.01251 (4) obj. 0.0662609 iterations 0
+Cbc0038I Pass  48: suminf.    0.57909 (2) obj. 0.0662609 iterations 2
+Cbc0038I Pass  49: suminf.    0.50000 (2) obj. 0.0661343 iterations 1
+Cbc0038I Pass  50: suminf.    1.10518 (4) obj. 0.0662609 iterations 5
+Cbc0038I Pass  51: suminf.    1.06144 (4) obj. 0.0662609 iterations 1
+Cbc0038I Pass  52: suminf.    0.24968 (2) obj. 0.0662609 iterations 2
+Cbc0038I Pass  53: suminf.    0.18728 (2) obj. 0.066161 iterations 1
+Cbc0038I Pass  54: suminf.    0.18624 (2) obj. 0.0661729 iterations 2
+Cbc0038I Pass  55: suminf.    0.18624 (2) obj. 0.0661729 iterations 0
+Cbc0038I Pass  56: suminf.    0.24120 (2) obj. 0.0662609 iterations 1
+Cbc0038I Pass  57: suminf.    0.42358 (4) obj. 0.0662609 iterations 3
+Cbc0038I Pass  58: suminf.    0.06659 (2) obj. 0.0662118 iterations 1
+Cbc0038I Pass  59: suminf.    0.09724 (2) obj. 0.0662609 iterations 1
+Cbc0038I Pass  60: suminf.    0.39384 (4) obj. 0.0662609 iterations 4
+Cbc0038I No solution found this major pass
+Cbc0038I Before mini branch and bound, 189 integers at bound fixed and 0 continuous
+Cbc0038I Full problem 71 rows 211 columns, reduced to 1 rows 11 columns
+Cbc0038I Mini branch and bound did not improve solution (0.01 seconds)
+Cbc0038I After 0.01 seconds - Feasibility pump exiting with objective of 0.0663525 - took 0.00 seconds
+Cbc0012I Integer solution of 0.066352473 found by feasibility pump after 0 iterations and 0 nodes (0.01 seconds)
+Cbc0038I Full problem 71 rows 211 columns, reduced to 1 rows 5 columns
+Cbc0031I 6 added rows had average density of 8.6666667
+Cbc0013I At root node, 6 cuts changed objective from 0.065934485 to 0.066324397 in 10 passes
+Cbc0014I Cut generator 0 (Probing) - 12 row cuts average 2.0 elements, 3 column cuts (3 active)  in 0.000 seconds - new frequency is 1
+Cbc0014I Cut generator 1 (Gomory) - 7 row cuts average 8.6 elements, 0 column cuts (0 active)  in 0.000 seconds - new frequency is 1
+Cbc0014I Cut generator 2 (Knapsack) - 18 row cuts average 5.2 elements, 0 column cuts (0 active)  in 0.001 seconds - new frequency is 1
+Cbc0014I Cut generator 3 (Clique) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.000 seconds - new frequency is -100
+Cbc0014I Cut generator 4 (MixedIntegerRounding2) - 12 row cuts average 9.8 elements, 0 column cuts (0 active)  in 0.000 seconds - new frequency is 1
+Cbc0014I Cut generator 5 (FlowCover) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.000 seconds - new frequency is -100
+Cbc0014I Cut generator 6 (TwoMirCuts) - 40 row cuts average 11.0 elements, 0 column cuts (0 active)  in 0.000 seconds - new frequency is 1
+Cbc0010I After 0 nodes, 1 on tree, 0.066352473 best solution, best possible 0.066324397 (0.02 seconds)
+Cbc0001I Search completed - best objective 0.06635247331155478, took 46 iterations and 2 nodes (0.02 seconds)
+Cbc0032I Strong branching done 28 times (86 iterations), fathomed 0 nodes and fixed 0 variables
+Cbc0035I Maximum depth 0, 131 variables fixed on reduced cost
+Cuts at root node changed objective from 0.0659345 to 0.0663244
+Probing was tried 12 times and created 20 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Gomory was tried 10 times and created 7 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Knapsack was tried 10 times and created 18 cuts of which 0 were active after adding rounds of cuts (0.001 seconds)
+Clique was tried 10 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+MixedIntegerRounding2 was tried 10 times and created 12 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+FlowCover was tried 10 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+TwoMirCuts was tried 10 times and created 40 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+ZeroHalf was tried 1 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+
+Result - Optimal solution found
+
+Objective value:                0.06635247
+Enumerated nodes:               2
+Total iterations:               46
+Time (CPU seconds):             0.01
+Time (Wallclock seconds):       0.02
+
+Option for printingOptions changed from normal to all
+Total time (CPU seconds):       0.01   (Wallclock seconds):       0.02
+
+/home/jorgeba/venvs/imx/lib/python3.12/site-packages/mct_quantizers/pytorch/quantizers/weights_inferable_quantizers/weights_symmetric_inferable_quantizer.py:52: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  threshold = torch.tensor(threshold, dtype=torch.float32).to(get_working_device())
+mp_w50_s42 val: F1 macro 0.1743 · exactitud 0.3200
+mp_w50_s42 test: F1 macro 0.1874 · exactitud 0.2725
+
+Terminado. Resultados en resultados/ptq/prueba2_mp_w50_efficientface_s42
+
+real	6m58.002s
+user	13m16.799s
+sys	1m21.045s

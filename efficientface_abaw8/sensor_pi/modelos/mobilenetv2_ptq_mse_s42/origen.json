@@ -1,0 +1,36 @@
+{
+  "ejecucion_ptq": "resultados/ptq/mobilenetv2_s42_e10",
+  "variante": "ptq_mse_s42",
+  "ejecucion_fp32": "../tfm_facial_imx500/resultados/fp32_propio_s42_20261126_002117",
+  "checkpoint_sha256": "58f9672e38d3adda8f70fce4d8951a9a8313fa37319a1157672b923118af6a4b",
+  "packerOut_sha256": "5f080798b78ea09696d80588dfe560cd2c27d856edcefaec75c4055ed3c6daf1",
+  "onnx_sha256": "acb7a749cf26ef2282522d41f4193359cfd0495abe17be7423d3385675573239",
+  "conversor": 0,
+  "bits": {
+    "parametros_por_bits": {
+      "8": 2200000
+    },
+    "activaciones_por_bits": {
+      "8": 65
+    },
+    "parametros_no_cuantizados": 17064,
+    "bytes_pesos_teoricos": 2200000.0
+  },
+  "memoria": {
+    "Memory Usage": "3.11MB",
+    "Total Memory Available On Chip": "8.00MB",
+    "Fit In Chip": true,
+    "Runtime Memory Physical Size": "841.09KB"
+  },
+  "f1_test_completo_pc": 0.21366440414443177,
+  "etiquetas": [
+    "Neutral",
+    "Anger",
+    "Disgust",
+    "Fear",
+    "Happiness",
+    "Sadness",
+    "Surprise",
+    "Other"
+  ]
+}

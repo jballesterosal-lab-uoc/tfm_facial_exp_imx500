@@ -1,0 +1,141 @@
+{
+  "partitions": "../tfm_facial_imx500/datos_abaw_v2/particiones.json",
+  "expr_root": "../datasets/ABAW_8th/8th_ABAW_Annotations/8th_ABAW_Annotations/EXPR_Recognition_Challenge",
+  "expr_train": null,
+  "expr_val": null,
+  "images": [
+    "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned",
+    "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned_new_50_vids"
+  ],
+  "run": "resultados/fp32_efficientface_s43",
+  "seed": 43,
+  "input_size": 160,
+  "init": "imagenet",
+  "init_weights": null,
+  "normalization": "imagenet",
+  "epochs": 10,
+  "freeze_epochs": 1,
+  "warmup_epochs": 1.0,
+  "batch_size": 128,
+  "lr_head": 0.001,
+  "lr_backbone": 0.0002,
+  "weight_decay": 0.01,
+  "train_stride": 10,
+  "val_stride": 5,
+  "test_stride": 1,
+  "class_weights": "sqrt",
+  "patience": 0,
+  "workers": 6,
+  "threads": 2,
+  "device": "cuda",
+  "amp": true,
+  "resume": false,
+  "labels": [
+    "Neutral",
+    "Anger",
+    "Disgust",
+    "Fear",
+    "Happiness",
+    "Sadness",
+    "Surprise",
+    "Other"
+  ],
+  "partitions_sha256": "78707d5d2527e3bb93554359f54c9fc3c10d2181594f38a1230cce1fdf4eb0cc",
+  "partition_seed": 42,
+  "frame_offset": 1,
+  "input_scale": 0.00390625,
+  "architecture": "EfficientFace",
+  "efficientface_upstream_commit": "8d195375fb6afe98e6e1e27f06ec6cc71eedfd18",
+  "pretrained": "torchvision ShuffleNet_V2_X1_0_Weights.IMAGENET1K_V1 (https://download.pytorch.org/models/shufflenetv2_x1-5666bf0f80.pth)",
+  "init_report": {
+    "init": "imagenet",
+    "source": "torchvision ShuffleNet_V2_X1_0_Weights.IMAGENET1K_V1 (https://download.pytorch.org/models/shufflenetv2_x1-5666bf0f80.pth)",
+    "source_sha256": "5666bf0f80d1e7f8fb61f6a65742b9c27c37f3208c1f087cdcd7c1ec1aa8b848",
+    "new_modules": [
+      "local",
+      "modulator",
+      "fc"
+    ],
+    "loaded": 268,
+    "reshaped": [],
+    "partial": [
+      "conv1.0.weight: [24, 3, 3, 3] -> [29, 3, 3, 3]",
+      "conv1.1.weight: [24] -> [29]",
+      "conv1.1.bias: [24] -> [29]",
+      "conv1.1.running_mean: [24] -> [29]",
+      "conv1.1.running_var: [24] -> [29]",
+      "stage2.0.branch1.0.weight: [24, 1, 3, 3] -> [29, 1, 3, 3]",
+      "stage2.0.branch1.1.weight: [24] -> [29]",
+      "stage2.0.branch1.1.bias: [24] -> [29]",
+      "stage2.0.branch1.1.running_mean: [24] -> [29]",
+      "stage2.0.branch1.1.running_var: [24] -> [29]",
+      "stage2.0.branch1.2.weight: [58, 24, 1, 1] -> [58, 29, 1, 1]",
+      "stage2.0.branch2.0.weight: [58, 24, 1, 1] -> [58, 29, 1, 1]"
+    ],
+    "skipped": [
+      "fc.weight",
+      "fc.bias"
+    ]
+  },
+  "fold_normalization": true,
+  "normalization_values": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "parameters": 1276318,
+  "pretrained_modules": [
+    "conv1",
+    "stage2",
+    "stage3",
+    "stage4",
+    "conv5"
+  ],
+  "amp_effective": true,
+  "train_usable_frames": 474693,
+  "train_counts": [
+    149791,
+    13778,
+    5696,
+    7545,
+    75922,
+    53525,
+    26286,
+    142150
+  ],
+  "class_weight_values": [
+    0.7160856084226973,
+    2.3611018169304354,
+    3.6721703129252634,
+    3.19064277748548,
+    1.0058286121584374,
+    1.1979245563153242,
+    1.7094072982534063,
+    0.7350796055264041
+  ],
+  "val_usable_frames": 91438,
+  "val_eval_frames": 18262,
+  "test_usable_frames": 279749,
+  "steps_per_epoch": {
+    "1": 371,
+    "2": 371,
+    "3": 372,
+    "4": 371,
+    "5": 371,
+    "6": 372,
+    "7": 371,
+    "8": 372,
+    "9": 372,
+    "10": 371
+  },
+  "total_steps": 3714,
+  "warmup_steps": 371,
+  "epochs_dropping_single_sample_batch": []
+}

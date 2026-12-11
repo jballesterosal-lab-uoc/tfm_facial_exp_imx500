@@ -1,0 +1,352 @@
+--- tfm_facial_imx500/entrenar_fp32.py
++++ efficientface_abaw8/entrenar_fp32_efficientface.py
+@@ -1,4 +1,17 @@
+-"""Línea base FP32: MobileNetV2 (IMAGENET1K_V1) para EXPR de ABAW 8th (configuración básica).
++"""Línea base FP32 con EfficientFace para EXPR de ABAW 8th (configuración básica).
++
++Derivado de entrenar_fp32.py de tfm_facial_imx500 (línea base MobileNetV2, SHA-256 66f2ba19…).
++Datos, particiones, preprocesado, muestreo, pérdida, optimizador, programa de la tasa, selección del
++modelo y salidas son los mismos; solo cambia el modelo. Diferencias:
++- Modelo: EfficientFace (modelo_efficientface.py) con pesos iniciales según --init: "imagenet"
++  (ShuffleNetV2 1.0x de TorchVision, por defecto), "efficientface" (checkpoint de los autores) o
++  "scratch". La normalización de esos pesos se pliega en conv1 como en la línea base.
++- Grupos de parámetros: --lr-head para los módulos sin pesos previos (con "imagenet": rama local,
++  modulador y cabeza) y --lr-backbone para el tronco preentrenado. --freeze-epochs congela el tronco.
++- La BatchNorm de la atención de canal actúa sobre [N, C, 1, 1] y falla en entrenamiento si un lote
++  tiene una sola muestra: solo en ese caso se descarta el último lote de la época.
++- Valores por defecto = argumentos de la ejecución de referencia de la línea base (10 épocas,
++  pesos sqrt, sin parada temprana).
+ 
+ - Particiones: las de particiones.json (preparar_abaw.py). Antes de entrenar se comprueban las
+   huellas SHA-256 de las anotaciones y los fotogramas útiles de cada vídeo.
+@@ -10,10 +23,11 @@
+ - Test: validación oficial, todos los fotogramas útiles, inferencia en FP32. Se guardan métricas por
+   clase, matriz de confusión y logits por fotograma para compararlos después con PTQ y el sensor.
+ 
+-Ejemplo:
+-    python entrenar_fp32.py --partitions datos_abaw/particiones.json \
+-        --expr-root /mnt/datasets/ABAW_8th/.../EXPR_Recognition_Challenge \
+-        --images /mnt/datasets/ABAW_8th/.../cropped_aligned --run resultados/fp32_s42 --seed 42
++Ejemplo (el comando completo está en README.md):
++    python entrenar_fp32_efficientface.py --partitions ../tfm_facial_imx500/datos_abaw_v2/particiones.json \
++        --expr-root ../datasets/ABAW_8th/.../EXPR_Recognition_Challenge \
++        --images <recortes>/cropped_aligned <recortes>/cropped_aligned_new_50_vids \
++        --run resultados/fp32_efficientface_s42 --seed 42
+ """
+ 
+ import os
+@@ -40,12 +54,16 @@
+ 
+ from abaw import build_frame_index, find_expr_dirs, read_expr_dir, temporal_subset, video_group
+ from metricas import classification_metrics, file_sha256, utf8_console, write_report
+-from modelo_facial import (INPUT_SCALE, build_model, eval_transform, fold_input_normalization, load_rgb,
+-                           train_transform)
+-
+-CODE_FILES = ("entrenar_fp32.py", "abaw.py", "modelo_facial.py", "metricas.py")
+-# Argumentos que pueden cambiar al reanudar sin alterar el experimento.
+-RESUME_FREE = {"resume", "run", "expr_root", "expr_train", "expr_val", "images"}
++from modelo_efficientface import (DEFAULT_NORMALIZATION, NORMALIZATIONS, UPSTREAM_COMMIT, build_efficientface,
++                                  check_input_size, count_parameters, fold_input_normalization,
++                                  load_initial_weights)
++from modelo_facial import INPUT_SCALE, eval_transform, load_rgb, train_transform
++
++CODE_FILES = ("entrenar_fp32_efficientface.py", "abaw.py", "modelo_facial.py", "modelo_efficientface.py",
++              "metricas.py")
++# Argumentos que pueden cambiar al reanudar sin alterar el experimento (la huella de --init-weights
++# queda en config.json y sí se compara).
++RESUME_FREE = {"resume", "run", "expr_root", "expr_train", "expr_val", "images", "init_weights"}
+ 
+ 
+ class FaceFrames(Dataset):
+@@ -121,12 +139,23 @@
+     return counts.astype(np.int64), weights
+ 
+ 
++def drops_last_batch(count, batch_size):
++    """La BatchNorm de la atención de canal recibe [N, C, 1, 1]: en entrenamiento falla con N = 1.
++    Solo se descarta el último lote de la época cuando tendría una única muestra."""
++    return count % batch_size == 1
++
++
++def train_steps(count, batch_size):
++    return count // batch_size if drops_last_batch(count, batch_size) else math.ceil(count / batch_size)
++
++
+ def make_loader(index, positions, transform, args, shuffle, epoch, cuda):
+     generator = torch.Generator()
+     generator.manual_seed(args.seed * 10_007 + epoch)
+     return DataLoader(FaceFrames(index, positions, transform), batch_size=args.batch_size if shuffle else
+                       2 * args.batch_size, shuffle=shuffle, num_workers=args.workers,
+-                      worker_init_fn=seed_worker, generator=generator, pin_memory=cuda)
++                      worker_init_fn=seed_worker, generator=generator, pin_memory=cuda,
++                      drop_last=shuffle and drops_last_batch(len(positions), args.batch_size))
+ 
+ 
+ def predict(model, loader, device):
+@@ -190,9 +219,17 @@
+     parser.add_argument("--images", type=Path, nargs="+", required=True, help="Mismas raíces y orden que en el inventario")
+     parser.add_argument("--run", type=Path, required=True, help="Directorio nuevo para esta ejecución")
+     parser.add_argument("--seed", type=int, default=42, help="Semilla del entrenamiento (la de la partición está en particiones.json)")
+-    parser.add_argument("--input-size", type=int, default=160)
+-    parser.add_argument("--epochs", type=int, default=15)
+-    parser.add_argument("--freeze-epochs", type=int, default=1, help="Épocas iniciales en que solo se entrena la cabeza")
++    parser.add_argument("--input-size", type=int, default=160, help="Múltiplo de 16 (rama local de EfficientFace)")
++    parser.add_argument("--init", choices=("imagenet", "efficientface", "scratch"), default="imagenet",
++                        help="Pesos iniciales: ShuffleNetV2 1.0x IMAGENET1K_V1 de TorchVision (por defecto), "
++                             "checkpoint de los autores (--init-weights) o ninguno")
++    parser.add_argument("--init-weights", type=Path, help="Checkpoint de los autores (solo con --init efficientface)")
++    parser.add_argument("--normalization", choices=("auto", *NORMALIZATIONS, "none"), default="auto",
++                        help="Normalización de los pesos iniciales que se pliega en conv1. auto: imagenet con "
++                             "--init imagenet, rafdb con --init efficientface y none con --init scratch")
++    parser.add_argument("--epochs", type=int, default=10)
++    parser.add_argument("--freeze-epochs", type=int, default=1,
++                        help="Épocas iniciales en que el tronco preentrenado está congelado")
+     parser.add_argument("--warmup-epochs", type=float, default=1.0)
+     parser.add_argument("--batch-size", type=int, default=128)
+     parser.add_argument("--lr-head", type=float, default=1e-3)
+@@ -201,14 +238,13 @@
+     parser.add_argument("--train-stride", type=int, default=10)
+     parser.add_argument("--val-stride", type=int, default=5)
+     parser.add_argument("--test-stride", type=int, default=1)
+-    parser.add_argument("--class-weights", choices=("balanced", "sqrt", "none"), default="balanced")
+-    parser.add_argument("--patience", type=int, default=5, help="Épocas sin mejora antes de parar (0 = sin parada)")
++    parser.add_argument("--class-weights", choices=("balanced", "sqrt", "none"), default="sqrt")
++    parser.add_argument("--patience", type=int, default=0, help="Épocas sin mejora antes de parar (0 = sin parada)")
+     parser.add_argument("--workers", type=int, default=min(8, os.cpu_count() or 1))
+     parser.add_argument("--threads", type=int, default=None, help="Hilos de PyTorch en CPU")
+     parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
+     parser.add_argument("--amp", action=argparse.BooleanOptionalAction, default=True,
+                         help="Precisión mixta solo en el entrenamiento con CUDA (la evaluación es FP32)")
+-    parser.add_argument("--no-fold", action="store_true", help="No adaptar la normalización de ImageNet")
+     parser.add_argument("--resume", action="store_true", help="Reanuda desde ultimo.pt en --run")
+     args = parser.parse_args()
+     if min(args.epochs, args.batch_size, args.train_stride, args.val_stride, args.test_stride) < 1:
+@@ -217,6 +253,18 @@
+         parser.error("--freeze-epochs debe ser menor que --epochs")
+     if not args.expr_root and not (args.expr_train and args.expr_val):
+         parser.error("Indica --expr-root o bien --expr-train y --expr-val")
++    try:
++        check_input_size(args.input_size)
++    except ValueError as error:
++        parser.error(str(error))
++    if (args.init == "efficientface") != (args.init_weights is not None):
++        parser.error("--init-weights se usa solo, y obligatoriamente, con --init efficientface")
++    if args.init_weights is not None and not args.init_weights.is_file():
++        parser.error(f"No existe {args.init_weights}")
++    if args.init == "scratch" and args.freeze_epochs:
++        parser.error("Con --init scratch no hay tronco preentrenado: usa --freeze-epochs 0")
++    if args.normalization == "auto":
++        args.normalization = DEFAULT_NORMALIZATION[args.init]
+     return args
+ 
+ 
+@@ -272,7 +320,7 @@
+     counts, weights = class_weights(train_index.label, num_classes, args.class_weights)
+     epoch_positions = {epoch: temporal_subset(train_index, args.train_stride, args.seed, epoch)
+                        for epoch in range(1, args.epochs + 1)}
+-    steps = {epoch: math.ceil(len(positions) / args.batch_size) for epoch, positions in epoch_positions.items()}
++    steps = {epoch: train_steps(len(positions), args.batch_size) for epoch, positions in epoch_positions.items()}
+     if min(steps.values()) == 0:
+         raise ValueError("El muestreo deja al menos una época sin fotogramas de entrenamiento")
+     total_steps = sum(steps.values())
+@@ -280,26 +328,39 @@
+     val_positions = temporal_subset(val_index, args.val_stride)
+     if np.unique(val_index.label[val_positions]).size != num_classes:
+         raise ValueError("El muestreo de validación omite clases; reduce --val-stride antes de entrenar")
++
++    model = build_efficientface(num_classes, args.input_size)
++    init_report = load_initial_weights(model, args.init, args.init_weights)
++    fold = args.normalization != "none"
++    if fold:
++        fold_input_normalization(model, *NORMALIZATIONS[args.normalization])
++    new_modules = init_report["new_modules"]
++    pretrained_modules = [name for name, child in model.named_children()
++                          if name not in new_modules and any(True for _ in child.parameters())]
+     config = {
+         **{key: (str(value) if isinstance(value, Path) else [str(v) for v in value] if isinstance(value, list) else value)
+            for key, value in vars(args).items()},
+         "labels": labels, "partitions_sha256": file_sha256(args.partitions),
+         "partition_seed": partitions["seed"], "frame_offset": partitions["frame_offset"],
+-        "input_scale": INPUT_SCALE, "pretrained": "IMAGENET1K_V1", "fold_normalization": not args.no_fold,
++        "input_scale": INPUT_SCALE, "architecture": "EfficientFace", "efficientface_upstream_commit": UPSTREAM_COMMIT,
++        "pretrained": init_report["source"], "init_report": init_report, "fold_normalization": fold,
++        "normalization_values": dict(zip(("mean", "std"), NORMALIZATIONS[args.normalization])) if fold else None,
++        "parameters": count_parameters(model), "pretrained_modules": pretrained_modules,
+         "amp_effective": amp, "train_usable_frames": len(train_index), "train_counts": counts.tolist(),
+         "class_weight_values": weights.tolist(), "val_usable_frames": len(val_index),
+         "val_eval_frames": int(val_positions.size), "test_usable_frames": len(test_index),
+         "steps_per_epoch": steps, "total_steps": total_steps, "warmup_steps": warmup_steps,
++        "epochs_dropping_single_sample_batch": [epoch for epoch, positions in epoch_positions.items()
++                                                if drops_last_batch(len(positions), args.batch_size)],
+     }
+ 
+-    model = build_model(num_classes, pretrained=True)
+-    if not args.no_fold:
+-        fold_input_normalization(model)
+     model.to(device, memory_format=torch.channels_last)
+-    optimizer = torch.optim.AdamW([
+-        {"params": model.classifier.parameters(), "lr": args.lr_head},
+-        {"params": model.features.parameters(), "lr": args.lr_backbone},
+-    ], weight_decay=args.weight_decay)
++    groups = [{"params": [p for name in new_modules for p in getattr(model, name).parameters()],
++               "lr": args.lr_head, "name": "sin_pesos_previos"}]
++    if pretrained_modules:
++        groups.append({"params": [p for name in pretrained_modules for p in getattr(model, name).parameters()],
++                       "lr": args.lr_backbone, "name": "tronco_preentrenado"})
++    optimizer = torch.optim.AdamW(groups, weight_decay=args.weight_decay)
+     scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda_factory(warmup_steps, total_steps))
+     scaler = torch.amp.GradScaler("cuda", enabled=amp)
+     criterion = nn.CrossEntropyLoss(weight=torch.tensor(weights, dtype=torch.float32, device=device))
+@@ -322,7 +383,9 @@
+         write_report(args.run / "entorno.json", environment(device))
+         (args.run / "labels.txt").write_text("\n".join(labels) + "\n", encoding="utf-8")
+     print(json.dumps({k: config[k] for k in ("train_usable_frames", "val_eval_frames", "test_usable_frames",
+-                                             "train_counts", "class_weight_values", "total_steps")}), flush=True)
++                                             "train_counts", "class_weight_values", "total_steps", "parameters",
++                                             "pretrained", "normalization", "pretrained_modules")},
++                     ensure_ascii=False), flush=True)
+ 
+     val_loader = make_loader(val_index, val_positions, eval_transform(args.input_size), args, False, 0, cuda)
+     for epoch in range(start_epoch, args.epochs + 1):
+@@ -332,9 +395,11 @@
+         seed_everything(args.seed * 10_007 + epoch)
+         frozen = epoch <= args.freeze_epochs
+         model.train()
+-        model.features.requires_grad_(not frozen)
+-        if frozen:
+-            model.features.eval()  # conserva las estadísticas de BatchNorm mientras el tronco está congelado
++        for name in pretrained_modules:
++            module = getattr(model, name)
++            module.requires_grad_(not frozen)
++            if frozen:
++                module.eval()  # conserva las estadísticas de BatchNorm mientras el tronco está congelado
+         positions = epoch_positions[epoch]
+         loader = make_loader(train_index, positions, train_transform(args.input_size), args, True, epoch, cuda)
+         total_loss, seen = torch.zeros((), device=device), 0
+@@ -359,7 +424,8 @@
+         record = {
+             "epoch": epoch, "frozen_backbone": frozen, "train_samples": seen, "train_loss": mean_loss,
+             "train_subset_sha256": hashlib.sha256(positions.tobytes()).hexdigest(),
+-            "lr_head_end": optimizer.param_groups[0]["lr"], "lr_backbone_end": optimizer.param_groups[1]["lr"],
++            "lr_head_end": optimizer.param_groups[0]["lr"],
++            "lr_backbone_end": optimizer.param_groups[1]["lr"] if len(optimizer.param_groups) > 1 else None,
+             "val_f1_macro": val["f1_macro"], "val_accuracy": val["accuracy"],
+             "val_f1_per_class": {label: val["per_class"][label]["f1"] for label in labels},
+             "train_seconds": train_seconds, "epoch_seconds": time.monotonic() - started,
+@@ -370,8 +436,9 @@
+             best.update({"f1": val["f1_macro"], "epoch": epoch, "val_metrics": val, "stale": 0})
+             torch.save({"weights": {k: v.detach().cpu().clone() for k, v in model.state_dict().items()},
+                         "labels": labels, "input_size": args.input_size, "input_scale": INPUT_SCALE,
+-                        "normalization_folded": not args.no_fold, "epoch": epoch,
+-                        "partitions_sha256": config["partitions_sha256"], "seed": args.seed},
++                        "normalization_folded": fold, "epoch": epoch,
++                        "partitions_sha256": config["partitions_sha256"], "seed": args.seed,
++                        "architecture": "efficientface", "init": args.init, "normalization": args.normalization},
+                        args.run / "fp32.pt")
+         else:
+             best["stale"] += 1
+@@ -412,8 +479,8 @@
+                         video_index=test_index.video_index[positions], frame=test_index.frame[positions],
+                         label=expected, logits=logits.astype(np.float32), predicted=predicted)
+     save_confusion_figure(test, args.run / "confusion_test.png",
+-                          f"FP32, test (validación oficial ABAW 8th), {len(expected)} fotogramas")
+-    print(f"Test FP32: F1 macro={test['f1_macro']:.4f}; exactitud={test['accuracy']:.4f} "
++                          f"EfficientFace FP32, test (validación oficial ABAW 8th), {len(expected)} fotogramas")
++    print(f"Test FP32 (EfficientFace): F1 macro={test['f1_macro']:.4f}; exactitud={test['accuracy']:.4f} "
+           f"(época {checkpoint['epoch']}, F1 macro val={best['f1']:.4f})")
+ 
+ 
+--- tfm_facial_imx500/prueba_conversion.py
++++ efficientface_abaw8/prueba_conversion_efficientface.py
+@@ -1,4 +1,9 @@
+-"""Prueba temprana de conversión: MobileNetV2 con N clases -> PTQ (MCT) -> ONNX -> imxconv-pt.
++"""Prueba temprana de conversión: EfficientFace con N clases -> PTQ (MCT) -> ONNX -> imxconv-pt.
++
++Derivado de prueba_conversion.py de tfm_facial_imx500: solo cambian el modelo (EfficientFace, con
++pesos de ImageNet o sin pesos previos, --init) y los textos. Es la primera comprobación de que MCT y
++el conversor aceptan la rama local (cortes del mapa en cuatro), el modulador (atención de canal y
++espacial con convoluciones dilatadas y producto con difusión) y channel_shuffle.
+ 
+ Objetivo: confirmar, antes de entrenar, que el modelo facial cabe en el IMX500 y que el conversor
+ acepta todos sus operadores a las resoluciones candidatas. No mide exactitud: la cabeza está sin
+@@ -8,8 +13,8 @@
+ Repite la llamada a MCT del piloto (modelo.py: TPC 4.0, z_threshold = 16, mismo exportador).
+ Requiere el entorno del piloto (edge-mdt[pt] 1.3.0: MCT 2.5.1, edge-mdt-tpc, imx500-converter
+ 3.18.2) y Java 17 para el conversor. Ejemplo:
+-    python prueba_conversion.py --labels datos_abaw/labels.txt --sizes 112 128 160 224 \
+-        --output resultados/prueba_conversion
++    python prueba_conversion_efficientface.py --labels ../tfm_facial_imx500/datos_abaw_v2/labels.txt \
++        --sizes 160 224 --calib-count 30 --output resultados/prueba_conversion_ef
+ """
+ 
+ import argparse
+@@ -27,7 +32,9 @@
+ import torch
+ 
+ from metricas import utf8_console, write_report
+-from modelo_facial import INPUT_SCALE, build_model, eval_transform, fold_input_normalization, load_rgb
++from modelo_efficientface import (NORMALIZATIONS, build_efficientface, check_input_size, fold_input_normalization,
++                                  load_initial_weights)
++from modelo_facial import INPUT_SCALE, eval_transform, load_rgb
+ 
+ TPC_VERSION = "4.0"
+ FLAG_PATTERN = re.compile(r"unsupported|not supported|error|warn|fail|exceed|fallback", re.IGNORECASE)
+@@ -79,9 +86,10 @@
+ 
+     folder = args.output / f"s{size}"
+     folder.mkdir()
+-    model = build_model(num_classes, pretrained=True)
+-    if not args.no_fold:
+-        fold_input_normalization(model)  # mismo camino que el entrenamiento; no cambia el grafo
++    model = build_efficientface(num_classes, size)
++    load_initial_weights(model, args.init)
++    if args.init == "imagenet" and not args.no_fold:
++        fold_input_normalization(model, *NORMALIZATIONS["imagenet"])  # mismo camino que el entrenamiento
+     model.eval()
+     calibration, calibration_kind = calibration_tensors(args, size)
+ 
+@@ -141,7 +149,8 @@
+ 
+ 
+ def markdown(results, meta):
+-    lines = ["# Prueba temprana de conversión (MobileNetV2, cabeza de {} clases)".format(meta["num_classes"]), "",
++    lines = ["# Prueba temprana de conversión (EfficientFace, cabeza de {} clases, pesos {})".format(
++                 meta["num_classes"], meta["init"]), "",
+              f"MCT {meta['versions'].get('model-compression-toolkit')}, TPC {TPC_VERSION}, conversor "
+              f"{meta['versions'].get('imx500-converter')}. Calibración: {results[0]['calibration'] if results else '–'}. "
+              "Cabeza sin entrenar: no se evalúa exactitud.", "",
+@@ -167,8 +176,10 @@
+     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+     parser.add_argument("--labels", type=Path, help="labels.txt generado por preparar_abaw.py")
+     parser.add_argument("--num-classes", type=int, help="Alternativa a --labels")
+-    parser.add_argument("--sizes", type=int, nargs="+", default=[112, 128, 160, 224])
+-    parser.add_argument("--output", type=Path, default=Path("resultados/prueba_conversion"))
++    parser.add_argument("--sizes", type=int, nargs="+", default=[160, 224], help="Múltiplos de 16")
++    parser.add_argument("--init", choices=("imagenet", "scratch"), default="imagenet",
++                        help="Pesos de partida (la memoria y los operadores no dependen de sus valores)")
++    parser.add_argument("--output", type=Path, default=Path("resultados/prueba_conversion_ef"))
+     parser.add_argument("--calib-dir", type=Path, help="Carpeta con recortes (opcional); si no, datos aleatorios")
+     parser.add_argument("--calib-count", type=int, default=64)
+     parser.add_argument("--seed", type=int, default=42)
+@@ -185,6 +196,11 @@
+         num_classes = args.num_classes
+     else:
+         parser.error("Indica --labels o --num-classes")
++    for size in args.sizes:
++        try:
++            check_input_size(size)
++        except ValueError as error:
++            parser.error(str(error))
+     if not args.skip_convert and shutil.which(args.converter) is None:
+         parser.error(f"No se encuentra {args.converter}. Activa el entorno del piloto o usa --skip-convert")
+     torch.manual_seed(args.seed)
+@@ -195,7 +211,8 @@
+     target = get_target_platform_capabilities(tpc_version=TPC_VERSION, device_type="imx500")
+     java = subprocess.run(["java", "-version"], capture_output=True, text=True) if shutil.which("java") else None
+     meta = {
+-        "num_classes": num_classes, "sizes": args.sizes, "seed": args.seed, "fold_normalization": not args.no_fold,
++        "architecture": "EfficientFace", "init": args.init, "num_classes": num_classes, "sizes": args.sizes,
++        "seed": args.seed, "fold_normalization": args.init == "imagenet" and not args.no_fold,
+         "tpc": TPC_VERSION, "z_threshold": 16, "python": platform.python_version(), "platform": platform.platform(),
+         "java": (java.stderr or java.stdout).strip().splitlines()[0] if java else None,
+         "versions": {name: package_version(name) for name in (

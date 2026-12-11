@@ -1,0 +1,4 @@
+# Recortes de caras de Aff-Wild2: nunca en el repositorio
+**/tensores/
+*.tar
+__pycache__/

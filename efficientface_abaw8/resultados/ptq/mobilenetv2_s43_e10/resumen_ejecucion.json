@@ -1,0 +1,135 @@
+{
+  "ejecuciones": {
+    "ptq_mse_s42": {
+      "variante": "ptq_mse",
+      "semilla_calib": 42,
+      "metodo": "ptq",
+      "act": "MSE",
+      "pesos": "MSE",
+      "mp": null,
+      "descripcion": "PTQ W8A8, umbrales MSE (por defecto)",
+      "config_cuantizacion": {
+        "act": "MSE",
+        "pesos": "MSE",
+        "z_threshold": 16.0
+      },
+      "segundos_cuantizacion": 191.9,
+      "mct": {
+        "mixed_precision_cfg": []
+      },
+      "onnx_bytes": 9032588,
+      "onnx_sha256": "91caf9ee287eacf07f0437ec57b7b84766ffa48de849395603aad611d5d46b0d",
+      "f1_val": 0.22719849266279296,
+      "f1_test": 0.23595055106272245,
+      "vs_fp32_test": {
+        "concordancia": 0.919570758072415,
+        "n_discrepancias": 22500,
+        "ref_bien_var_mal": 5948,
+        "ref_mal_var_bien": 6047
+      },
+      "onnx_vs_torch": {
+        "n": 256,
+        "concordancia_pred": 0.984375,
+        "max_abs_dif_logits": 0.75
+      },
+      "conversor": {
+        "comando": "imxconv-pt -i resultados/ptq/mobilenetv2_s43_e10/ptq_mse_s42/modelo.onnx -o resultados/ptq/mobilenetv2_s43_e10/ptq_mse_s42/conversor",
+        "codigo_salida": 0,
+        "segundos": 79.1,
+        "archivos": [
+          "conversor/dnnParams.xml",
+          "conversor/modelo.pbtxt",
+          "conversor/modelo_MemoryReport.json",
+          "conversor/packerOut.zip"
+        ]
+      },
+      "estado": "ok",
+      "bytes_pesos_teoricos": 2200000.0
+    },
+    "ptq_mse_s43": {
+      "variante": "ptq_mse",
+      "semilla_calib": 43,
+      "metodo": "ptq",
+      "act": "MSE",
+      "pesos": "MSE",
+      "mp": null,
+      "descripcion": "PTQ W8A8, umbrales MSE (por defecto)",
+      "config_cuantizacion": {
+        "act": "MSE",
+        "pesos": "MSE",
+        "z_threshold": 16.0
+      },
+      "segundos_cuantizacion": 177.8,
+      "mct": {
+        "mixed_precision_cfg": []
+      },
+      "onnx_bytes": 9032588,
+      "onnx_sha256": "ba99793aa2ad8827c777fa9e92e78be8b4cf1de685cf17e377cc1dd6b1544e9a",
+      "f1_val": 0.2280182920286543,
+      "f1_test": 0.23556295348925185,
+      "vs_fp32_test": {
+        "concordancia": 0.9193062352322975,
+        "n_discrepancias": 22574,
+        "ref_bien_var_mal": 5974,
+        "ref_mal_var_bien": 5954
+      },
+      "onnx_vs_torch": {
+        "n": 256,
+        "concordancia_pred": 0.97265625,
+        "max_abs_dif_logits": 1.0
+      },
+      "estado": "ok",
+      "bytes_pesos_teoricos": 2200000.0
+    },
+    "ptq_mse_s44": {
+      "variante": "ptq_mse",
+      "semilla_calib": 44,
+      "metodo": "ptq",
+      "act": "MSE",
+      "pesos": "MSE",
+      "mp": null,
+      "descripcion": "PTQ W8A8, umbrales MSE (por defecto)",
+      "config_cuantizacion": {
+        "act": "MSE",
+        "pesos": "MSE",
+        "z_threshold": 16.0
+      },
+      "segundos_cuantizacion": 126.4,
+      "mct": {
+        "mixed_precision_cfg": []
+      },
+      "onnx_bytes": 9032588,
+      "onnx_sha256": "4da070c8289310b5a7448352d262536c230d2e0524a89eec703c9b0cc73f5143",
+      "f1_val": 0.22848208788351493,
+      "f1_test": 0.23568025837623602,
+      "vs_fp32_test": {
+        "concordancia": 0.9192919367003993,
+        "n_discrepancias": 22578,
+        "ref_bien_var_mal": 5931,
+        "ref_mal_var_bien": 5995
+      },
+      "onnx_vs_torch": {
+        "n": 256,
+        "concordancia_pred": 0.97265625,
+        "max_abs_dif_logits": 1.25
+      },
+      "estado": "ok",
+      "bytes_pesos_teoricos": 2200000.0
+    }
+  },
+  "checkpoint_sha256": "be56b15ad6c7e272172870923dd447dffaed5f90bec864925ed9b0dfd0ca1470",
+  "tpc_via": "edgemdt_tpc",
+  "tpc_bits": {
+    "bits_pesos": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "bits_activaciones": [
+      8,
+      16
+    ]
+  }
+}

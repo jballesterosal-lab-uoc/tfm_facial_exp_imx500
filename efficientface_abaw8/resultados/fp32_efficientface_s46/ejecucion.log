@@ -1,0 +1,16 @@
+{"train_usable_frames": 474693, "val_eval_frames": 18262, "test_usable_frames": 279749, "train_counts": [149791, 13778, 5696, 7545, 75922, 53525, 26286, 142150], "class_weight_values": [0.7160856084226973, 2.3611018169304354, 3.6721703129252634, 3.19064277748548, 1.0058286121584374, 1.1979245563153242, 1.7094072982534063, 0.7350796055264041], "total_steps": 3713, "parameters": 1276318, "pretrained": "torchvision ShuffleNet_V2_X1_0_Weights.IMAGENET1K_V1 (https://download.pytorch.org/models/shufflenetv2_x1-5666bf0f80.pth)", "normalization": "imagenet", "pretrained_modules": ["conv1", "stage2", "stage3", "stage4", "conv5"]}
+época 01 | pérdida 1.8659 | F1 macro val 0.1957 | exactitud val 0.3986 | 42 s | mejor
+época 02 | pérdida 1.0655 | F1 macro val 0.1972 | exactitud val 0.3610 | 47 s | mejor
+época 03 | pérdida 0.6833 | F1 macro val 0.2110 | exactitud val 0.3772 | 46 s | mejor
+época 04 | pérdida 0.5699 | F1 macro val 0.1978 | exactitud val 0.3664 | 49 s
+época 05 | pérdida 0.4973 | F1 macro val 0.1970 | exactitud val 0.3830 | 46 s
+época 06 | pérdida 0.4465 | F1 macro val 0.2158 | exactitud val 0.4071 | 49 s | mejor
+época 07 | pérdida 0.4188 | F1 macro val 0.2093 | exactitud val 0.3920 | 46 s
+época 08 | pérdida 0.3963 | F1 macro val 0.1967 | exactitud val 0.3768 | 45 s
+época 09 | pérdida 0.3843 | F1 macro val 0.1938 | exactitud val 0.3742 | 45 s
+época 10 | pérdida 0.3773 | F1 macro val 0.1962 | exactitud val 0.3770 | 46 s
+Test FP32 (EfficientFace): F1 macro=0.1871; exactitud=0.3497 (época 6, F1 macro val=0.2158)
+
+real	9m27.707s
+user	37m6.573s
+sys	7m10.625s

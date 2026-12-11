@@ -1,0 +1,6 @@
+# Recortes de caras de Aff-Wild2: no se suben; van a la Pi en un USB (pc_sensor.sh empaquetar)
+paquetes/*/tensores/
+*.tar
+preparar_*.log
+# Generado en la Pi por imx500-package
+modelos/*/network.rpk

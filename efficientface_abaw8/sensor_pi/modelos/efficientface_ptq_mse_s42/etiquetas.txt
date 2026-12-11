@@ -1,0 +1,8 @@
+Neutral
+Anger
+Disgust
+Fear
+Happiness
+Sadness
+Surprise
+Other

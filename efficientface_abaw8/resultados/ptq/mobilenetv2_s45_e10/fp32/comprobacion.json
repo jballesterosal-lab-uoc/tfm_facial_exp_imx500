@@ -1,0 +1,11 @@
+{
+  "f1_test": 0.23608843209633046,
+  "f1_test_esperado": 0.23608843209633046,
+  "f1_coincide": true,
+  "mismo_orden_que_npz": true,
+  "etiquetas_coinciden": true,
+  "max_abs_dif_logits": 0.0,
+  "concordancia_pred": 1.0,
+  "logits_coinciden": true,
+  "ok": true
+}

@@ -1,0 +1,20 @@
+{
+  "fecha": "2026-12-09T20:49:02",
+  "ejecucion_fp32": "../tfm_facial_imx500/resultados/fp32_propio_s42_20261126_002117",
+  "regla": "final",
+  "checkpoint": "/mnt/e/Estudios/Master UOC/TFM/efficientface_abaw8/resultados/evaluacion_epoca_final/fp32_propio_s42_20261126_002117/fp32_epoca10.pt",
+  "checkpoint_sha256": "58f9672e38d3adda8f70fce4d8951a9a8313fa37319a1157672b923118af6a4b",
+  "pred_fp32": "/mnt/e/Estudios/Master UOC/TFM/efficientface_abaw8/resultados/evaluacion_epoca_final/fp32_propio_s42_20261126_002117/predicciones_test_epoca_final.npz",
+  "f1_test_esperado": 0.21565685469061727,
+  "gptq": {
+    "use_hessian_sample_attention": false,
+    "hessian_weights_config": "GPTQHessianScoresConfig(per_sample=False, hessians_num_samples=32, norm_scores=True, log_norm=True, scale_log_norm=False, hessian_batch_size=32)"
+  },
+  "codigo_sha256": {
+    "adaptador_datos.py": "49303110580f0fdbbc9fef1ba1c6fd5385cee19f33fe260d1116a44b5fdb355c",
+    "cuantizar_variantes.py": "fd41163e08da2bcacf1fd3bab843e7d8f8cb92c42433746fdb0cf425b37502f4",
+    "metricas_ptq.py": "8ea50adba4c71e18239566ebdd33a757ff951a1a4f988efd2903ec9ce0af3f1d",
+    "cuantizar_modelo.py": "773ac89aac2c43eb9cfdf3b790a60bdf75967b53750b938214444f5d7229c7fa",
+    "modelo_efficientface.py": "bdce48a56767e1dc32148eba386305da346419d6a17acc68dc344608fb2a8d5c"
+  }
+}

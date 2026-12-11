@@ -1,0 +1,17 @@
+2026-12-09 21:06:15,663 INFO : Running version 3.18.2 [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/uni/common/logger.py:179]
+2026-12-09 21:06:15,664 INFO : Converting resultados/ptq/mobilenetv2_s42_e10/mp_w50_gptq_s42/modelo.onnx [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/uni/common/logger.py:179]
+2026-12-09 21:06:28,370 INFO : Wrote outputs to /tmp/tmpt23e7i4z/modelo.uni-pytorch.um.pb [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/uni/common/logger.py:179]
+2026-12-09 21:06:28,375 INFO : Converted successfully [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/uni/common/logger.py:179]
+2026-12-09 21:06:29.600 INFO : CODE: [START] Starting SDSPconv
+2026-12-09 21:07:00.732 INFO : ConvFe conversion finished successfully
+2026-12-09 21:07:02.833 INFO : CBE component - DspConvParser has started conversion.
+2026-12-09 21:07:03.028 INFO : Dsp-Dnn-Parser finished successfully !
+2026-12-09 21:07:08.104 INFO : LogicModel generated successfully ! 
+2026-12-09 21:07:08.106 INFO : DspConvParser runs: 5298 [msec]
+2026-12-09 21:07:08.106 INFO : CBE component - DspConvParser finished conversion.
+2026-12-09 21:07:37.337 INFO : Converter Backend successfully completed!
+2026-12-09 21:07:37.338 INFO : Conversion time is 29.03 Seconds
+2026-12-09 21:07:39.503 INFO : packer zip successfully generated under /mnt/e/Estudios/Master UOC/TFM/efficientface_abaw8/resultados/ptq/mobilenetv2_s42_e10/mp_w50_gptq_s42/conversor/packerOut.zip
+2026-12-09 21:07:40.168 INFO : CODE: [OUTPUT] Output is in /mnt/e/Estudios/Master UOC/TFM/efficientface_abaw8/resultados/ptq/mobilenetv2_s42_e10/mp_w50_gptq_s42/conversor
+
+--- stderr ---

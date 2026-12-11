@@ -1,0 +1,16 @@
+{
+  "fecha": "2026-12-08T21:34:25",
+  "ejecucion_fp32": "../tfm_facial_imx500/resultados/fp32_abaw8_s44",
+  "regla": "final",
+  "checkpoint": "/mnt/e/Estudios/Master UOC/TFM/efficientface_abaw8/resultados/evaluacion_epoca_final/fp32_abaw8_s44/fp32_epoca10.pt",
+  "checkpoint_sha256": "9d0dc000946e8fc70829eeae8a53442acc81a8c75e49aadf29fce47f04b40287",
+  "pred_fp32": "/mnt/e/Estudios/Master UOC/TFM/efficientface_abaw8/resultados/evaluacion_epoca_final/fp32_abaw8_s44/predicciones_test_epoca_final.npz",
+  "f1_test_esperado": 0.2512719248328944,
+  "codigo_sha256": {
+    "adaptador_datos.py": "49303110580f0fdbbc9fef1ba1c6fd5385cee19f33fe260d1116a44b5fdb355c",
+    "cuantizar_variantes.py": "fd41163e08da2bcacf1fd3bab843e7d8f8cb92c42433746fdb0cf425b37502f4",
+    "metricas_ptq.py": "8ea50adba4c71e18239566ebdd33a757ff951a1a4f988efd2903ec9ce0af3f1d",
+    "cuantizar_modelo.py": "234c69f5b31ed111fd65e808e18833a026e2fdd0abbb0f1fdf4bb69481d017b7",
+    "modelo_efficientface.py": "bdce48a56767e1dc32148eba386305da346419d6a17acc68dc344608fb2a8d5c"
+  }
+}

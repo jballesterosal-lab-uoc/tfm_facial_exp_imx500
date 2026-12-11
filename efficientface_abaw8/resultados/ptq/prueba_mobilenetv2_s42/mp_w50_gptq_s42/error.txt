@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "/mnt/e/Estudios/Master UOC/TFM/tfm_facial_imx500/cuantizacion/cuantizar_variantes.py", line 544, in main
+    qmodelo, info = cuantizar(variante, modelo_fp32, repr_gen, tpc, args)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/Estudios/Master UOC/TFM/tfm_facial_imx500/cuantizacion/cuantizar_variantes.py", line 369, in cuantizar
+    qmodelo, qinfo = mct.gptq.pytorch_gradient_post_training_quantization(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/gptq/pytorch/quantization_facade.py", line 233, in pytorch_gradient_post_training_quantization
+    graph, bit_widths_config, hessian_info_service, scheduling_info = core_runner(in_model=model,
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/core/runner.py", line 127, in core_runner
+    bit_widths_config = search_bit_width(tg,
+                        ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/core/common/mixed_precision/mixed_precision_search_facade.py", line 101, in search_bit_width
+    nodes_bit_cfg = search_manager.search()
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/core/common/mixed_precision/mixed_precision_search_manager.py", line 105, in search
+    mp_config = self._prepare_and_run_solver()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/core/common/mixed_precision/mixed_precision_search_manager.py", line 122, in _prepare_and_run_solver
+    solver = MixedPrecisionIntegerLPSolver(layers_candidates_sensitivity, candidates_ru, rel_target_ru)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/core/common/mixed_precision/search_methods/linear_programming.py", line 44, in __init__
+    self.layer_to_indicator_vars, self.objective_vars = self._init_problem_vars(layer_to_sensitivity_mapping)
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/core/common/mixed_precision/search_methods/linear_programming.py", line 90, in _init_problem_vars
+    LpVariable(f"layer_{layer_idx}_{qc_idx}", lowBound=0, upBound=1, cat=LpInteger)
+TypeError: LpVariable.__init__() got an unexpected keyword argument 'lowBound'

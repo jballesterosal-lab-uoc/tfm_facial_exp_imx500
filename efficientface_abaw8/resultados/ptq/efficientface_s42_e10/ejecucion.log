@@ -1,0 +1,1265 @@
+=== efficientface_s42 -> resultados/ptq/efficientface_s42_e10 (2026-12-08T18:15:01+01:00)
+Modelo: efficientface (1,276,318 parámetros), época 10, semilla 42
+{"entrenamiento": [474693, 210], "validacion": [18262, 31], "test": [279749, 70]}
+FP32 val: F1 macro 0.1824 · exactitud 0.3565 · n=18262
+FP32 test: F1 macro 0.2317 · exactitud 0.3519 · n=279749
+Comprobación FP32: {"f1_test": 0.23173666294323397, "f1_test_esperado": 0.23173666294323397, "f1_coincide": true, "mismo_orden_que_npz": true, "etiquetas_coinciden": true, "max_abs_dif_logits": 0.0, "concordancia_pred": 1.0, "logits_coinciden": true, "ok": true}
+TPC 4.0 (edgemdt_tpc): {'bits_pesos': [2, 4, 8, 16, 32], 'bits_activaciones': [8, 16]}
+
+=== ptq_mse_s42: PTQ W8A8, umbrales MSE (por defecto) ===
+WARNING:Model Compression Toolkit:OperatorSetNames.DEPTHWISE_CONV is not in model.
+Statistics Collection: 0it [00:00, ?it/s]Statistics Collection: 1it [00:02,  2.50s/it]Statistics Collection: 2it [00:04,  2.43s/it]Statistics Collection: 3it [00:07,  2.42s/it]Statistics Collection: 4it [00:09,  2.40s/it]Statistics Collection: 5it [00:11,  2.36s/it]Statistics Collection: 6it [00:14,  2.39s/it]Statistics Collection: 7it [00:16,  2.39s/it]Statistics Collection: 8it [00:19,  2.64s/it]Statistics Collection: 9it [00:22,  2.55s/it]Statistics Collection: 10it [00:24,  2.48s/it]Statistics Collection: 11it [00:27,  2.45s/it]Statistics Collection: 12it [00:29,  2.41s/it]Statistics Collection: 13it [00:31,  2.39s/it]Statistics Collection: 14it [00:33,  2.37s/it]Statistics Collection: 15it [00:36,  2.36s/it]Statistics Collection: 16it [00:38,  2.37s/it]Statistics Collection: 17it [00:41,  2.37s/it]Statistics Collection: 18it [00:43,  2.36s/it]Statistics Collection: 19it [00:45,  2.39s/it]Statistics Collection: 20it [00:48,  2.37s/it]Statistics Collection: 21it [00:50,  2.38s/it]Statistics Collection: 22it [00:52,  2.35s/it]Statistics Collection: 23it [00:55,  2.34s/it]Statistics Collection: 24it [00:57,  2.33s/it]Statistics Collection: 25it [00:59,  2.34s/it]Statistics Collection: 26it [01:02,  2.35s/it]Statistics Collection: 27it [01:04,  2.34s/it]Statistics Collection: 28it [01:07,  2.63s/it]Statistics Collection: 29it [01:10,  2.56s/it]Statistics Collection: 30it [01:12,  2.49s/it]Statistics Collection: 31it [01:14,  2.46s/it]Statistics Collection: 32it [01:17,  2.49s/it]Statistics Collection: 32it [01:17,  2.42s/it]
+Calculating quantization parameters:   0%|          | 0/260 [00:00<?, ?it/s]Calculating quantization parameters:  17%|█▋        | 44/260 [00:00<00:00, 380.71it/s]Calculating quantization parameters:  32%|███▏      | 83/260 [00:00<00:00, 338.80it/s]Calculating quantization parameters:  55%|█████▌    | 144/260 [00:00<00:00, 445.42it/s]Calculating quantization parameters:  74%|███████▍  | 192/260 [00:00<00:00, 402.34it/s]Calculating quantization parameters:  90%|█████████ | 234/260 [00:02<00:00, 63.17it/s] Calculating quantization parameters: 100%|██████████| 260/260 [00:06<00:00, 38.41it/s]
+/home/jorgeba/venvs/imx/lib/python3.12/site-packages/mct_quantizers/pytorch/quantizers/weights_inferable_quantizers/weights_symmetric_inferable_quantizer.py:52: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  threshold = torch.tensor(threshold, dtype=torch.float32).to(get_working_device())
+ptq_mse_s42 val: F1 macro 0.1749 · exactitud 0.3429
+ptq_mse_s42 test: F1 macro 0.2198 · exactitud 0.3341
+
+=== ptq_mse_s43: PTQ W8A8, umbrales MSE (por defecto) ===
+WARNING:Model Compression Toolkit:OperatorSetNames.DEPTHWISE_CONV is not in model.
+Statistics Collection: 0it [00:00, ?it/s]Statistics Collection: 1it [00:03,  3.04s/it]Statistics Collection: 2it [00:05,  2.75s/it]Statistics Collection: 3it [00:08,  2.74s/it]Statistics Collection: 4it [00:11,  2.89s/it]Statistics Collection: 5it [00:14,  2.78s/it]Statistics Collection: 6it [00:16,  2.75s/it]Statistics Collection: 7it [00:19,  2.67s/it]Statistics Collection: 8it [00:21,  2.58s/it]Statistics Collection: 9it [00:24,  2.53s/it]Statistics Collection: 10it [00:26,  2.52s/it]Statistics Collection: 11it [00:29,  2.60s/it]Statistics Collection: 12it [00:31,  2.50s/it]Statistics Collection: 13it [00:34,  2.49s/it]Statistics Collection: 14it [00:36,  2.48s/it]Statistics Collection: 15it [00:38,  2.42s/it]Statistics Collection: 16it [00:41,  2.41s/it]Statistics Collection: 17it [00:44,  2.63s/it]Statistics Collection: 18it [00:46,  2.59s/it]Statistics Collection: 19it [00:49,  2.53s/it]Statistics Collection: 20it [00:51,  2.57s/it]Statistics Collection: 21it [00:54,  2.54s/it]Statistics Collection: 22it [00:56,  2.52s/it]Statistics Collection: 23it [00:59,  2.49s/it]Statistics Collection: 24it [01:01,  2.47s/it]Statistics Collection: 25it [01:04,  2.46s/it]Statistics Collection: 26it [01:06,  2.46s/it]Statistics Collection: 27it [01:08,  2.43s/it]Statistics Collection: 28it [01:11,  2.56s/it]Statistics Collection: 29it [01:14,  2.57s/it]Statistics Collection: 30it [01:17,  2.84s/it]Statistics Collection: 31it [01:20,  2.75s/it]Statistics Collection: 32it [01:22,  2.56s/it]Statistics Collection: 32it [01:22,  2.58s/it]
+Calculating quantization parameters:   0%|          | 0/260 [00:00<?, ?it/s]Calculating quantization parameters:  17%|█▋        | 44/260 [00:00<00:00, 377.54it/s]Calculating quantization parameters:  32%|███▏      | 82/260 [00:00<00:00, 344.96it/s]Calculating quantization parameters:  56%|█████▌    | 146/260 [00:00<00:00, 467.86it/s]Calculating quantization parameters:  75%|███████▍  | 194/260 [00:00<00:00, 349.00it/s]Calculating quantization parameters:  90%|████████▉ | 233/260 [00:02<00:00, 64.17it/s] Calculating quantization parameters: 100%|█████████▉| 259/260 [00:04<00:00, 28.83it/s]Calculating quantization parameters: 100%|██████████| 260/260 [00:06<00:00, 38.67it/s]
+/home/jorgeba/venvs/imx/lib/python3.12/site-packages/mct_quantizers/pytorch/quantizers/weights_inferable_quantizers/weights_symmetric_inferable_quantizer.py:52: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  threshold = torch.tensor(threshold, dtype=torch.float32).to(get_working_device())
+ptq_mse_s43 val: F1 macro 0.1742 · exactitud 0.3416
+ptq_mse_s43 test: F1 macro 0.2196 · exactitud 0.3336
+
+=== ptq_mse_s44: PTQ W8A8, umbrales MSE (por defecto) ===
+WARNING:Model Compression Toolkit:OperatorSetNames.DEPTHWISE_CONV is not in model.
+Statistics Collection: 0it [00:00, ?it/s]Statistics Collection: 1it [00:03,  3.39s/it]Statistics Collection: 2it [00:06,  2.95s/it]Statistics Collection: 3it [00:08,  2.76s/it]Statistics Collection: 4it [00:11,  2.66s/it]Statistics Collection: 5it [00:14,  2.91s/it]Statistics Collection: 6it [00:17,  2.82s/it]Statistics Collection: 7it [00:19,  2.75s/it]Statistics Collection: 8it [00:21,  2.61s/it]Statistics Collection: 9it [00:24,  2.50s/it]Statistics Collection: 10it [00:26,  2.48s/it]Statistics Collection: 11it [00:29,  2.52s/it]Statistics Collection: 12it [00:31,  2.54s/it]Statistics Collection: 13it [00:34,  2.56s/it]Statistics Collection: 14it [00:37,  2.58s/it]Statistics Collection: 15it [00:39,  2.54s/it]Statistics Collection: 16it [00:42,  2.52s/it]Statistics Collection: 17it [00:44,  2.52s/it]Statistics Collection: 18it [00:47,  2.72s/it]Statistics Collection: 19it [00:50,  2.67s/it]Statistics Collection: 20it [00:53,  2.81s/it]Statistics Collection: 21it [00:56,  2.75s/it]Statistics Collection: 22it [00:58,  2.69s/it]Statistics Collection: 23it [01:01,  2.63s/it]Statistics Collection: 24it [01:03,  2.57s/it]Statistics Collection: 25it [01:06,  2.55s/it]Statistics Collection: 26it [01:08,  2.59s/it]Statistics Collection: 27it [01:11,  2.65s/it]Statistics Collection: 28it [01:13,  2.58s/it]Statistics Collection: 29it [01:16,  2.57s/it]Statistics Collection: 30it [01:19,  2.81s/it]Statistics Collection: 31it [01:22,  2.72s/it]Statistics Collection: 32it [01:25,  2.78s/it]Statistics Collection: 32it [01:25,  2.66s/it]
+Calculating quantization parameters:   0%|          | 0/260 [00:00<?, ?it/s]Calculating quantization parameters:  15%|█▌        | 40/260 [00:00<00:00, 387.56it/s]Calculating quantization parameters:  30%|███       | 79/260 [00:00<00:00, 224.59it/s]Calculating quantization parameters:  46%|████▌     | 119/260 [00:00<00:00, 275.27it/s]Calculating quantization parameters:  58%|█████▊    | 151/260 [00:00<00:00, 277.52it/s]Calculating quantization parameters:  74%|███████▍  | 192/260 [00:00<00:00, 265.53it/s]Calculating quantization parameters:  85%|████████▌ | 221/260 [00:02<00:00, 59.84it/s] Calculating quantization parameters:  93%|█████████▎| 241/260 [00:03<00:00, 35.23it/s]Calculating quantization parameters:  98%|█████████▊| 255/260 [00:05<00:00, 19.99it/s]Calculating quantization parameters: 100%|██████████| 260/260 [00:09<00:00, 28.81it/s]
+/home/jorgeba/venvs/imx/lib/python3.12/site-packages/mct_quantizers/pytorch/quantizers/weights_inferable_quantizers/weights_symmetric_inferable_quantizer.py:52: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  threshold = torch.tensor(threshold, dtype=torch.float32).to(get_working_device())
+ptq_mse_s44 val: F1 macro 0.1744 · exactitud 0.3414
+ptq_mse_s44 test: F1 macro 0.2195 · exactitud 0.3333
+
+Terminado. Resultados en resultados/ptq/efficientface_s42_e10
+
+real	28m2.135s
+user	69m7.243s
+sys	10m21.183s
+=== efficientface_s42 -> resultados/ptq/efficientface_s42_e10 (2026-12-09T18:12:57+01:00) · GPTQ_SLA=0
+GPTQ: use_hessian_sample_attention=False · GPTQHessianScoresConfig(per_sample=False, hessians_num_samples=32, norm_scores=True, log_norm=True, scale_log_norm=False, hessian_batch_size=32)
+Modelo: efficientface (1,276,318 parámetros), época 10, semilla 42
+{"entrenamiento": [474693, 210], "validacion": [18262, 31], "test": [279749, 70]}
+FP32 val: F1 macro 0.1824 · exactitud 0.3565 · n=18262
+FP32 test: F1 macro 0.2317 · exactitud 0.3519 · n=279749
+Comprobación FP32: {"f1_test": 0.23173666294323397, "f1_test_esperado": 0.23173666294323397, "f1_coincide": true, "mismo_orden_que_npz": true, "etiquetas_coinciden": true, "max_abs_dif_logits": 0.0, "concordancia_pred": 1.0, "logits_coinciden": true, "ok": true}
+TPC 4.0 (edgemdt_tpc): {'bits_pesos': [2, 4, 8, 16, 32], 'bits_activaciones': [8, 16]}
+
+=== ptq_minmax_s42: PTQ W8A8, umbrales min/max ===
+WARNING:Model Compression Toolkit:OperatorSetNames.DEPTHWISE_CONV is not in model.
+Statistics Collection: 0it [00:00, ?it/s]Statistics Collection: 1it [00:02,  2.88s/it]Statistics Collection: 2it [00:05,  2.79s/it]Statistics Collection: 3it [00:08,  2.89s/it]Statistics Collection: 4it [00:11,  2.93s/it]Statistics Collection: 5it [00:14,  2.85s/it]Statistics Collection: 6it [00:17,  2.81s/it]Statistics Collection: 7it [00:19,  2.76s/it]Statistics Collection: 8it [00:23,  3.01s/it]Statistics Collection: 9it [00:25,  2.85s/it]Statistics Collection: 10it [00:28,  2.78s/it]Statistics Collection: 11it [00:30,  2.72s/it]Statistics Collection: 12it [00:33,  2.70s/it]Statistics Collection: 13it [00:36,  2.72s/it]Statistics Collection: 14it [00:39,  2.73s/it]Statistics Collection: 15it [00:41,  2.68s/it]Statistics Collection: 16it [00:44,  2.67s/it]Statistics Collection: 17it [00:46,  2.66s/it]Statistics Collection: 18it [00:49,  2.71s/it]Statistics Collection: 19it [00:52,  2.66s/it]Statistics Collection: 20it [00:54,  2.65s/it]Statistics Collection: 21it [00:57,  2.63s/it]Statistics Collection: 22it [01:00,  2.60s/it]Statistics Collection: 23it [01:02,  2.57s/it]Statistics Collection: 24it [01:05,  2.53s/it]Statistics Collection: 25it [01:07,  2.55s/it]Statistics Collection: 26it [01:10,  2.52s/it]Statistics Collection: 27it [01:12,  2.51s/it]Statistics Collection: 28it [01:15,  2.54s/it]Statistics Collection: 29it [01:17,  2.55s/it]Statistics Collection: 30it [01:20,  2.70s/it]Statistics Collection: 31it [01:24,  2.89s/it]Statistics Collection: 32it [01:26,  2.87s/it]Statistics Collection: 32it [01:26,  2.72s/it]
+Calculating quantization parameters:   0%|          | 0/260 [00:00<?, ?it/s]Calculating quantization parameters:  34%|███▍      | 89/260 [00:00<00:00, 881.96it/s]Calculating quantization parameters:  95%|█████████▍| 246/260 [00:00<00:00, 1283.49it/s]Calculating quantization parameters: 100%|██████████| 260/260 [00:00<00:00, 1228.71it/s]
+/home/jorgeba/venvs/imx/lib/python3.12/site-packages/mct_quantizers/pytorch/quantizers/weights_inferable_quantizers/weights_symmetric_inferable_quantizer.py:52: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  threshold = torch.tensor(threshold, dtype=torch.float32).to(get_working_device())
+ptq_minmax_s42 val: F1 macro 0.1797 · exactitud 0.3546
+ptq_minmax_s42 test: F1 macro 0.2270 · exactitud 0.3501
+
+Terminado. Resultados en resultados/ptq/efficientface_s42_e10
+
+real	11m46.310s
+user	29m5.333s
+sys	5m45.724s
+=== efficientface_s42 -> resultados/ptq/efficientface_s42_e10 (2026-12-09T18:36:47+01:00) · GPTQ_SLA=0
+GPTQ: use_hessian_sample_attention=False · GPTQHessianScoresConfig(per_sample=False, hessians_num_samples=32, norm_scores=True, log_norm=True, scale_log_norm=False, hessian_batch_size=32)
+Modelo: efficientface (1,276,318 parámetros), época 10, semilla 42
+{"entrenamiento": [474693, 210], "validacion": [18262, 31], "test": [279749, 70]}
+FP32 val: F1 macro 0.1824 · exactitud 0.3565 · n=18262
+FP32 test: F1 macro 0.2317 · exactitud 0.3519 · n=279749
+Comprobación FP32: {"f1_test": 0.23173666294323397, "f1_test_esperado": 0.23173666294323397, "f1_coincide": true, "mismo_orden_que_npz": true, "etiquetas_coinciden": true, "max_abs_dif_logits": 0.0, "concordancia_pred": 1.0, "logits_coinciden": true, "ok": true}
+TPC 4.0 (edgemdt_tpc): {'bits_pesos': [2, 4, 8, 16, 32], 'bits_activaciones': [8, 16]}
+
+=== ptq_kl_s42: PTQ W8A8, activaciones por KL ===
+WARNING:Model Compression Toolkit:OperatorSetNames.DEPTHWISE_CONV is not in model.
+Statistics Collection: 0it [00:00, ?it/s]Statistics Collection: 1it [00:02,  2.67s/it]Statistics Collection: 2it [00:05,  2.52s/it]Statistics Collection: 3it [00:07,  2.40s/it]Statistics Collection: 4it [00:09,  2.34s/it]Statistics Collection: 5it [00:11,  2.32s/it]Statistics Collection: 6it [00:14,  2.29s/it]Statistics Collection: 7it [00:16,  2.27s/it]Statistics Collection: 8it [00:18,  2.25s/it]Statistics Collection: 9it [00:20,  2.26s/it]Statistics Collection: 10it [00:23,  2.31s/it]Statistics Collection: 11it [00:25,  2.29s/it]Statistics Collection: 12it [00:27,  2.29s/it]Statistics Collection: 13it [00:30,  2.28s/it]Statistics Collection: 14it [00:32,  2.26s/it]Statistics Collection: 15it [00:34,  2.25s/it]Statistics Collection: 16it [00:36,  2.24s/it]Statistics Collection: 17it [00:38,  2.25s/it]Statistics Collection: 18it [00:41,  2.24s/it]Statistics Collection: 19it [00:43,  2.23s/it]Statistics Collection: 20it [00:45,  2.22s/it]Statistics Collection: 21it [00:47,  2.22s/it]Statistics Collection: 22it [00:50,  2.22s/it]Statistics Collection: 23it [00:52,  2.22s/it]Statistics Collection: 24it [00:54,  2.22s/it]Statistics Collection: 25it [00:56,  2.24s/it]Statistics Collection: 26it [00:58,  2.23s/it]Statistics Collection: 27it [01:01,  2.25s/it]Statistics Collection: 28it [01:03,  2.26s/it]Statistics Collection: 29it [01:05,  2.29s/it]Statistics Collection: 30it [01:08,  2.32s/it]Statistics Collection: 31it [01:10,  2.29s/it]Statistics Collection: 32it [01:12,  2.30s/it]Statistics Collection: 32it [01:12,  2.28s/it]
+Calculating quantization parameters:   0%|          | 0/260 [00:00<?, ?it/s]Calculating quantization parameters:   2%|▏         | 6/260 [00:00<00:04, 53.60it/s]Calculating quantization parameters:   8%|▊         | 20/260 [00:00<00:02, 93.69it/s]Calculating quantization parameters:  13%|█▎        | 35/260 [00:00<00:01, 116.60it/s]Calculating quantization parameters:  18%|█▊        | 47/260 [00:00<00:02, 77.67it/s] Calculating quantization parameters:  23%|██▎       | 61/260 [00:00<00:02, 93.17it/s]Calculating quantization parameters:  28%|██▊       | 72/260 [00:00<00:02, 75.27it/s]Calculating quantization parameters:  32%|███▏      | 84/260 [00:00<00:02, 82.91it/s]Calculating quantization parameters:  37%|███▋      | 96/260 [00:01<00:01, 88.08it/s]Calculating quantization parameters:  44%|████▍     | 114/260 [00:01<00:01, 106.02it/s]Calculating quantization parameters:  48%|████▊     | 126/260 [00:01<00:01, 104.67it/s]Calculating quantization parameters:  53%|█████▎    | 139/260 [00:01<00:01, 110.98it/s]Calculating quantization parameters:  58%|█████▊    | 152/260 [00:01<00:00, 110.56it/s]Calculating quantization parameters:  63%|██████▎   | 164/260 [00:01<00:00, 108.26it/s]Calculating quantization parameters:  70%|███████   | 182/260 [00:01<00:00, 122.68it/s]Calculating quantization parameters:  75%|███████▌  | 195/260 [00:02<00:00, 83.70it/s] Calculating quantization parameters:  79%|███████▉  | 206/260 [00:02<00:01, 50.88it/s]Calculating quantization parameters:  82%|████████▏ | 214/260 [00:02<00:01, 44.89it/s]Calculating quantization parameters:  85%|████████▌ | 221/260 [00:03<00:01, 37.63it/s]Calculating quantization parameters:  87%|████████▋ | 227/260 [00:03<00:01, 29.35it/s]Calculating quantization parameters:  89%|████████▉ | 232/260 [00:03<00:01, 25.27it/s]Calculating quantization parameters:  91%|█████████ | 236/260 [00:04<00:01, 22.70it/s]Calculating quantization parameters:  92%|█████████▏| 239/260 [00:04<00:00, 21.18it/s]Calculating quantization parameters:  93%|█████████▎| 242/260 [00:04<00:00, 19.87it/s]Calculating quantization parameters:  94%|█████████▍| 245/260 [00:04<00:00, 18.77it/s]Calculating quantization parameters:  95%|█████████▌| 247/260 [00:04<00:00, 15.61it/s]Calculating quantization parameters:  96%|█████████▌| 249/260 [00:05<00:00, 13.39it/s]Calculating quantization parameters:  97%|█████████▋| 251/260 [00:05<00:00, 10.35it/s]Calculating quantization parameters:  97%|█████████▋| 253/260 [00:05<00:00,  9.84it/s]Calculating quantization parameters:  98%|█████████▊| 255/260 [00:05<00:00,  9.46it/s]Calculating quantization parameters:  98%|█████████▊| 256/260 [00:06<00:00,  8.59it/s]Calculating quantization parameters:  99%|█████████▉| 257/260 [00:06<00:00,  7.86it/s]Calculating quantization parameters: 100%|█████████▉| 259/260 [00:06<00:00,  8.04it/s]Calculating quantization parameters: 100%|██████████| 260/260 [00:08<00:00,  2.30it/s]Calculating quantization parameters: 100%|██████████| 260/260 [00:08<00:00, 31.55it/s]
+/home/jorgeba/venvs/imx/lib/python3.12/site-packages/mct_quantizers/pytorch/quantizers/weights_inferable_quantizers/weights_symmetric_inferable_quantizer.py:52: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  threshold = torch.tensor(threshold, dtype=torch.float32).to(get_working_device())
+ptq_kl_s42 val: F1 macro 0.0021 · exactitud 0.0087
+ptq_kl_s42 test: F1 macro 0.0043 · exactitud 0.0175
+
+Terminado. Resultados en resultados/ptq/efficientface_s42_e10
+
+real	10m52.537s
+user	26m47.357s
+sys	4m59.519s
+=== efficientface_s42 -> resultados/ptq/efficientface_s42_e10 (2026-12-09T18:58:39+01:00) · GPTQ_SLA=0
+GPTQ: use_hessian_sample_attention=False · GPTQHessianScoresConfig(per_sample=False, hessians_num_samples=32, norm_scores=True, log_norm=True, scale_log_norm=False, hessian_batch_size=32)
+Modelo: efficientface (1,276,318 parámetros), época 10, semilla 42
+{"entrenamiento": [474693, 210], "validacion": [18262, 31], "test": [279749, 70]}
+FP32 val: F1 macro 0.1824 · exactitud 0.3565 · n=18262
+FP32 test: F1 macro 0.2317 · exactitud 0.3519 · n=279749
+Comprobación FP32: {"f1_test": 0.23173666294323397, "f1_test_esperado": 0.23173666294323397, "f1_coincide": true, "mismo_orden_que_npz": true, "etiquetas_coinciden": true, "max_abs_dif_logits": 0.0, "concordancia_pred": 1.0, "logits_coinciden": true, "ok": true}
+TPC 4.0 (edgemdt_tpc): {'bits_pesos': [2, 4, 8, 16, 32], 'bits_activaciones': [8, 16]}
+
+=== mp_w75_s42: Precisión mixta de pesos, 75 % de W8 ===
+WARNING:Model Compression Toolkit:OperatorSetNames.DEPTHWISE_CONV is not in model.
+WARNING:Model Compression Toolkit:OperatorSetNames.DEPTHWISE_CONV is not in model.
+Statistics Collection: 0it [00:00, ?it/s]Statistics Collection: 1it [00:02,  2.33s/it]Statistics Collection: 2it [00:04,  2.29s/it]Statistics Collection: 3it [00:06,  2.28s/it]Statistics Collection: 4it [00:09,  2.29s/it]Statistics Collection: 5it [00:11,  2.31s/it]Statistics Collection: 6it [00:13,  2.29s/it]Statistics Collection: 7it [00:16,  2.28s/it]Statistics Collection: 8it [00:18,  2.30s/it]Statistics Collection: 9it [00:20,  2.29s/it]Statistics Collection: 10it [00:23,  2.47s/it]Statistics Collection: 11it [00:25,  2.42s/it]Statistics Collection: 12it [00:28,  2.37s/it]Statistics Collection: 13it [00:30,  2.52s/it]Statistics Collection: 14it [00:33,  2.54s/it]Statistics Collection: 15it [00:35,  2.46s/it]Statistics Collection: 16it [00:38,  2.42s/it]Statistics Collection: 17it [00:40,  2.48s/it]Statistics Collection: 18it [00:43,  2.61s/it]Statistics Collection: 19it [00:45,  2.51s/it]Statistics Collection: 20it [00:48,  2.61s/it]Statistics Collection: 21it [00:51,  2.50s/it]Statistics Collection: 22it [00:53,  2.62s/it]Statistics Collection: 23it [00:56,  2.61s/it]Statistics Collection: 24it [00:59,  2.73s/it]Statistics Collection: 25it [01:02,  2.77s/it]Statistics Collection: 26it [01:05,  2.80s/it]Statistics Collection: 27it [01:08,  2.83s/it]Statistics Collection: 28it [01:11,  2.86s/it]Statistics Collection: 29it [01:14,  2.99s/it]Statistics Collection: 30it [01:17,  2.94s/it]Statistics Collection: 31it [01:20,  3.05s/it]Statistics Collection: 32it [01:23,  3.11s/it]Statistics Collection: 32it [01:23,  2.62s/it]
+Calculating quantization parameters:   0%|          | 0/260 [00:00<?, ?it/s]Calculating quantization parameters:  17%|█▋        | 44/260 [00:00<00:01, 142.77it/s]Calculating quantization parameters:  23%|██▎       | 59/260 [00:00<00:01, 109.57it/s]Calculating quantization parameters:  37%|███▋      | 95/260 [00:00<00:00, 170.96it/s]Calculating quantization parameters:  58%|█████▊    | 151/260 [00:00<00:00, 273.32it/s]Calculating quantization parameters:  74%|███████▍  | 192/260 [00:01<00:00, 167.83it/s]Calculating quantization parameters:  84%|████████▍ | 218/260 [00:03<00:01, 32.92it/s] Calculating quantization parameters:  91%|█████████ | 236/260 [00:06<00:01, 17.24it/s]Calculating quantization parameters:  95%|█████████▌| 248/260 [00:09<00:01, 11.77it/s]Calculating quantization parameters:  99%|█████████▉| 257/260 [00:13<00:00,  7.68it/s]Calculating quantization parameters: 100%|██████████| 260/260 [00:19<00:00, 13.37it/s]
+0it [00:00, ?it/s]1it [00:01,  1.70s/it]2it [00:02,  1.46s/it]3it [00:04,  1.39s/it]4it [00:05,  1.32s/it]5it [00:06,  1.27s/it]6it [00:07,  1.24s/it]7it [00:08,  1.18s/it]8it [00:10,  1.15s/it]9it [00:11,  1.16s/it]10it [00:12,  1.16s/it]11it [00:13,  1.17s/it]12it [00:14,  1.17s/it]13it [00:15,  1.15s/it]14it [00:16,  1.12s/it]15it [00:17,  1.12s/it]16it [00:19,  1.13s/it]17it [00:20,  1.15s/it]18it [00:21,  1.15s/it]19it [00:22,  1.12s/it]20it [00:23,  1.10s/it]21it [00:24,  1.12s/it]22it [00:26,  1.16s/it]23it [00:27,  1.18s/it]24it [00:28,  1.18s/it]25it [00:29,  1.19s/it]26it [00:30,  1.19s/it]27it [00:31,  1.15s/it]28it [00:32,  1.14s/it]29it [00:34,  1.15s/it]30it [00:35,  1.15s/it]31it [00:36,  1.17s/it]32it [00:37,  1.18s/it]33it [00:38,  1.20s/it]34it [00:40,  1.24s/it]35it [00:41,  1.27s/it]36it [00:43,  1.30s/it]37it [00:44,  1.28s/it]38it [00:45,  1.25s/it]39it [00:46,  1.25s/it]40it [00:47,  1.19s/it]41it [00:48,  1.17s/it]42it [00:50,  1.24s/it]43it [00:51,  1.25s/it]44it [00:52,  1.24s/it]45it [00:53,  1.24s/it]46it [00:55,  1.23s/it]47it [00:56,  1.21s/it]48it [00:57,  1.21s/it]49it [00:58,  1.22s/it]50it [01:00,  1.22s/it]51it [01:01,  1.25s/it]52it [01:02,  1.23s/it]53it [01:03,  1.22s/it]54it [01:04,  1.21s/it]55it [01:06,  1.21s/it]56it [01:07,  1.22s/it]57it [01:08,  1.21s/it]58it [01:09,  1.22s/it]59it [01:11,  1.24s/it]60it [01:12,  1.24s/it]61it [01:13,  1.24s/it]62it [01:14,  1.23s/it]63it [01:15,  1.22s/it]64it [01:17,  1.21s/it]65it [01:18,  1.21s/it]66it [01:19,  1.21s/it]67it [01:20,  1.27s/it]68it [01:22,  1.27s/it]69it [01:23,  1.25s/it]70it [01:24,  1.23s/it]71it [01:25,  1.21s/it]71it [01:25,  1.21s/it]
+Welcome to the CBC MILP Solver 
+Version: 2.10.3 
+Build Date: Dec 15 2019 
+
+command line - /home/jorgeba/venvs/imx/lib/python3.12/site-packages/pulp/apis/../solverdir/cbc/linux/i64/cbc /tmp/7a504f44e9f946c1a72e01b540b0b903-pulp.mps -sec 60 -timeMode elapsed -solve -printingOptions all -solution /tmp/7a504f44e9f946c1a72e01b540b0b903-pulp.sol (default strategy 1)
+At line 2 NAME          MODEL
+At line 3 ROWS
+At line 148 COLUMNS
+At line 1285 RHS
+At line 1429 BOUNDS
+At line 1643 ENDATA
+Problem MODEL has 143 rows, 284 columns and 639 elements
+Coin0008I MODEL read with 0 errors
+seconds was changed from 1e+100 to 60
+Option for timeMode changed from cpu to elapsed
+Continuous objective value is 0.018743 - 0.00 seconds
+Cgl0004I processed model has 72 rows, 213 columns (213 integer (213 of which binary)) and 355 elements
+Cbc0038I Initial state - 2 integers unsatisfied sum - 0.586114
+Cbc0038I Solution found of 0.0190783
+Cbc0038I Before mini branch and bound, 211 integers at bound fixed and 0 continuous
+Cbc0038I Full problem 72 rows 213 columns, reduced to 0 rows 0 columns
+Cbc0038I Mini branch and bound did not improve solution (0.00 seconds)
+Cbc0038I Round again with cutoff of 0.0190358
+Cbc0038I Reduced cost fixing fixed 131 variables on major pass 2
+Cbc0038I Pass   1: suminf.    0.07434 (2) obj. 0.0190358 iterations 2
+Cbc0038I Pass   2: suminf.    0.58611 (2) obj. 0.018743 iterations 1
+Cbc0038I Pass   3: suminf.    1.64518 (4) obj. 0.0190358 iterations 4
+Cbc0038I Pass   4: suminf.    1.64518 (4) obj. 0.0190358 iterations 0
+Cbc0038I Pass   5: suminf.    0.74155 (2) obj. 0.0189017 iterations 1
+Cbc0038I Pass   6: suminf.    0.50710 (2) obj. 0.0190358 iterations 1
+Cbc0038I Pass   7: suminf.    0.50710 (2) obj. 0.0190358 iterations 0
+Cbc0038I Pass   8: suminf.    0.50710 (2) obj. 0.0190358 iterations 0
+Cbc0038I Pass   9: suminf.    0.09806 (2) obj. 0.0190358 iterations 2
+Cbc0038I Pass  10: suminf.    0.09806 (2) obj. 0.0190358 iterations 0
+Cbc0038I Pass  11: suminf.    0.58637 (2) obj. 0.0187564 iterations 1
+Cbc0038I Pass  12: suminf.    0.25271 (2) obj. 0.0190358 iterations 3
+Cbc0038I Pass  13: suminf.    0.25271 (2) obj. 0.0190358 iterations 0
+Cbc0038I Pass  14: suminf.    0.60276 (2) obj. 0.0188355 iterations 1
+Cbc0038I Pass  15: suminf.    0.23921 (2) obj. 0.0190358 iterations 3
+Cbc0038I Pass  16: suminf.    0.23921 (2) obj. 0.0190358 iterations 0
+Cbc0038I Pass  17: suminf.    0.29836 (2) obj. 0.0189784 iterations 2
+Cbc0038I Pass  18: suminf.    0.19805 (2) obj. 0.0190358 iterations 1
+Cbc0038I Pass  19: suminf.    0.04340 (2) obj. 0.0190358 iterations 1
+Cbc0038I Pass  20: suminf.    0.04340 (2) obj. 0.0190358 iterations 0
+Cbc0038I Pass  21: suminf.    0.28197 (2) obj. 0.0188993 iterations 1
+Cbc0038I Pass  22: suminf.    0.38031 (4) obj. 0.0190358 iterations 4
+Cbc0038I Pass  23: suminf.    0.37479 (2) obj. 0.0190358 iterations 2
+Cbc0038I Pass  24: suminf.    0.37569 (2) obj. 0.0190353 iterations 1
+Cbc0038I Pass  25: suminf.    0.88759 (4) obj. 0.0190358 iterations 4
+Cbc0038I Pass  26: suminf.    0.69148 (4) obj. 0.0190358 iterations 1
+Cbc0038I Pass  27: suminf.    0.74129 (2) obj. 0.0188883 iterations 2
+Cbc0038I Pass  28: suminf.    0.48338 (2) obj. 0.0190358 iterations 1
+Cbc0038I Pass  29: suminf.    0.48338 (2) obj. 0.0190358 iterations 0
+Cbc0038I Pass  30: suminf.    0.48338 (2) obj. 0.0190358 iterations 0
+Cbc0038I No solution found this major pass
+Cbc0038I Before mini branch and bound, 195 integers at bound fixed and 0 continuous
+Cbc0038I Full problem 72 rows 213 columns, reduced to 1 rows 9 columns
+Cbc0038I Mini branch and bound improved solution from 0.0190783 to 0.0190471 (0.01 seconds)
+Cbc0038I Round again with cutoff of 0.0189773
+Cbc0038I Reduced cost fixing fixed 131 variables on major pass 3
+Cbc0038I Pass  30: suminf.    0.17670 (2) obj. 0.0189773 iterations 0
+Cbc0038I Pass  31: suminf.    0.58611 (2) obj. 0.018743 iterations 7
+Cbc0038I Pass  32: suminf.    0.50345 (4) obj. 0.0189773 iterations 15
+Cbc0038I Pass  33: suminf.    0.44621 (4) obj. 0.0189773 iterations 24
+Cbc0038I Pass  34: suminf.    0.66370 (2) obj. 0.018818 iterations 3
+Cbc0038I Pass  35: suminf.    0.38529 (2) obj. 0.0189773 iterations 1
+Cbc0038I Pass  36: suminf.    0.17670 (2) obj. 0.0189773 iterations 5
+Cbc0038I Pass  37: suminf.    0.17670 (2) obj. 0.0189773 iterations 0
+Cbc0038I Pass  38: suminf.    0.58611 (2) obj. 0.018743 iterations 1
+Cbc0038I Pass  39: suminf.    1.36176 (4) obj. 0.0189773 iterations 6
+Cbc0038I Pass  40: suminf.    1.36176 (4) obj. 0.0189773 iterations 0
+Cbc0038I Pass  41: suminf.    0.66370 (2) obj. 0.018818 iterations 2
+Cbc0038I Pass  42: suminf.    0.38529 (2) obj. 0.0189773 iterations 1
+Cbc0038I Pass  43: suminf.    0.38529 (2) obj. 0.0189773 iterations 1
+Cbc0038I Pass  44: suminf.    0.38529 (2) obj. 0.0189773 iterations 0
+Cbc0038I Pass  45: suminf.    0.38529 (2) obj. 0.0189773 iterations 0
+Cbc0038I Pass  46: suminf.    0.81887 (2) obj. 0.0189307 iterations 5
+Cbc0038I Pass  47: suminf.    0.73749 (2) obj. 0.0189773 iterations 1
+Cbc0038I Pass  48: suminf.    0.81887 (2) obj. 0.0189307 iterations 1
+Cbc0038I Pass  49: suminf.    1.32365 (4) obj. 0.0189773 iterations 5
+Cbc0038I Pass  50: suminf.    1.32365 (4) obj. 0.0189773 iterations 0
+Cbc0038I Pass  51: suminf.    0.66370 (2) obj. 0.0188133 iterations 2
+Cbc0038I Pass  52: suminf.    0.37714 (2) obj. 0.0189773 iterations 1
+Cbc0038I Pass  53: suminf.    1.23930 (4) obj. 0.0189773 iterations 3
+Cbc0038I Pass  54: suminf.    1.23930 (4) obj. 0.0189773 iterations 0
+Cbc0038I Pass  55: suminf.    1.23930 (4) obj. 0.0189773 iterations 0
+Cbc0038I Pass  56: suminf.    1.23930 (4) obj. 0.0189773 iterations 0
+Cbc0038I Pass  57: suminf.    1.23930 (4) obj. 0.0189773 iterations 1
+Cbc0038I Pass  58: suminf.    1.23930 (4) obj. 0.0189773 iterations 0
+Cbc0038I Pass  59: suminf.    1.23930 (4) obj. 0.0189773 iterations 0
+Cbc0038I No solution found this major pass
+Cbc0038I Before mini branch and bound, 197 integers at bound fixed and 0 continuous
+Cbc0038I Full problem 72 rows 213 columns, reduced to 1 rows 8 columns
+Cbc0038I Mini branch and bound did not improve solution (0.01 seconds)
+Cbc0038I After 0.01 seconds - Feasibility pump exiting with objective of 0.0190471 - took 0.01 seconds
+Cbc0012I Integer solution of 0.019047075 found by feasibility pump after 0 iterations and 0 nodes (0.01 seconds)
+Cbc0006I The LP relaxation is infeasible or too expensive
+Cbc0013I At root node, 0 cuts changed objective from 0.01874302 to 0.01874302 in 1 passes
+Cbc0014I Cut generator 0 (Probing) - 1 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.000 seconds - new frequency is 1
+Cbc0014I Cut generator 1 (Gomory) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.000 seconds - new frequency is -100
+Cbc0014I Cut generator 2 (Knapsack) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.000 seconds - new frequency is -100
+Cbc0014I Cut generator 3 (Clique) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.000 seconds - new frequency is -100
+Cbc0014I Cut generator 4 (MixedIntegerRounding2) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.000 seconds - new frequency is -100
+Cbc0014I Cut generator 5 (FlowCover) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.000 seconds - new frequency is -100
+Cbc0014I Cut generator 6 (TwoMirCuts) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.000 seconds - new frequency is -100
+Cbc0014I Cut generator 7 (ZeroHalf) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.000 seconds - new frequency is -100
+Cbc0001I Search completed - best objective 0.01904707519706886, took 0 iterations and 0 nodes (0.01 seconds)
+Cbc0035I Maximum depth 0, 131 variables fixed on reduced cost
+Cuts at root node changed objective from 0.018743 to 0.018743
+Probing was tried 1 times and created 1 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Gomory was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Knapsack was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Clique was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+MixedIntegerRounding2 was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+FlowCover was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+TwoMirCuts was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+ZeroHalf was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+
+Result - Optimal solution found
+
+Objective value:                0.01904708
+Enumerated nodes:               0
+Total iterations:               0
+Time (CPU seconds):             0.01
+Time (Wallclock seconds):       0.01
+
+Option for printingOptions changed from normal to all
+Total time (CPU seconds):       0.01   (Wallclock seconds):       0.01
+
+/home/jorgeba/venvs/imx/lib/python3.12/site-packages/mct_quantizers/pytorch/quantizers/weights_inferable_quantizers/weights_symmetric_inferable_quantizer.py:52: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  threshold = torch.tensor(threshold, dtype=torch.float32).to(get_working_device())
+mp_w75_s42 val: F1 macro 0.1760 · exactitud 0.3466
+mp_w75_s42 test: F1 macro 0.2244 · exactitud 0.3396
+
+Terminado. Resultados en resultados/ptq/efficientface_s42_e10
+
+real	12m28.096s
+user	28m21.565s
+sys	5m7.941s
+=== efficientface_s42 -> resultados/ptq/efficientface_s42_e10 (2026-12-09T19:27:57+01:00) · GPTQ_SLA=0
+GPTQ: use_hessian_sample_attention=False · GPTQHessianScoresConfig(per_sample=False, hessians_num_samples=32, norm_scores=True, log_norm=True, scale_log_norm=False, hessian_batch_size=32)
+Modelo: efficientface (1,276,318 parámetros), época 10, semilla 42
+{"entrenamiento": [474693, 210], "validacion": [18262, 31], "test": [279749, 70]}
+FP32 val: F1 macro 0.1824 · exactitud 0.3565 · n=18262
+FP32 test: F1 macro 0.2317 · exactitud 0.3519 · n=279749
+Comprobación FP32: {"f1_test": 0.23173666294323397, "f1_test_esperado": 0.23173666294323397, "f1_coincide": true, "mismo_orden_que_npz": true, "etiquetas_coinciden": true, "max_abs_dif_logits": 0.0, "concordancia_pred": 1.0, "logits_coinciden": true, "ok": true}
+TPC 4.0 (edgemdt_tpc): {'bits_pesos': [2, 4, 8, 16, 32], 'bits_activaciones': [8, 16]}
+
+=== mp_w50_s42: Precisión mixta de pesos, 50 % de W8 ===
+WARNING:Model Compression Toolkit:OperatorSetNames.DEPTHWISE_CONV is not in model.
+WARNING:Model Compression Toolkit:OperatorSetNames.DEPTHWISE_CONV is not in model.
+Statistics Collection: 0it [00:00, ?it/s]Statistics Collection: 1it [00:03,  3.51s/it]Statistics Collection: 2it [00:05,  2.81s/it]Statistics Collection: 3it [00:08,  2.92s/it]Statistics Collection: 4it [00:11,  2.68s/it]Statistics Collection: 5it [00:13,  2.54s/it]Statistics Collection: 6it [00:16,  2.70s/it]Statistics Collection: 7it [00:19,  2.79s/it]Statistics Collection: 8it [00:22,  3.00s/it]Statistics Collection: 9it [00:26,  3.10s/it]Statistics Collection: 10it [00:29,  3.03s/it]Statistics Collection: 11it [00:32,  3.13s/it]Statistics Collection: 12it [00:36,  3.26s/it]Statistics Collection: 13it [00:39,  3.24s/it]Statistics Collection: 14it [00:42,  3.23s/it]Statistics Collection: 15it [00:46,  3.47s/it]Statistics Collection: 16it [00:50,  3.70s/it]Statistics Collection: 17it [00:54,  3.88s/it]Statistics Collection: 18it [00:59,  4.00s/it]Statistics Collection: 19it [01:03,  3.95s/it]Statistics Collection: 20it [01:06,  3.75s/it]Statistics Collection: 21it [01:09,  3.68s/it]Statistics Collection: 22it [01:13,  3.67s/it]Statistics Collection: 23it [01:17,  3.83s/it]Statistics Collection: 24it [01:21,  3.81s/it]Statistics Collection: 25it [01:24,  3.45s/it]Statistics Collection: 26it [01:27,  3.57s/it]Statistics Collection: 27it [01:31,  3.48s/it]Statistics Collection: 28it [01:34,  3.33s/it]Statistics Collection: 29it [01:37,  3.28s/it]Statistics Collection: 30it [01:40,  3.21s/it]Statistics Collection: 31it [01:43,  3.03s/it]Statistics Collection: 32it [01:46,  3.03s/it]Statistics Collection: 32it [01:46,  3.32s/it]
+Calculating quantization parameters:   0%|          | 0/260 [00:00<?, ?it/s]Calculating quantization parameters:  17%|█▋        | 44/260 [00:00<00:01, 133.54it/s]Calculating quantization parameters:  22%|██▏       | 58/260 [00:00<00:01, 102.81it/s]Calculating quantization parameters:  34%|███▍      | 89/260 [00:00<00:01, 152.91it/s]Calculating quantization parameters:  57%|█████▋    | 149/260 [00:00<00:00, 267.39it/s]Calculating quantization parameters:  74%|███████▍  | 192/260 [00:01<00:00, 170.42it/s]Calculating quantization parameters:  84%|████████▍ | 218/260 [00:03<00:01, 33.39it/s] Calculating quantization parameters:  91%|█████████ | 236/260 [00:06<00:01, 17.53it/s]Calculating quantization parameters:  95%|█████████▌| 248/260 [00:09<00:01, 11.80it/s]Calculating quantization parameters:  99%|█████████▉| 257/260 [00:13<00:00,  7.66it/s]Calculating quantization parameters: 100%|██████████| 260/260 [00:19<00:00, 13.50it/s]
+0it [00:00, ?it/s]1it [00:05,  5.88s/it]2it [00:07,  3.55s/it]3it [00:09,  2.48s/it]4it [00:10,  2.03s/it]5it [00:11,  1.75s/it]6it [00:12,  1.56s/it]7it [00:14,  1.45s/it]8it [00:15,  1.38s/it]9it [00:16,  1.33s/it]10it [00:17,  1.28s/it]11it [00:18,  1.25s/it]12it [00:20,  1.26s/it]13it [00:21,  1.24s/it]14it [00:22,  1.23s/it]15it [00:23,  1.23s/it]16it [00:24,  1.22s/it]17it [00:26,  1.20s/it]18it [00:27,  1.19s/it]19it [00:28,  1.17s/it]20it [00:29,  1.17s/it]21it [00:30,  1.16s/it]22it [00:31,  1.16s/it]23it [00:33,  1.17s/it]24it [00:34,  1.17s/it]25it [00:35,  1.16s/it]26it [00:36,  1.16s/it]27it [00:37,  1.13s/it]28it [00:38,  1.13s/it]29it [00:39,  1.16s/it]30it [00:41,  1.22s/it]31it [00:42,  1.24s/it]32it [00:43,  1.23s/it]33it [00:44,  1.22s/it]34it [00:46,  1.20s/it]35it [00:47,  1.17s/it]36it [00:48,  1.18s/it]37it [00:49,  1.22s/it]38it [00:50,  1.21s/it]39it [00:52,  1.19s/it]40it [00:53,  1.19s/it]41it [00:54,  1.18s/it]42it [00:55,  1.17s/it]43it [00:56,  1.14s/it]44it [00:57,  1.12s/it]45it [00:58,  1.13s/it]46it [00:59,  1.13s/it]47it [01:01,  1.14s/it]48it [01:02,  1.14s/it]49it [01:08,  2.53s/it]50it [01:09,  2.08s/it]51it [01:10,  1.77s/it]52it [01:11,  1.57s/it]53it [01:12,  1.42s/it]54it [01:13,  1.31s/it]55it [01:14,  1.26s/it]56it [01:15,  1.21s/it]57it [01:16,  1.16s/it]58it [01:17,  1.14s/it]59it [01:18,  1.15s/it]60it [01:20,  1.14s/it]61it [01:21,  1.13s/it]62it [01:22,  1.12s/it]63it [01:23,  1.13s/it]64it [01:24,  1.14s/it]65it [01:25,  1.14s/it]66it [01:26,  1.14s/it]67it [01:27,  1.11s/it]68it [01:28,  1.11s/it]69it [01:30,  1.13s/it]70it [01:31,  1.15s/it]71it [01:32,  1.15s/it]71it [01:32,  1.30s/it]
+Welcome to the CBC MILP Solver 
+Version: 2.10.3 
+Build Date: Dec 15 2019 
+
+command line - /home/jorgeba/venvs/imx/lib/python3.12/site-packages/pulp/apis/../solverdir/cbc/linux/i64/cbc /tmp/bcffa0e3f47d44af9293a7705463fa50-pulp.mps -sec 60 -timeMode elapsed -solve -printingOptions all -solution /tmp/bcffa0e3f47d44af9293a7705463fa50-pulp.sol (default strategy 1)
+At line 2 NAME          MODEL
+At line 3 ROWS
+At line 148 COLUMNS
+At line 1285 RHS
+At line 1429 BOUNDS
+At line 1643 ENDATA
+Problem MODEL has 143 rows, 284 columns and 639 elements
+Coin0008I MODEL read with 0 errors
+seconds was changed from 1e+100 to 60
+Option for timeMode changed from cpu to elapsed
+Continuous objective value is 0.0659345 - 0.00 seconds
+Cgl0004I processed model has 71 rows, 211 columns (211 integer (211 of which binary)) and 351 elements
+Cbc0038I Initial state - 2 integers unsatisfied sum - 0.842449
+Cbc0038I Pass   1: suminf.    0.14041 (2) obj. 0.0862319 iterations 9
+Cbc0038I Solution found of 0.372912
+Cbc0038I Before mini branch and bound, 207 integers at bound fixed and 0 continuous
+Cbc0038I Full problem 71 rows 211 columns, reduced to 1 rows 2 columns
+Cbc0038I Mini branch and bound improved solution from 0.372912 to 0.0677872 (0.01 seconds)
+Cbc0038I Round again with cutoff of 0.0675929
+Cbc0038I Reduced cost fixing fixed 111 variables on major pass 2
+Cbc0038I Pass   2: suminf.    0.42122 (2) obj. 0.0661396 iterations 3
+Cbc0038I Pass   3: suminf.    0.81528 (2) obj. 0.0675929 iterations 10
+Cbc0038I Pass   4: suminf.    1.26757 (4) obj. 0.0675929 iterations 16
+Cbc0038I Pass   5: suminf.    0.97591 (4) obj. 0.0675929 iterations 4
+Cbc0038I Pass   6: suminf.    0.49491 (2) obj. 0.0675929 iterations 4
+Cbc0038I Pass   7: suminf.    0.26605 (2) obj. 0.0661652 iterations 2
+Cbc0038I Pass   8: suminf.    0.65317 (2) obj. 0.0675929 iterations 1
+Cbc0038I Pass   9: suminf.    1.19959 (4) obj. 0.0675929 iterations 6
+Cbc0038I Pass  10: suminf.    0.75066 (2) obj. 0.0675929 iterations 4
+Cbc0038I Pass  11: suminf.    0.88964 (2) obj. 0.0670804 iterations 2
+Cbc0038I Pass  12: suminf.    0.56970 (4) obj. 0.0675929 iterations 7
+Cbc0038I Pass  13: suminf.    0.16846 (2) obj. 0.0675929 iterations 4
+Cbc0038I Pass  14: suminf.    0.80001 (2) obj. 0.0671928 iterations 3
+Cbc0038I Pass  15: suminf.    0.90851 (2) obj. 0.0675929 iterations 2
+Cbc0038I Pass  16: suminf.    0.79239 (4) obj. 0.0675929 iterations 9
+Cbc0038I Pass  17: suminf.    0.19531 (2) obj. 0.0675929 iterations 3
+Cbc0038I Pass  18: suminf.    0.88154 (4) obj. 0.0675929 iterations 2
+Cbc0038I Pass  19: suminf.    0.03585 (2) obj. 0.0675929 iterations 2
+Cbc0038I Pass  20: suminf.    0.03585 (2) obj. 0.0675929 iterations 0
+Cbc0038I Pass  21: suminf.    0.64883 (4) obj. 0.0675929 iterations 5
+Cbc0038I Pass  22: suminf.    0.64883 (4) obj. 0.0675929 iterations 0
+Cbc0038I Pass  23: suminf.    0.12734 (2) obj. 0.0666355 iterations 2
+Cbc0038I Pass  24: suminf.    0.38695 (2) obj. 0.0675929 iterations 1
+Cbc0038I Pass  25: suminf.    1.23772 (4) obj. 0.0675929 iterations 6
+Cbc0038I Pass  26: suminf.    1.03525 (4) obj. 0.0675929 iterations 1
+Cbc0038I Pass  27: suminf.    0.80054 (2) obj. 0.0672936 iterations 2
+Cbc0038I Pass  28: suminf.    0.88169 (2) obj. 0.0675929 iterations 1
+Cbc0038I Pass  29: suminf.    0.65134 (2) obj. 0.0665068 iterations 6
+Cbc0038I Pass  30: suminf.    0.05054 (2) obj. 0.0664558 iterations 1
+Cbc0038I Pass  31: suminf.    0.35887 (2) obj. 0.0675929 iterations 1
+Cbc0038I Rounding solution of 0.0669983 is better than previous of 0.0677872
+
+Cbc0038I Before mini branch and bound, 176 integers at bound fixed and 0 continuous
+Cbc0038I Full problem 71 rows 211 columns, reduced to 2 rows 17 columns
+Cbc0038I Mini branch and bound improved solution from 0.0669983 to 0.0663525 (0.01 seconds)
+Cbc0038I Round again with cutoff of 0.0662609
+Cbc0038I Reduced cost fixing fixed 130 variables on major pass 3
+Cbc0038I Pass  31: suminf.    0.84245 (2) obj. 0.0659345 iterations 26
+Cbc0038I Pass  32: suminf.    0.95363 (2) obj. 0.0662609 iterations 9
+Cbc0038I Pass  33: suminf.    0.46874 (2) obj. 0.0662609 iterations 2
+Cbc0038I Pass  34: suminf.    0.40800 (2) obj. 0.0661637 iterations 1
+Cbc0038I Pass  35: suminf.    0.46874 (2) obj. 0.0662609 iterations 1
+Cbc0038I Pass  36: suminf.    0.15292 (4) obj. 0.0662609 iterations 3
+Cbc0038I Pass  37: suminf.    0.03210 (2) obj. 0.0662484 iterations 1
+Cbc0038I Pass  38: suminf.    0.03993 (2) obj. 0.0662609 iterations 1
+Cbc0038I Pass  39: suminf.    0.14360 (4) obj. 0.0662609 iterations 4
+Cbc0038I Pass  40: suminf.    0.14360 (4) obj. 0.0662609 iterations 0
+Cbc0038I Pass  41: suminf.    0.72813 (2) obj. 0.0662609 iterations 2
+Cbc0038I Pass  42: suminf.    0.59765 (2) obj. 0.066052 iterations 1
+Cbc0038I Pass  43: suminf.    0.25520 (2) obj. 0.0662519 iterations 4
+Cbc0038I Pass  44: suminf.    0.25520 (2) obj. 0.0662519 iterations 0
+Cbc0038I Pass  45: suminf.    0.26084 (2) obj. 0.0662609 iterations 1
+Cbc0038I Pass  46: suminf.    1.01251 (4) obj. 0.0662609 iterations 3
+Cbc0038I Pass  47: suminf.    1.01251 (4) obj. 0.0662609 iterations 0
+Cbc0038I Pass  48: suminf.    0.57909 (2) obj. 0.0662609 iterations 2
+Cbc0038I Pass  49: suminf.    0.50000 (2) obj. 0.0661343 iterations 1
+Cbc0038I Pass  50: suminf.    1.10518 (4) obj. 0.0662609 iterations 5
+Cbc0038I Pass  51: suminf.    1.06144 (4) obj. 0.0662609 iterations 1
+Cbc0038I Pass  52: suminf.    0.24968 (2) obj. 0.0662609 iterations 2
+Cbc0038I Pass  53: suminf.    0.18728 (2) obj. 0.066161 iterations 1
+Cbc0038I Pass  54: suminf.    0.18624 (2) obj. 0.0661729 iterations 2
+Cbc0038I Pass  55: suminf.    0.18624 (2) obj. 0.0661729 iterations 0
+Cbc0038I Pass  56: suminf.    0.24120 (2) obj. 0.0662609 iterations 1
+Cbc0038I Pass  57: suminf.    0.42358 (4) obj. 0.0662609 iterations 3
+Cbc0038I Pass  58: suminf.    0.06659 (2) obj. 0.0662118 iterations 1
+Cbc0038I Pass  59: suminf.    0.09724 (2) obj. 0.0662609 iterations 1
+Cbc0038I Pass  60: suminf.    0.39384 (4) obj. 0.0662609 iterations 4
+Cbc0038I No solution found this major pass
+Cbc0038I Before mini branch and bound, 189 integers at bound fixed and 0 continuous
+Cbc0038I Full problem 71 rows 211 columns, reduced to 1 rows 11 columns
+Cbc0038I Mini branch and bound did not improve solution (0.01 seconds)
+Cbc0038I After 0.01 seconds - Feasibility pump exiting with objective of 0.0663525 - took 0.01 seconds
+Cbc0012I Integer solution of 0.066352473 found by feasibility pump after 0 iterations and 0 nodes (0.01 seconds)
+Cbc0038I Full problem 71 rows 211 columns, reduced to 1 rows 5 columns
+Cbc0031I 6 added rows had average density of 8.6666667
+Cbc0013I At root node, 6 cuts changed objective from 0.065934485 to 0.066324397 in 10 passes
+Cbc0014I Cut generator 0 (Probing) - 12 row cuts average 2.0 elements, 3 column cuts (3 active)  in 0.000 seconds - new frequency is 1
+Cbc0014I Cut generator 1 (Gomory) - 7 row cuts average 8.6 elements, 0 column cuts (0 active)  in 0.000 seconds - new frequency is 1
+Cbc0014I Cut generator 2 (Knapsack) - 18 row cuts average 5.2 elements, 0 column cuts (0 active)  in 0.001 seconds - new frequency is 1
+Cbc0014I Cut generator 3 (Clique) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.000 seconds - new frequency is -100
+Cbc0014I Cut generator 4 (MixedIntegerRounding2) - 12 row cuts average 9.8 elements, 0 column cuts (0 active)  in 0.000 seconds - new frequency is 1
+Cbc0014I Cut generator 5 (FlowCover) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.000 seconds - new frequency is -100
+Cbc0014I Cut generator 6 (TwoMirCuts) - 40 row cuts average 11.0 elements, 0 column cuts (0 active)  in 0.000 seconds - new frequency is 1
+Cbc0010I After 0 nodes, 1 on tree, 0.066352473 best solution, best possible 0.066324397 (0.02 seconds)
+Cbc0001I Search completed - best objective 0.06635247331155478, took 46 iterations and 2 nodes (0.02 seconds)
+Cbc0032I Strong branching done 28 times (86 iterations), fathomed 0 nodes and fixed 0 variables
+Cbc0035I Maximum depth 0, 131 variables fixed on reduced cost
+Cuts at root node changed objective from 0.0659345 to 0.0663244
+Probing was tried 12 times and created 20 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Gomory was tried 10 times and created 7 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Knapsack was tried 10 times and created 18 cuts of which 0 were active after adding rounds of cuts (0.001 seconds)
+Clique was tried 10 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+MixedIntegerRounding2 was tried 10 times and created 12 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+FlowCover was tried 10 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+TwoMirCuts was tried 10 times and created 40 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+ZeroHalf was tried 1 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+
+Result - Optimal solution found
+
+Objective value:                0.06635247
+Enumerated nodes:               2
+Total iterations:               46
+Time (CPU seconds):             0.02
+Time (Wallclock seconds):       0.02
+
+Option for printingOptions changed from normal to all
+Total time (CPU seconds):       0.02   (Wallclock seconds):       0.02
+
+/home/jorgeba/venvs/imx/lib/python3.12/site-packages/mct_quantizers/pytorch/quantizers/weights_inferable_quantizers/weights_symmetric_inferable_quantizer.py:52: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  threshold = torch.tensor(threshold, dtype=torch.float32).to(get_working_device())
+mp_w50_s42 val: F1 macro 0.1691 · exactitud 0.3163
+mp_w50_s42 test: F1 macro 0.1946 · exactitud 0.2791
+
+Terminado. Resultados en resultados/ptq/efficientface_s42_e10
+
+real	14m12.003s
+user	30m29.317s
+sys	7m5.154s
+=== efficientface_s42 -> resultados/ptq/efficientface_s42_e10 (2026-12-09T20:02:32+01:00) · GPTQ_SLA=0
+GPTQ: use_hessian_sample_attention=False · GPTQHessianScoresConfig(per_sample=False, hessians_num_samples=32, norm_scores=True, log_norm=True, scale_log_norm=False, hessian_batch_size=32)
+Modelo: efficientface (1,276,318 parámetros), época 10, semilla 42
+{"entrenamiento": [474693, 210], "validacion": [18262, 31], "test": [279749, 70]}
+FP32 val: F1 macro 0.1824 · exactitud 0.3565 · n=18262
+FP32 test: F1 macro 0.2317 · exactitud 0.3519 · n=279749
+Comprobación FP32: {"f1_test": 0.23173666294323397, "f1_test_esperado": 0.23173666294323397, "f1_coincide": true, "mismo_orden_que_npz": true, "etiquetas_coinciden": true, "max_abs_dif_logits": 0.0, "concordancia_pred": 1.0, "logits_coinciden": true, "ok": true}
+TPC 4.0 (edgemdt_tpc): {'bits_pesos': [2, 4, 8, 16, 32], 'bits_activaciones': [8, 16]}
+
+=== gptq_s42: GPTQ W8A8 ===
+WARNING:Model Compression Toolkit:OperatorSetNames.DEPTHWISE_CONV is not in model.
+Statistics Collection: 0it [00:00, ?it/s]Statistics Collection: 1it [00:03,  3.33s/it]Statistics Collection: 2it [00:06,  3.44s/it]Statistics Collection: 3it [00:10,  3.60s/it]Statistics Collection: 4it [00:14,  3.58s/it]Statistics Collection: 5it [00:17,  3.66s/it]Statistics Collection: 6it [00:21,  3.70s/it]Statistics Collection: 7it [00:26,  3.97s/it]Statistics Collection: 8it [00:30,  4.11s/it]Statistics Collection: 9it [00:35,  4.35s/it]Statistics Collection: 10it [00:39,  4.26s/it]Statistics Collection: 11it [00:44,  4.41s/it]Statistics Collection: 12it [00:49,  4.50s/it]Statistics Collection: 13it [00:52,  4.30s/it]Statistics Collection: 14it [00:56,  4.17s/it]Statistics Collection: 15it [00:59,  3.85s/it]Statistics Collection: 16it [01:03,  3.71s/it]Statistics Collection: 17it [01:07,  3.71s/it]Statistics Collection: 18it [01:10,  3.75s/it]Statistics Collection: 19it [01:14,  3.77s/it]Statistics Collection: 20it [01:18,  3.65s/it]Statistics Collection: 21it [01:22,  3.85s/it]Statistics Collection: 22it [01:25,  3.69s/it]Statistics Collection: 23it [01:29,  3.68s/it]Statistics Collection: 24it [01:33,  3.77s/it]Statistics Collection: 25it [01:36,  3.73s/it]Statistics Collection: 26it [01:41,  3.90s/it]Statistics Collection: 27it [01:44,  3.79s/it]Statistics Collection: 28it [01:48,  3.79s/it]Statistics Collection: 29it [01:51,  3.56s/it]Statistics Collection: 30it [01:55,  3.59s/it]Statistics Collection: 31it [01:58,  3.39s/it]Statistics Collection: 32it [02:01,  3.26s/it]Statistics Collection: 32it [02:01,  3.79s/it]
+Calculating quantization parameters:   0%|          | 0/260 [00:00<?, ?it/s]Calculating quantization parameters:  17%|█▋        | 44/260 [00:00<00:00, 350.20it/s]Calculating quantization parameters:  31%|███       | 80/260 [00:00<00:00, 328.04it/s]Calculating quantization parameters:  57%|█████▋    | 149/260 [00:00<00:00, 473.57it/s]Calculating quantization parameters:  76%|███████▌  | 198/260 [00:00<00:00, 254.16it/s]Calculating quantization parameters:  90%|█████████ | 234/260 [00:02<00:00, 63.34it/s] Calculating quantization parameters:  99%|█████████▉| 258/260 [00:04<00:00, 30.15it/s]Calculating quantization parameters: 100%|██████████| 260/260 [00:06<00:00, 39.87it/s]
+Estimating representative dataset size: 0it [00:00, ?it/s]Estimating representative dataset size: 32it [00:00, 766958.45it/s]
+Hessian random iterations:   0%|          | 0/100 [00:00<?, ?it/s]Hessian random iterations:   1%|          | 1/100 [00:02<03:52,  2.35s/it]Hessian random iterations:   2%|▏         | 2/100 [00:02<01:58,  1.21s/it]Hessian random iterations:   3%|▎         | 3/100 [00:03<01:22,  1.18it/s]Hessian random iterations:   4%|▍         | 4/100 [00:03<01:05,  1.48it/s]Hessian random iterations:   5%|▌         | 5/100 [00:03<00:54,  1.74it/s]Hessian random iterations:   6%|▌         | 6/100 [00:04<00:47,  1.98it/s]Hessian random iterations:   7%|▋         | 7/100 [00:04<00:45,  2.02it/s]Hessian random iterations:   8%|▊         | 8/100 [00:05<00:44,  2.08it/s]Hessian random iterations:   9%|▉         | 9/100 [00:05<00:49,  1.84it/s]Hessian random iterations:  10%|█         | 10/100 [00:06<00:51,  1.74it/s]Hessian random iterations:  11%|█         | 11/100 [00:07<00:54,  1.65it/s]Hessian random iterations:  12%|█▏        | 12/100 [00:07<00:55,  1.60it/s]Hessian random iterations:  13%|█▎        | 13/100 [00:08<00:54,  1.59it/s]Hessian random iterations:  14%|█▍        | 14/100 [00:09<00:55,  1.54it/s]Hessian random iterations:  15%|█▌        | 15/100 [00:09<00:56,  1.50it/s]Hessian random iterations:  16%|█▌        | 16/100 [00:10<00:55,  1.51it/s]Hessian random iterations:  17%|█▋        | 17/100 [00:11<00:53,  1.56it/s]Hessian random iterations:  18%|█▊        | 18/100 [00:11<00:55,  1.49it/s]Hessian random iterations:  19%|█▉        | 19/100 [00:12<00:54,  1.49it/s]Hessian random iterations:  20%|██        | 20/100 [00:13<00:53,  1.49it/s]Hessian random iterations:  21%|██        | 21/100 [00:14<00:53,  1.47it/s]Hessian random iterations:  22%|██▏       | 22/100 [00:14<00:52,  1.48it/s]Hessian random iterations:  23%|██▎       | 23/100 [00:15<00:51,  1.50it/s]Hessian random iterations:  24%|██▍       | 24/100 [00:15<00:50,  1.51it/s]Hessian random iterations:  25%|██▌       | 25/100 [00:16<00:45,  1.65it/s]Hessian random iterations:  26%|██▌       | 26/100 [00:16<00:41,  1.77it/s]Hessian random iterations:  27%|██▋       | 27/100 [00:17<00:39,  1.87it/s]Hessian random iterations:  28%|██▊       | 28/100 [00:17<00:37,  1.91it/s]Hessian random iterations:  29%|██▉       | 29/100 [00:18<00:39,  1.80it/s]Hessian random iterations:  30%|███       | 30/100 [00:18<00:35,  1.97it/s]Hessian random iterations:  31%|███       | 31/100 [00:19<00:32,  2.12it/s]Hessian random iterations:  32%|███▏      | 32/100 [00:19<00:29,  2.28it/s]Hessian random iterations:  33%|███▎      | 33/100 [00:20<00:28,  2.39it/s]Hessian random iterations:  34%|███▍      | 34/100 [00:20<00:26,  2.49it/s]Hessian random iterations:  35%|███▌      | 35/100 [00:20<00:25,  2.57it/s]Hessian random iterations:  36%|███▌      | 36/100 [00:21<00:24,  2.62it/s]Hessian random iterations:  37%|███▋      | 37/100 [00:21<00:25,  2.50it/s]Hessian random iterations:  38%|███▊      | 38/100 [00:22<00:26,  2.33it/s]Hessian random iterations:  39%|███▉      | 39/100 [00:22<00:26,  2.28it/s]Hessian random iterations:  40%|████      | 40/100 [00:23<00:28,  2.09it/s]Hessian random iterations:  41%|████      | 41/100 [00:23<00:26,  2.20it/s]Hessian random iterations:  42%|████▏     | 42/100 [00:24<00:27,  2.14it/s]Hessian random iterations:  43%|████▎     | 43/100 [00:24<00:27,  2.09it/s]Hessian random iterations:  44%|████▍     | 44/100 [00:25<00:27,  2.07it/s]Hessian random iterations:  45%|████▌     | 45/100 [00:25<00:26,  2.08it/s]Hessian random iterations:  46%|████▌     | 46/100 [00:25<00:26,  2.08it/s]Hessian random iterations:  47%|████▋     | 47/100 [00:26<00:25,  2.09it/s]Hessian random iterations:  48%|████▊     | 48/100 [00:26<00:24,  2.10it/s]Hessian random iterations:  49%|████▉     | 49/100 [00:27<00:25,  2.03it/s]Hessian random iterations:  50%|█████     | 50/100 [00:27<00:24,  2.06it/s]Hessian random iterations:  51%|█████     | 51/100 [00:28<00:23,  2.08it/s]Hessian random iterations:  52%|█████▏    | 52/100 [00:28<00:23,  2.07it/s]Hessian random iterations:  53%|█████▎    | 53/100 [00:29<00:23,  1.98it/s]Hessian random iterations:  54%|█████▍    | 54/100 [00:29<00:23,  1.95it/s]Hessian random iterations:  55%|█████▌    | 55/100 [00:30<00:22,  1.98it/s]Hessian random iterations:  56%|█████▌    | 56/100 [00:30<00:21,  2.04it/s]Hessian random iterations:  57%|█████▋    | 57/100 [00:31<00:20,  2.08it/s]Hessian random iterations:  58%|█████▊    | 58/100 [00:31<00:20,  2.04it/s]Hessian random iterations:  59%|█████▉    | 59/100 [00:32<00:19,  2.08it/s]Hessian random iterations:  60%|██████    | 60/100 [00:32<00:19,  2.06it/s]Hessian random iterations:  61%|██████    | 61/100 [00:33<00:18,  2.10it/s]Hessian random iterations:  62%|██████▏   | 62/100 [00:33<00:17,  2.11it/s]Hessian random iterations:  63%|██████▎   | 63/100 [00:34<00:17,  2.10it/s]Hessian random iterations:  64%|██████▍   | 64/100 [00:34<00:16,  2.13it/s]Hessian random iterations:  65%|██████▌   | 65/100 [00:35<00:16,  2.07it/s]Hessian random iterations:  66%|██████▌   | 66/100 [00:35<00:16,  2.04it/s]Hessian random iterations:  67%|██████▋   | 67/100 [00:36<00:16,  1.94it/s]Hessian random iterations:  68%|██████▊   | 68/100 [00:36<00:16,  1.96it/s]Hessian random iterations:  69%|██████▉   | 69/100 [00:37<00:14,  2.10it/s]Hessian random iterations:  70%|███████   | 70/100 [00:37<00:13,  2.25it/s]Hessian random iterations:  71%|███████   | 71/100 [00:37<00:12,  2.33it/s]Hessian random iterations:  72%|███████▏  | 72/100 [00:38<00:11,  2.37it/s]Hessian random iterations:  73%|███████▎  | 73/100 [00:38<00:11,  2.45it/s]Hessian random iterations:  74%|███████▍  | 74/100 [00:39<00:10,  2.53it/s]Hessian random iterations:  75%|███████▌  | 75/100 [00:39<00:09,  2.58it/s]Hessian random iterations:  76%|███████▌  | 76/100 [00:39<00:09,  2.62it/s]Hessian random iterations:  77%|███████▋  | 77/100 [00:40<00:09,  2.54it/s]Hessian random iterations:  78%|███████▊  | 78/100 [00:40<00:09,  2.43it/s]Hessian random iterations:  79%|███████▉  | 79/100 [00:41<00:08,  2.37it/s]Hessian random iterations:  80%|████████  | 80/100 [00:41<00:08,  2.38it/s]Hessian random iterations:  81%|████████  | 81/100 [00:41<00:07,  2.48it/s]Hessian random iterations:  82%|████████▏ | 82/100 [00:42<00:07,  2.51it/s]Hessian random iterations:  83%|████████▎ | 83/100 [00:42<00:06,  2.58it/s]Hessian random iterations:  84%|████████▍ | 84/100 [00:43<00:06,  2.59it/s]Hessian random iterations:  85%|████████▌ | 85/100 [00:43<00:05,  2.63it/s]Hessian random iterations:  86%|████████▌ | 86/100 [00:43<00:05,  2.61it/s]Hessian random iterations:  87%|████████▋ | 87/100 [00:44<00:05,  2.56it/s]Hessian random iterations:  88%|████████▊ | 88/100 [00:44<00:04,  2.60it/s]Hessian random iterations:  89%|████████▉ | 89/100 [00:44<00:04,  2.58it/s]Hessian random iterations:  90%|█████████ | 90/100 [00:45<00:03,  2.62it/s]Hessian random iterations:  91%|█████████ | 91/100 [00:45<00:03,  2.66it/s]Hessian random iterations:  92%|█████████▏| 92/100 [00:46<00:02,  2.68it/s]Hessian random iterations:  93%|█████████▎| 93/100 [00:46<00:02,  2.66it/s]Hessian random iterations:  94%|█████████▍| 94/100 [00:46<00:02,  2.69it/s]Hessian random iterations:  95%|█████████▌| 95/100 [00:47<00:01,  2.70it/s]Hessian random iterations:  96%|█████████▌| 96/100 [00:47<00:01,  2.68it/s]Hessian random iterations:  97%|█████████▋| 97/100 [00:47<00:01,  2.64it/s]Hessian random iterations:  98%|█████████▊| 98/100 [00:48<00:00,  2.68it/s]Hessian random iterations:  99%|█████████▉| 99/100 [00:48<00:00,  2.68it/s]Hessian random iterations: 100%|██████████| 100/100 [00:49<00:00,  2.66it/s]Hessian random iterations: 100%|██████████| 100/100 [00:49<00:00,  2.04it/s]
+Running GPTQ optimization:   0%|          | 0/10 [00:00<?, ?it/s]
+0it [00:00, ?it/s][A
+1it [00:01,  1.02s/it][A
+2it [00:01,  1.61it/s][A
+3it [00:01,  2.03it/s][A
+4it [00:02,  2.32it/s][A
+5it [00:02,  2.63it/s][A
+6it [00:02,  2.81it/s][A
+7it [00:03,  2.77it/s][A
+8it [00:03,  2.76it/s][A
+9it [00:03,  2.81it/s][A
+10it [00:04,  2.81it/s][A
+11it [00:04,  2.94it/s][A
+12it [00:04,  3.03it/s][A
+13it [00:05,  3.03it/s][A
+14it [00:05,  3.14it/s][A
+15it [00:05,  3.05it/s][A
+16it [00:05,  3.10it/s][A
+17it [00:06,  3.17it/s][A
+18it [00:06,  3.23it/s][A
+19it [00:06,  3.25it/s][A
+20it [00:07,  3.06it/s][A
+21it [00:07,  3.11it/s][A
+22it [00:07,  3.10it/s][A
+23it [00:08,  2.78it/s][A
+24it [00:08,  2.87it/s][A
+25it [00:08,  2.86it/s][A
+26it [00:09,  2.86it/s][A
+27it [00:09,  2.76it/s][A
+28it [00:10,  2.80it/s][A
+29it [00:10,  2.79it/s][A
+30it [00:10,  2.92it/s][A
+31it [00:11,  2.92it/s][A
+32it [00:11,  3.02it/s][A
+                       [ARunning GPTQ optimization:  10%|█         | 1/10 [00:11<01:42, 11.44s/it]
+0it [00:00, ?it/s][A
+1it [00:00,  2.38it/s][A
+2it [00:00,  2.44it/s][A
+3it [00:01,  2.75it/s][A
+4it [00:01,  2.92it/s][A
+5it [00:01,  3.05it/s][A
+6it [00:02,  3.17it/s][A
+7it [00:02,  3.15it/s][A
+8it [00:02,  3.05it/s][A
+9it [00:03,  3.14it/s][A
+10it [00:03,  3.14it/s][A
+11it [00:03,  3.03it/s][A
+12it [00:04,  2.96it/s][A
+13it [00:04,  2.92it/s][A
+14it [00:04,  3.01it/s][A
+15it [00:04,  3.12it/s][A
+16it [00:05,  3.16it/s][A
+17it [00:05,  3.13it/s][A
+18it [00:05,  3.04it/s][A
+19it [00:06,  3.05it/s][A
+20it [00:06,  3.14it/s][A
+21it [00:06,  3.18it/s][A
+22it [00:07,  3.02it/s][A
+23it [00:07,  2.95it/s][A
+24it [00:07,  3.06it/s][A
+25it [00:08,  3.01it/s][A
+26it [00:08,  3.11it/s][A
+27it [00:08,  3.13it/s][A
+28it [00:09,  3.11it/s][A
+29it [00:09,  3.19it/s][A
+30it [00:09,  3.10it/s][A
+31it [00:10,  2.91it/s][A
+32it [00:10,  2.90it/s][A
+                       [ARunning GPTQ optimization:  20%|██        | 2/10 [00:22<01:27, 10.97s/it]
+0it [00:00, ?it/s][A
+1it [00:00,  2.18it/s][A
+2it [00:00,  2.62it/s][A
+3it [00:01,  2.71it/s][A
+4it [00:01,  2.86it/s][A
+5it [00:01,  2.70it/s][A
+6it [00:02,  2.71it/s][A
+7it [00:02,  2.79it/s][A
+8it [00:02,  2.82it/s][A
+9it [00:03,  2.90it/s][A
+10it [00:03,  2.62it/s][A
+11it [00:04,  2.68it/s][A
+12it [00:04,  2.47it/s][A
+13it [00:04,  2.61it/s][A
+14it [00:05,  2.70it/s][A
+15it [00:05,  2.68it/s][A
+16it [00:05,  2.62it/s][A
+17it [00:06,  2.70it/s][A
+18it [00:06,  2.85it/s][A
+19it [00:07,  2.61it/s][A
+20it [00:07,  2.53it/s][A
+21it [00:07,  2.49it/s][A
+22it [00:08,  2.53it/s][A
+23it [00:08,  2.67it/s][A
+24it [00:09,  2.63it/s][A
+25it [00:09,  2.70it/s][A
+26it [00:09,  2.62it/s][A
+27it [00:10,  2.72it/s][A
+28it [00:10,  2.75it/s][A
+29it [00:10,  2.75it/s][A
+30it [00:11,  2.43it/s][A
+31it [00:11,  2.47it/s][A
+32it [00:12,  2.53it/s][A
+                       [ARunning GPTQ optimization:  30%|███       | 3/10 [00:34<01:20, 11.53s/it]
+0it [00:00, ?it/s][A
+1it [00:00,  2.21it/s][A
+2it [00:00,  2.47it/s][A
+3it [00:01,  2.51it/s][A
+4it [00:01,  2.29it/s][A
+5it [00:02,  2.47it/s][A
+6it [00:02,  2.52it/s][A
+7it [00:02,  2.54it/s][A
+8it [00:03,  2.70it/s][A
+9it [00:03,  2.64it/s][A
+10it [00:03,  2.56it/s][A
+11it [00:04,  2.72it/s][A
+12it [00:04,  2.71it/s][A
+13it [00:05,  2.75it/s][A
+14it [00:05,  2.84it/s][A
+15it [00:05,  2.67it/s][A
+16it [00:06,  2.72it/s][A
+17it [00:06,  2.88it/s][A
+18it [00:06,  2.89it/s][A
+19it [00:07,  2.95it/s][A
+20it [00:07,  2.91it/s][A
+21it [00:07,  3.01it/s][A
+22it [00:08,  2.94it/s][A
+23it [00:08,  3.03it/s][A
+24it [00:08,  2.80it/s][A
+25it [00:09,  2.86it/s][A
+26it [00:09,  2.84it/s][A
+27it [00:09,  2.96it/s][A
+28it [00:10,  2.66it/s][A
+29it [00:10,  2.64it/s][A
+30it [00:10,  2.76it/s][A
+31it [00:11,  2.79it/s][A
+32it [00:11,  2.65it/s][A
+                       [ARunning GPTQ optimization:  40%|████      | 4/10 [00:46<01:09, 11.64s/it]
+0it [00:00, ?it/s][A
+1it [00:00,  1.88it/s][A
+2it [00:00,  2.06it/s][A
+3it [00:01,  2.39it/s][A
+4it [00:01,  2.61it/s][A
+5it [00:02,  2.67it/s][A
+6it [00:02,  2.85it/s][A
+7it [00:02,  2.99it/s][A
+8it [00:02,  3.03it/s][A
+9it [00:03,  2.97it/s][A
+10it [00:03,  3.05it/s][A
+11it [00:03,  2.98it/s][A
+12it [00:04,  3.10it/s][A
+13it [00:04,  3.18it/s][A
+14it [00:04,  3.16it/s][A
+15it [00:05,  3.11it/s][A
+16it [00:05,  3.14it/s][A
+17it [00:05,  3.20it/s][A
+18it [00:06,  3.22it/s][A
+19it [00:06,  2.93it/s][A
+20it [00:06,  3.01it/s][A
+21it [00:07,  2.90it/s][A
+22it [00:07,  2.85it/s][A
+23it [00:07,  2.75it/s][A
+24it [00:08,  2.71it/s][A
+25it [00:08,  2.68it/s][A
+26it [00:09,  2.75it/s][A
+27it [00:09,  2.65it/s][A
+28it [00:09,  2.78it/s][A
+29it [00:10,  2.85it/s][A
+30it [00:10,  2.91it/s][A
+31it [00:10,  2.79it/s][A
+32it [00:11,  2.81it/s][A
+                       [ARunning GPTQ optimization:  50%|█████     | 5/10 [00:57<00:57, 11.50s/it]
+0it [00:00, ?it/s][A
+1it [00:00,  2.43it/s][A
+2it [00:00,  2.63it/s][A
+3it [00:01,  2.62it/s][A
+4it [00:01,  2.67it/s][A
+5it [00:01,  2.79it/s][A
+6it [00:02,  2.93it/s][A
+7it [00:02,  2.95it/s][A
+8it [00:02,  2.97it/s][A
+9it [00:03,  2.88it/s][A
+10it [00:03,  2.96it/s][A
+11it [00:03,  3.03it/s][A
+12it [00:04,  2.75it/s][A
+13it [00:04,  2.79it/s][A
+14it [00:04,  2.74it/s][A
+15it [00:05,  2.82it/s][A
+16it [00:05,  2.82it/s][A
+17it [00:06,  2.83it/s][A
+18it [00:06,  2.77it/s][A
+19it [00:06,  2.85it/s][A
+20it [00:07,  2.81it/s][A
+21it [00:07,  2.88it/s][A
+22it [00:07,  2.90it/s][A
+23it [00:08,  2.85it/s][A
+24it [00:08,  2.89it/s][A
+25it [00:08,  2.99it/s][A
+26it [00:09,  2.84it/s][A
+27it [00:09,  2.81it/s][A
+28it [00:09,  2.89it/s][A
+29it [00:10,  2.79it/s][A
+30it [00:10,  2.95it/s][A
+31it [00:10,  2.97it/s][A
+32it [00:11,  3.02it/s][A
+                       [ARunning GPTQ optimization:  60%|██████    | 6/10 [01:08<00:45, 11.41s/it]
+0it [00:00, ?it/s][A
+1it [00:00,  2.57it/s][A
+2it [00:00,  2.77it/s][A
+3it [00:01,  2.94it/s][A
+4it [00:01,  2.88it/s][A
+5it [00:01,  2.91it/s][A
+6it [00:02,  2.90it/s][A
+7it [00:02,  3.01it/s][A
+8it [00:02,  2.97it/s][A
+9it [00:03,  2.97it/s][A
+10it [00:03,  3.07it/s][A
+11it [00:03,  3.05it/s][A
+12it [00:04,  2.87it/s][A
+13it [00:04,  3.01it/s][A
+14it [00:04,  2.99it/s][A
+15it [00:05,  3.03it/s][A
+16it [00:05,  2.92it/s][A
+17it [00:05,  2.90it/s][A
+18it [00:06,  2.86it/s][A
+19it [00:06,  2.77it/s][A
+20it [00:06,  2.92it/s][A
+21it [00:07,  3.01it/s][A
+22it [00:07,  3.10it/s][A
+23it [00:07,  2.93it/s][A
+24it [00:08,  3.06it/s][A
+25it [00:08,  3.08it/s][A
+26it [00:08,  3.07it/s][A
+27it [00:09,  3.05it/s][A
+28it [00:09,  3.00it/s][A
+29it [00:09,  3.00it/s][A
+30it [00:10,  3.09it/s][A
+31it [00:10,  2.99it/s][A
+32it [00:10,  2.98it/s][A
+                       [ARunning GPTQ optimization:  70%|███████   | 7/10 [01:19<00:33, 11.22s/it]
+0it [00:00, ?it/s][A
+1it [00:00,  2.57it/s][A
+2it [00:00,  2.78it/s][A
+3it [00:01,  3.03it/s][A
+4it [00:01,  3.12it/s][A
+5it [00:01,  2.92it/s][A
+6it [00:02,  2.69it/s][A
+7it [00:02,  2.67it/s][A
+8it [00:02,  2.70it/s][A
+9it [00:03,  2.61it/s][A
+10it [00:03,  2.71it/s][A
+11it [00:04,  2.66it/s][A
+12it [00:04,  2.78it/s][A
+13it [00:04,  2.91it/s][A
+14it [00:04,  2.91it/s][A
+15it [00:05,  2.93it/s][A
+16it [00:05,  3.02it/s][A
+17it [00:06,  2.85it/s][A
+18it [00:06,  2.64it/s][A
+19it [00:06,  2.77it/s][A
+20it [00:07,  2.79it/s][A
+21it [00:07,  2.85it/s][A
+22it [00:07,  2.55it/s][A
+23it [00:08,  2.63it/s][A
+24it [00:08,  2.78it/s][A
+25it [00:09,  2.71it/s][A
+26it [00:09,  2.88it/s][A
+27it [00:09,  2.82it/s][A
+28it [00:10,  2.82it/s][A
+29it [00:10,  2.82it/s][A
+30it [00:10,  2.95it/s][A
+31it [00:11,  3.05it/s][A
+32it [00:11,  3.14it/s][A
+                       [ARunning GPTQ optimization:  80%|████████  | 8/10 [01:30<00:22, 11.27s/it]
+0it [00:00, ?it/s][A
+1it [00:00,  2.16it/s][A
+2it [00:00,  2.41it/s][A
+3it [00:01,  2.66it/s][A
+4it [00:01,  2.61it/s][A
+5it [00:01,  2.76it/s][A
+6it [00:02,  2.84it/s][A
+7it [00:02,  2.82it/s][A
+8it [00:02,  2.72it/s][A
+9it [00:03,  2.88it/s][A
+10it [00:03,  2.82it/s][A
+11it [00:03,  2.90it/s][A
+12it [00:04,  3.02it/s][A
+13it [00:04,  3.04it/s][A
+14it [00:04,  3.11it/s][A
+15it [00:05,  3.00it/s][A
+16it [00:05,  3.01it/s][A
+17it [00:05,  2.97it/s][A
+18it [00:06,  3.00it/s][A
+19it [00:06,  2.89it/s][A
+20it [00:07,  2.66it/s][A
+21it [00:07,  2.76it/s][A
+22it [00:07,  2.85it/s][A
+23it [00:08,  2.91it/s][A
+24it [00:08,  2.84it/s][A
+25it [00:08,  2.77it/s][A
+26it [00:09,  2.66it/s][A
+27it [00:09,  2.75it/s][A
+28it [00:09,  2.85it/s][A
+29it [00:10,  2.87it/s][A
+30it [00:10,  2.81it/s][A
+31it [00:10,  2.94it/s][A
+32it [00:11,  2.96it/s][A
+                       [ARunning GPTQ optimization:  90%|█████████ | 9/10 [01:42<00:11, 11.28s/it]
+0it [00:00, ?it/s][A
+1it [00:00,  2.08it/s][A
+2it [00:00,  2.50it/s][A
+3it [00:01,  2.65it/s][A
+4it [00:01,  2.74it/s][A
+5it [00:01,  2.72it/s][A
+6it [00:02,  2.67it/s][A
+7it [00:02,  2.73it/s][A
+8it [00:02,  2.79it/s][A
+9it [00:03,  2.73it/s][A
+10it [00:03,  2.86it/s][A
+11it [00:03,  2.95it/s][A
+12it [00:04,  2.98it/s][A
+13it [00:04,  3.00it/s][A
+14it [00:05,  2.90it/s][A
+15it [00:05,  2.96it/s][A
+16it [00:05,  2.99it/s][A
+17it [00:05,  3.08it/s][A
+18it [00:06,  3.03it/s][A
+19it [00:06,  2.97it/s][A
+20it [00:06,  3.02it/s][A
+21it [00:07,  2.93it/s][A
+22it [00:07,  2.98it/s][A
+23it [00:08,  2.88it/s][A
+24it [00:08,  2.98it/s][A
+25it [00:08,  2.88it/s][A
+26it [00:09,  3.01it/s][A
+27it [00:09,  3.03it/s][A
+28it [00:09,  3.04it/s][A
+29it [00:09,  3.08it/s][A
+30it [00:10,  3.10it/s][A
+31it [00:10,  3.09it/s][A
+32it [00:10,  3.17it/s][A
+                       [ARunning GPTQ optimization: 100%|██████████| 10/10 [01:53<00:00, 11.19s/it]Running GPTQ optimization: 100%|██████████| 10/10 [01:53<00:00, 11.30s/it]
+/home/jorgeba/venvs/imx/lib/python3.12/site-packages/mct_quantizers/pytorch/quantizers/weights_inferable_quantizers/weights_symmetric_inferable_quantizer.py:52: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  threshold = torch.tensor(threshold, dtype=torch.float32).to(get_working_device())
+gptq_s42 val: F1 macro 0.1819 · exactitud 0.3574
+gptq_s42 test: F1 macro 0.2313 · exactitud 0.3512
+
+Terminado. Resultados en resultados/ptq/efficientface_s42_e10
+
+real	14m41.930s
+user	29m40.666s
+sys	6m6.217s
+=== efficientface_s42 -> resultados/ptq/efficientface_s42_e10 (2026-12-09T20:33:12+01:00) · GPTQ_SLA=0
+GPTQ: use_hessian_sample_attention=False · GPTQHessianScoresConfig(per_sample=False, hessians_num_samples=32, norm_scores=True, log_norm=True, scale_log_norm=False, hessian_batch_size=32)
+Modelo: efficientface (1,276,318 parámetros), época 10, semilla 42
+{"entrenamiento": [474693, 210], "validacion": [18262, 31], "test": [279749, 70]}
+FP32 val: F1 macro 0.1824 · exactitud 0.3565 · n=18262
+FP32 test: F1 macro 0.2317 · exactitud 0.3519 · n=279749
+Comprobación FP32: {"f1_test": 0.23173666294323397, "f1_test_esperado": 0.23173666294323397, "f1_coincide": true, "mismo_orden_que_npz": true, "etiquetas_coinciden": true, "max_abs_dif_logits": 0.0, "concordancia_pred": 1.0, "logits_coinciden": true, "ok": true}
+TPC 4.0 (edgemdt_tpc): {'bits_pesos': [2, 4, 8, 16, 32], 'bits_activaciones': [8, 16]}
+
+=== mp_w50_gptq_s42: Precisión mixta 50 % + GPTQ ===
+WARNING:Model Compression Toolkit:OperatorSetNames.DEPTHWISE_CONV is not in model.
+WARNING:Model Compression Toolkit:OperatorSetNames.DEPTHWISE_CONV is not in model.
+Statistics Collection: 0it [00:00, ?it/s]Statistics Collection: 1it [00:04,  4.46s/it]Statistics Collection: 2it [00:08,  4.29s/it]Statistics Collection: 3it [00:12,  4.05s/it]Statistics Collection: 4it [00:15,  3.65s/it]Statistics Collection: 5it [00:17,  3.19s/it]Statistics Collection: 6it [00:20,  2.93s/it]Statistics Collection: 7it [00:22,  2.77s/it]Statistics Collection: 8it [00:24,  2.63s/it]Statistics Collection: 9it [00:27,  2.55s/it]Statistics Collection: 10it [00:30,  2.60s/it]Statistics Collection: 11it [00:32,  2.55s/it]Statistics Collection: 12it [00:34,  2.50s/it]Statistics Collection: 13it [00:37,  2.50s/it]Statistics Collection: 14it [00:39,  2.47s/it]Statistics Collection: 15it [00:42,  2.46s/it]Statistics Collection: 16it [00:44,  2.43s/it]Statistics Collection: 17it [00:46,  2.40s/it]Statistics Collection: 18it [00:49,  2.44s/it]Statistics Collection: 19it [00:51,  2.42s/it]Statistics Collection: 20it [00:54,  2.51s/it]Statistics Collection: 21it [00:57,  2.57s/it]Statistics Collection: 22it [00:59,  2.58s/it]Statistics Collection: 23it [01:02,  2.54s/it]Statistics Collection: 24it [01:04,  2.58s/it]Statistics Collection: 25it [01:07,  2.53s/it]Statistics Collection: 26it [01:09,  2.47s/it]Statistics Collection: 27it [01:12,  2.43s/it]Statistics Collection: 28it [01:14,  2.40s/it]Statistics Collection: 29it [01:16,  2.39s/it]Statistics Collection: 30it [01:19,  2.40s/it]Statistics Collection: 31it [01:21,  2.39s/it]Statistics Collection: 32it [01:23,  2.40s/it]Statistics Collection: 32it [01:23,  2.62s/it]
+Calculating quantization parameters:   0%|          | 0/260 [00:00<?, ?it/s]Calculating quantization parameters:  14%|█▍        | 37/260 [00:00<00:00, 367.12it/s]Calculating quantization parameters:  28%|██▊       | 74/260 [00:00<00:01, 108.27it/s]Calculating quantization parameters:  52%|█████▏    | 134/260 [00:00<00:00, 205.07it/s]Calculating quantization parameters:  72%|███████▏  | 187/260 [00:00<00:00, 274.60it/s]Calculating quantization parameters:  89%|████████▉ | 231/260 [00:06<00:01, 23.40it/s] Calculating quantization parameters: 100%|█████████▉| 259/260 [00:14<00:00, 10.14it/s]Calculating quantization parameters: 100%|██████████| 260/260 [00:19<00:00, 13.23it/s]
+0it [00:00, ?it/s]1it [00:01,  1.78s/it]2it [00:03,  1.46s/it]3it [00:04,  1.41s/it]4it [00:05,  1.38s/it]5it [00:06,  1.31s/it]6it [00:08,  1.28s/it]7it [00:09,  1.26s/it]8it [00:10,  1.26s/it]9it [00:11,  1.22s/it]10it [00:12,  1.16s/it]11it [00:13,  1.17s/it]12it [00:15,  1.18s/it]13it [00:16,  1.19s/it]14it [00:17,  1.18s/it]15it [00:18,  1.15s/it]16it [00:19,  1.16s/it]17it [00:21,  1.19s/it]18it [00:22,  1.18s/it]19it [00:23,  1.20s/it]20it [00:24,  1.19s/it]21it [00:25,  1.20s/it]22it [00:27,  1.21s/it]23it [00:28,  1.22s/it]24it [00:29,  1.19s/it]25it [00:30,  1.17s/it]26it [00:31,  1.18s/it]27it [00:32,  1.19s/it]28it [00:34,  1.22s/it]29it [00:35,  1.27s/it]30it [00:36,  1.26s/it]31it [00:38,  1.24s/it]32it [00:39,  1.26s/it]33it [00:40,  1.24s/it]34it [00:41,  1.22s/it]35it [00:42,  1.20s/it]36it [00:44,  1.21s/it]37it [00:45,  1.22s/it]38it [00:46,  1.18s/it]39it [00:47,  1.14s/it]40it [00:48,  1.16s/it]41it [00:49,  1.16s/it]42it [00:50,  1.12s/it]43it [00:51,  1.11s/it]44it [00:53,  1.14s/it]45it [00:54,  1.15s/it]46it [00:55,  1.17s/it]47it [00:56,  1.21s/it]48it [00:58,  1.21s/it]49it [00:59,  1.22s/it]50it [01:00,  1.23s/it]51it [01:01,  1.21s/it]52it [01:02,  1.20s/it]53it [01:04,  1.21s/it]54it [01:05,  1.22s/it]55it [01:06,  1.22s/it]56it [01:07,  1.23s/it]57it [01:09,  1.23s/it]58it [01:10,  1.21s/it]59it [01:11,  1.21s/it]60it [01:12,  1.17s/it]61it [01:13,  1.16s/it]62it [01:14,  1.16s/it]63it [01:16,  1.16s/it]64it [01:17,  1.16s/it]65it [01:18,  1.14s/it]66it [01:19,  1.11s/it]67it [01:20,  1.09s/it]68it [01:21,  1.09s/it]69it [01:22,  1.07s/it]70it [01:23,  1.07s/it]71it [01:24,  1.11s/it]71it [01:24,  1.19s/it]
+Welcome to the CBC MILP Solver 
+Version: 2.10.3 
+Build Date: Dec 15 2019 
+
+command line - /home/jorgeba/venvs/imx/lib/python3.12/site-packages/pulp/apis/../solverdir/cbc/linux/i64/cbc /tmp/0604c86d6ea54688949aa910c2a4a294-pulp.mps -sec 60 -timeMode elapsed -solve -printingOptions all -solution /tmp/0604c86d6ea54688949aa910c2a4a294-pulp.sol (default strategy 1)
+At line 2 NAME          MODEL
+At line 3 ROWS
+At line 148 COLUMNS
+At line 1285 RHS
+At line 1429 BOUNDS
+At line 1643 ENDATA
+Problem MODEL has 143 rows, 284 columns and 639 elements
+Coin0008I MODEL read with 0 errors
+seconds was changed from 1e+100 to 60
+Option for timeMode changed from cpu to elapsed
+Continuous objective value is 0.0659345 - 0.00 seconds
+Cgl0004I processed model has 71 rows, 211 columns (211 integer (211 of which binary)) and 351 elements
+Cbc0038I Initial state - 2 integers unsatisfied sum - 0.842449
+Cbc0038I Pass   1: suminf.    0.14041 (2) obj. 0.0862319 iterations 9
+Cbc0038I Solution found of 0.372912
+Cbc0038I Before mini branch and bound, 207 integers at bound fixed and 0 continuous
+Cbc0038I Full problem 71 rows 211 columns, reduced to 1 rows 2 columns
+Cbc0038I Mini branch and bound improved solution from 0.372912 to 0.0677872 (0.00 seconds)
+Cbc0038I Round again with cutoff of 0.0675929
+Cbc0038I Reduced cost fixing fixed 111 variables on major pass 2
+Cbc0038I Pass   2: suminf.    0.42122 (2) obj. 0.0661396 iterations 3
+Cbc0038I Pass   3: suminf.    0.81528 (2) obj. 0.0675929 iterations 10
+Cbc0038I Pass   4: suminf.    1.26757 (4) obj. 0.0675929 iterations 16
+Cbc0038I Pass   5: suminf.    0.97591 (4) obj. 0.0675929 iterations 4
+Cbc0038I Pass   6: suminf.    0.49491 (2) obj. 0.0675929 iterations 4
+Cbc0038I Pass   7: suminf.    0.26605 (2) obj. 0.0661652 iterations 2
+Cbc0038I Pass   8: suminf.    0.65317 (2) obj. 0.0675929 iterations 1
+Cbc0038I Pass   9: suminf.    1.19959 (4) obj. 0.0675929 iterations 6
+Cbc0038I Pass  10: suminf.    0.75066 (2) obj. 0.0675929 iterations 4
+Cbc0038I Pass  11: suminf.    0.88964 (2) obj. 0.0670804 iterations 2
+Cbc0038I Pass  12: suminf.    0.56970 (4) obj. 0.0675929 iterations 7
+Cbc0038I Pass  13: suminf.    0.16846 (2) obj. 0.0675929 iterations 4
+Cbc0038I Pass  14: suminf.    0.80001 (2) obj. 0.0671928 iterations 3
+Cbc0038I Pass  15: suminf.    0.90851 (2) obj. 0.0675929 iterations 2
+Cbc0038I Pass  16: suminf.    0.79239 (4) obj. 0.0675929 iterations 9
+Cbc0038I Pass  17: suminf.    0.19531 (2) obj. 0.0675929 iterations 3
+Cbc0038I Pass  18: suminf.    0.88154 (4) obj. 0.0675929 iterations 2
+Cbc0038I Pass  19: suminf.    0.03585 (2) obj. 0.0675929 iterations 2
+Cbc0038I Pass  20: suminf.    0.03585 (2) obj. 0.0675929 iterations 0
+Cbc0038I Pass  21: suminf.    0.64883 (4) obj. 0.0675929 iterations 5
+Cbc0038I Pass  22: suminf.    0.64883 (4) obj. 0.0675929 iterations 0
+Cbc0038I Pass  23: suminf.    0.12734 (2) obj. 0.0666355 iterations 2
+Cbc0038I Pass  24: suminf.    0.38695 (2) obj. 0.0675929 iterations 1
+Cbc0038I Pass  25: suminf.    1.23772 (4) obj. 0.0675929 iterations 6
+Cbc0038I Pass  26: suminf.    1.03525 (4) obj. 0.0675929 iterations 1
+Cbc0038I Pass  27: suminf.    0.80054 (2) obj. 0.0672936 iterations 2
+Cbc0038I Pass  28: suminf.    0.88169 (2) obj. 0.0675929 iterations 1
+Cbc0038I Pass  29: suminf.    0.65134 (2) obj. 0.0665068 iterations 6
+Cbc0038I Pass  30: suminf.    0.05054 (2) obj. 0.0664558 iterations 1
+Cbc0038I Pass  31: suminf.    0.35887 (2) obj. 0.0675929 iterations 1
+Cbc0038I Rounding solution of 0.0669983 is better than previous of 0.0677872
+
+Cbc0038I Before mini branch and bound, 176 integers at bound fixed and 0 continuous
+Cbc0038I Full problem 71 rows 211 columns, reduced to 2 rows 17 columns
+Cbc0038I Mini branch and bound improved solution from 0.0669983 to 0.0663525 (0.01 seconds)
+Cbc0038I Round again with cutoff of 0.0662609
+Cbc0038I Reduced cost fixing fixed 130 variables on major pass 3
+Cbc0038I Pass  31: suminf.    0.84245 (2) obj. 0.0659345 iterations 26
+Cbc0038I Pass  32: suminf.    0.95363 (2) obj. 0.0662609 iterations 9
+Cbc0038I Pass  33: suminf.    0.46874 (2) obj. 0.0662609 iterations 2
+Cbc0038I Pass  34: suminf.    0.40800 (2) obj. 0.0661637 iterations 1
+Cbc0038I Pass  35: suminf.    0.46874 (2) obj. 0.0662609 iterations 1
+Cbc0038I Pass  36: suminf.    0.15292 (4) obj. 0.0662609 iterations 3
+Cbc0038I Pass  37: suminf.    0.03210 (2) obj. 0.0662484 iterations 1
+Cbc0038I Pass  38: suminf.    0.03993 (2) obj. 0.0662609 iterations 1
+Cbc0038I Pass  39: suminf.    0.14360 (4) obj. 0.0662609 iterations 4
+Cbc0038I Pass  40: suminf.    0.14360 (4) obj. 0.0662609 iterations 0
+Cbc0038I Pass  41: suminf.    0.72813 (2) obj. 0.0662609 iterations 2
+Cbc0038I Pass  42: suminf.    0.59765 (2) obj. 0.066052 iterations 1
+Cbc0038I Pass  43: suminf.    0.25520 (2) obj. 0.0662519 iterations 4
+Cbc0038I Pass  44: suminf.    0.25520 (2) obj. 0.0662519 iterations 0
+Cbc0038I Pass  45: suminf.    0.26084 (2) obj. 0.0662609 iterations 1
+Cbc0038I Pass  46: suminf.    1.01251 (4) obj. 0.0662609 iterations 3
+Cbc0038I Pass  47: suminf.    1.01251 (4) obj. 0.0662609 iterations 0
+Cbc0038I Pass  48: suminf.    0.57909 (2) obj. 0.0662609 iterations 2
+Cbc0038I Pass  49: suminf.    0.50000 (2) obj. 0.0661343 iterations 1
+Cbc0038I Pass  50: suminf.    1.10518 (4) obj. 0.0662609 iterations 5
+Cbc0038I Pass  51: suminf.    1.06144 (4) obj. 0.0662609 iterations 1
+Cbc0038I Pass  52: suminf.    0.24968 (2) obj. 0.0662609 iterations 2
+Cbc0038I Pass  53: suminf.    0.18728 (2) obj. 0.066161 iterations 1
+Cbc0038I Pass  54: suminf.    0.18624 (2) obj. 0.0661729 iterations 2
+Cbc0038I Pass  55: suminf.    0.18624 (2) obj. 0.0661729 iterations 0
+Cbc0038I Pass  56: suminf.    0.24120 (2) obj. 0.0662609 iterations 1
+Cbc0038I Pass  57: suminf.    0.42358 (4) obj. 0.0662609 iterations 3
+Cbc0038I Pass  58: suminf.    0.06659 (2) obj. 0.0662118 iterations 1
+Cbc0038I Pass  59: suminf.    0.09724 (2) obj. 0.0662609 iterations 1
+Cbc0038I Pass  60: suminf.    0.39384 (4) obj. 0.0662609 iterations 4
+Cbc0038I No solution found this major pass
+Cbc0038I Before mini branch and bound, 189 integers at bound fixed and 0 continuous
+Cbc0038I Full problem 71 rows 211 columns, reduced to 1 rows 11 columns
+Cbc0038I Mini branch and bound did not improve solution (0.01 seconds)
+Cbc0038I After 0.01 seconds - Feasibility pump exiting with objective of 0.0663525 - took 0.01 seconds
+Cbc0012I Integer solution of 0.066352473 found by feasibility pump after 0 iterations and 0 nodes (0.01 seconds)
+Cbc0038I Full problem 71 rows 211 columns, reduced to 1 rows 5 columns
+Cbc0031I 6 added rows had average density of 8.6666667
+Cbc0013I At root node, 6 cuts changed objective from 0.065934485 to 0.066324397 in 10 passes
+Cbc0014I Cut generator 0 (Probing) - 12 row cuts average 2.0 elements, 3 column cuts (3 active)  in 0.000 seconds - new frequency is 1
+Cbc0014I Cut generator 1 (Gomory) - 7 row cuts average 8.6 elements, 0 column cuts (0 active)  in 0.000 seconds - new frequency is 1
+Cbc0014I Cut generator 2 (Knapsack) - 18 row cuts average 5.2 elements, 0 column cuts (0 active)  in 0.001 seconds - new frequency is 1
+Cbc0014I Cut generator 3 (Clique) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.000 seconds - new frequency is -100
+Cbc0014I Cut generator 4 (MixedIntegerRounding2) - 12 row cuts average 9.8 elements, 0 column cuts (0 active)  in 0.000 seconds - new frequency is 1
+Cbc0014I Cut generator 5 (FlowCover) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.000 seconds - new frequency is -100
+Cbc0014I Cut generator 6 (TwoMirCuts) - 40 row cuts average 11.0 elements, 0 column cuts (0 active)  in 0.000 seconds - new frequency is 1
+Cbc0010I After 0 nodes, 1 on tree, 0.066352473 best solution, best possible 0.066324397 (0.02 seconds)
+Cbc0001I Search completed - best objective 0.06635247331155478, took 46 iterations and 2 nodes (0.02 seconds)
+Cbc0032I Strong branching done 28 times (86 iterations), fathomed 0 nodes and fixed 0 variables
+Cbc0035I Maximum depth 0, 131 variables fixed on reduced cost
+Cuts at root node changed objective from 0.0659345 to 0.0663244
+Probing was tried 12 times and created 20 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Gomory was tried 10 times and created 7 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Knapsack was tried 10 times and created 18 cuts of which 0 were active after adding rounds of cuts (0.001 seconds)
+Clique was tried 10 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+MixedIntegerRounding2 was tried 10 times and created 12 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+FlowCover was tried 10 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+TwoMirCuts was tried 10 times and created 40 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+ZeroHalf was tried 1 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+
+Result - Optimal solution found
+
+Objective value:                0.06635247
+Enumerated nodes:               2
+Total iterations:               46
+Time (CPU seconds):             0.02
+Time (Wallclock seconds):       0.02
+
+Option for printingOptions changed from normal to all
+Total time (CPU seconds):       0.02   (Wallclock seconds):       0.02
+
+Estimating representative dataset size: 0it [00:00, ?it/s]Estimating representative dataset size: 32it [00:00, 775825.02it/s]
+Hessian random iterations:   0%|          | 0/100 [00:00<?, ?it/s]Hessian random iterations:   1%|          | 1/100 [00:02<03:23,  2.06s/it]Hessian random iterations:   2%|▏         | 2/100 [00:02<01:50,  1.13s/it]Hessian random iterations:   3%|▎         | 3/100 [00:02<01:17,  1.25it/s]Hessian random iterations:   4%|▍         | 4/100 [00:03<01:00,  1.58it/s]Hessian random iterations:   5%|▌         | 5/100 [00:03<00:50,  1.86it/s]Hessian random iterations:   6%|▌         | 6/100 [00:04<00:45,  2.07it/s]Hessian random iterations:   7%|▋         | 7/100 [00:04<00:42,  2.21it/s]Hessian random iterations:   8%|▊         | 8/100 [00:04<00:40,  2.28it/s]Hessian random iterations:   9%|▉         | 9/100 [00:05<00:37,  2.40it/s]Hessian random iterations:  10%|█         | 10/100 [00:05<00:36,  2.47it/s]Hessian random iterations:  11%|█         | 11/100 [00:06<00:36,  2.43it/s]Hessian random iterations:  12%|█▏        | 12/100 [00:06<00:38,  2.28it/s]Hessian random iterations:  13%|█▎        | 13/100 [00:06<00:37,  2.34it/s]Hessian random iterations:  14%|█▍        | 14/100 [00:07<00:35,  2.40it/s]Hessian random iterations:  15%|█▌        | 15/100 [00:07<00:35,  2.41it/s]Hessian random iterations:  16%|█▌        | 16/100 [00:08<00:33,  2.51it/s]Hessian random iterations:  17%|█▋        | 17/100 [00:08<00:32,  2.59it/s]Hessian random iterations:  18%|█▊        | 18/100 [00:08<00:32,  2.50it/s]Hessian random iterations:  19%|█▉        | 19/100 [00:09<00:32,  2.52it/s]Hessian random iterations:  20%|██        | 20/100 [00:09<00:31,  2.53it/s]Hessian random iterations:  21%|██        | 21/100 [00:10<00:31,  2.50it/s]Hessian random iterations:  22%|██▏       | 22/100 [00:10<00:31,  2.49it/s]Hessian random iterations:  23%|██▎       | 23/100 [00:10<00:30,  2.55it/s]Hessian random iterations:  24%|██▍       | 24/100 [00:11<00:29,  2.55it/s]Hessian random iterations:  25%|██▌       | 25/100 [00:11<00:28,  2.62it/s]Hessian random iterations:  26%|██▌       | 26/100 [00:11<00:27,  2.65it/s]Hessian random iterations:  27%|██▋       | 27/100 [00:12<00:27,  2.64it/s]Hessian random iterations:  28%|██▊       | 28/100 [00:12<00:27,  2.59it/s]Hessian random iterations:  29%|██▉       | 29/100 [00:13<00:26,  2.63it/s]Hessian random iterations:  30%|███       | 30/100 [00:13<00:27,  2.56it/s]Hessian random iterations:  31%|███       | 31/100 [00:13<00:26,  2.59it/s]Hessian random iterations:  32%|███▏      | 32/100 [00:14<00:25,  2.63it/s]Hessian random iterations:  33%|███▎      | 33/100 [00:14<00:25,  2.60it/s]Hessian random iterations:  34%|███▍      | 34/100 [00:15<00:25,  2.64it/s]Hessian random iterations:  35%|███▌      | 35/100 [00:15<00:24,  2.67it/s]Hessian random iterations:  36%|███▌      | 36/100 [00:15<00:24,  2.65it/s]Hessian random iterations:  37%|███▋      | 37/100 [00:16<00:23,  2.64it/s]Hessian random iterations:  38%|███▊      | 38/100 [00:16<00:24,  2.55it/s]Hessian random iterations:  39%|███▉      | 39/100 [00:16<00:23,  2.61it/s]Hessian random iterations:  40%|████      | 40/100 [00:17<00:22,  2.64it/s]Hessian random iterations:  41%|████      | 41/100 [00:17<00:22,  2.61it/s]Hessian random iterations:  42%|████▏     | 42/100 [00:18<00:21,  2.64it/s]Hessian random iterations:  43%|████▎     | 43/100 [00:18<00:21,  2.64it/s]Hessian random iterations:  44%|████▍     | 44/100 [00:18<00:21,  2.61it/s]Hessian random iterations:  45%|████▌     | 45/100 [00:19<00:21,  2.60it/s]Hessian random iterations:  46%|████▌     | 46/100 [00:19<00:21,  2.57it/s]Hessian random iterations:  47%|████▋     | 47/100 [00:20<00:20,  2.60it/s]Hessian random iterations:  48%|████▊     | 48/100 [00:20<00:19,  2.61it/s]Hessian random iterations:  49%|████▉     | 49/100 [00:20<00:19,  2.59it/s]Hessian random iterations:  50%|█████     | 50/100 [00:21<00:19,  2.57it/s]Hessian random iterations:  51%|█████     | 51/100 [00:21<00:19,  2.54it/s]Hessian random iterations:  52%|█████▏    | 52/100 [00:21<00:18,  2.61it/s]Hessian random iterations:  53%|█████▎    | 53/100 [00:22<00:17,  2.66it/s]Hessian random iterations:  54%|█████▍    | 54/100 [00:22<00:17,  2.68it/s]Hessian random iterations:  55%|█████▌    | 55/100 [00:23<00:17,  2.63it/s]Hessian random iterations:  56%|█████▌    | 56/100 [00:23<00:17,  2.58it/s]Hessian random iterations:  57%|█████▋    | 57/100 [00:23<00:16,  2.63it/s]Hessian random iterations:  58%|█████▊    | 58/100 [00:24<00:16,  2.56it/s]Hessian random iterations:  59%|█████▉    | 59/100 [00:24<00:19,  2.09it/s]Hessian random iterations:  60%|██████    | 60/100 [00:25<00:21,  1.88it/s]Hessian random iterations:  61%|██████    | 61/100 [00:26<00:19,  2.00it/s]Hessian random iterations:  62%|██████▏   | 62/100 [00:26<00:17,  2.12it/s]Hessian random iterations:  63%|██████▎   | 63/100 [00:26<00:16,  2.22it/s]Hessian random iterations:  64%|██████▍   | 64/100 [00:27<00:15,  2.34it/s]Hessian random iterations:  65%|██████▌   | 65/100 [00:27<00:14,  2.43it/s]Hessian random iterations:  66%|██████▌   | 66/100 [00:27<00:13,  2.51it/s]Hessian random iterations:  67%|██████▋   | 67/100 [00:28<00:13,  2.52it/s]Hessian random iterations:  68%|██████▊   | 68/100 [00:28<00:12,  2.47it/s]Hessian random iterations:  69%|██████▉   | 69/100 [00:29<00:12,  2.43it/s]Hessian random iterations:  70%|███████   | 70/100 [00:29<00:11,  2.50it/s]Hessian random iterations:  71%|███████   | 71/100 [00:29<00:11,  2.54it/s]Hessian random iterations:  72%|███████▏  | 72/100 [00:30<00:10,  2.55it/s]Hessian random iterations:  73%|███████▎  | 73/100 [00:30<00:10,  2.54it/s]Hessian random iterations:  74%|███████▍  | 74/100 [00:31<00:10,  2.54it/s]Hessian random iterations:  75%|███████▌  | 75/100 [00:31<00:09,  2.60it/s]Hessian random iterations:  76%|███████▌  | 76/100 [00:31<00:09,  2.61it/s]Hessian random iterations:  77%|███████▋  | 77/100 [00:32<00:08,  2.58it/s]Hessian random iterations:  78%|███████▊  | 78/100 [00:32<00:08,  2.62it/s]Hessian random iterations:  79%|███████▉  | 79/100 [00:33<00:08,  2.57it/s]Hessian random iterations:  80%|████████  | 80/100 [00:33<00:07,  2.58it/s]Hessian random iterations:  81%|████████  | 81/100 [00:33<00:07,  2.42it/s]Hessian random iterations:  82%|████████▏ | 82/100 [00:34<00:07,  2.45it/s]Hessian random iterations:  83%|████████▎ | 83/100 [00:34<00:06,  2.50it/s]Hessian random iterations:  84%|████████▍ | 84/100 [00:35<00:06,  2.52it/s]Hessian random iterations:  85%|████████▌ | 85/100 [00:35<00:05,  2.56it/s]Hessian random iterations:  86%|████████▌ | 86/100 [00:35<00:05,  2.48it/s]Hessian random iterations:  87%|████████▋ | 87/100 [00:36<00:05,  2.50it/s]Hessian random iterations:  88%|████████▊ | 88/100 [00:36<00:04,  2.48it/s]Hessian random iterations:  89%|████████▉ | 89/100 [00:37<00:04,  2.51it/s]Hessian random iterations:  90%|█████████ | 90/100 [00:37<00:03,  2.57it/s]Hessian random iterations:  91%|█████████ | 91/100 [00:37<00:03,  2.61it/s]Hessian random iterations:  92%|█████████▏| 92/100 [00:38<00:03,  2.58it/s]Hessian random iterations:  93%|█████████▎| 93/100 [00:38<00:02,  2.59it/s]Hessian random iterations:  94%|█████████▍| 94/100 [00:38<00:02,  2.57it/s]Hessian random iterations:  95%|█████████▌| 95/100 [00:39<00:01,  2.58it/s]Hessian random iterations:  96%|█████████▌| 96/100 [00:39<00:01,  2.58it/s]Hessian random iterations:  97%|█████████▋| 97/100 [00:40<00:01,  2.60it/s]Hessian random iterations:  98%|█████████▊| 98/100 [00:40<00:00,  2.60it/s]Hessian random iterations:  99%|█████████▉| 99/100 [00:40<00:00,  2.60it/s]Hessian random iterations: 100%|██████████| 100/100 [00:41<00:00,  2.57it/s]Hessian random iterations: 100%|██████████| 100/100 [00:41<00:00,  2.42it/s]
+Running GPTQ optimization:   0%|          | 0/10 [00:00<?, ?it/s]
+0it [00:00, ?it/s][A
+1it [00:01,  1.75s/it][A
+2it [00:02,  1.00s/it][A
+3it [00:02,  1.38it/s][A
+4it [00:02,  1.73it/s][A
+5it [00:03,  1.93it/s][A
+6it [00:03,  2.15it/s][A
+7it [00:04,  2.32it/s][A
+8it [00:04,  2.47it/s][A
+9it [00:04,  2.67it/s][A
+10it [00:05,  2.61it/s][A
+11it [00:05,  2.62it/s][A
+12it [00:05,  2.76it/s][A
+13it [00:06,  2.60it/s][A
+14it [00:06,  2.67it/s][A
+15it [00:07,  2.59it/s][A
+16it [00:07,  2.63it/s][A
+17it [00:07,  2.70it/s][A
+18it [00:08,  2.65it/s][A
+19it [00:08,  2.70it/s][A
+20it [00:08,  2.62it/s][A
+21it [00:09,  2.46it/s][A
+22it [00:09,  2.53it/s][A
+23it [00:10,  2.57it/s][A
+24it [00:10,  2.69it/s][A
+25it [00:10,  2.82it/s][A
+26it [00:11,  2.78it/s][A
+27it [00:11,  2.84it/s][A
+28it [00:11,  2.86it/s][A
+29it [00:12,  2.80it/s][A
+30it [00:12,  2.88it/s][A
+31it [00:12,  2.88it/s][A
+32it [00:13,  2.85it/s][A
+                       [ARunning GPTQ optimization:  10%|█         | 1/10 [00:13<01:59, 13.32s/it]
+0it [00:00, ?it/s][A
+1it [00:00,  2.26it/s][A
+2it [00:00,  2.71it/s][A
+3it [00:01,  2.74it/s][A
+4it [00:01,  2.64it/s][A
+5it [00:01,  2.62it/s][A
+6it [00:02,  2.56it/s][A
+7it [00:02,  2.72it/s][A
+8it [00:03,  2.58it/s][A
+9it [00:03,  2.72it/s][A
+10it [00:03,  2.86it/s][A
+11it [00:04,  2.86it/s][A
+12it [00:04,  2.97it/s][A
+13it [00:04,  3.09it/s][A
+14it [00:04,  3.17it/s][A
+15it [00:05,  2.99it/s][A
+16it [00:05,  3.04it/s][A
+17it [00:05,  3.12it/s][A
+18it [00:06,  3.01it/s][A
+19it [00:06,  3.11it/s][A
+20it [00:06,  3.18it/s][A
+21it [00:07,  3.22it/s][A
+22it [00:07,  3.28it/s][A
+23it [00:07,  3.12it/s][A
+24it [00:08,  2.93it/s][A
+25it [00:08,  2.97it/s][A
+26it [00:08,  2.98it/s][A
+27it [00:09,  2.83it/s][A
+28it [00:09,  2.90it/s][A
+29it [00:09,  2.94it/s][A
+30it [00:10,  2.85it/s][A
+31it [00:10,  2.98it/s][A
+32it [00:10,  2.90it/s][A
+                       [ARunning GPTQ optimization:  20%|██        | 2/10 [00:24<01:35, 11.98s/it]
+0it [00:00, ?it/s][A
+1it [00:00,  2.37it/s][A
+2it [00:00,  2.38it/s][A
+3it [00:01,  2.59it/s][A
+4it [00:01,  2.71it/s][A
+5it [00:01,  2.64it/s][A
+6it [00:02,  2.65it/s][A
+7it [00:02,  2.79it/s][A
+8it [00:02,  2.81it/s][A
+9it [00:03,  2.81it/s][A
+10it [00:03,  2.89it/s][A
+11it [00:04,  2.76it/s][A
+12it [00:04,  2.81it/s][A
+13it [00:04,  2.91it/s][A
+14it [00:05,  2.83it/s][A
+15it [00:05,  2.85it/s][A
+16it [00:05,  2.96it/s][A
+17it [00:06,  2.96it/s][A
+18it [00:06,  2.98it/s][A
+19it [00:06,  2.97it/s][A
+20it [00:07,  3.05it/s][A
+21it [00:07,  2.96it/s][A
+22it [00:07,  3.00it/s][A
+23it [00:08,  3.05it/s][A
+24it [00:08,  2.92it/s][A
+25it [00:08,  2.96it/s][A
+26it [00:09,  2.96it/s][A
+27it [00:09,  2.85it/s][A
+28it [00:09,  2.92it/s][A
+29it [00:10,  2.95it/s][A
+30it [00:10,  2.97it/s][A
+31it [00:10,  2.90it/s][A
+32it [00:11,  2.70it/s][A
+                       [ARunning GPTQ optimization:  30%|███       | 3/10 [00:35<01:21, 11.68s/it]
+0it [00:00, ?it/s][A
+1it [00:00,  2.33it/s][A
+2it [00:00,  2.50it/s][A
+3it [00:01,  2.56it/s][A
+4it [00:01,  2.73it/s][A
+5it [00:01,  2.82it/s][A
+6it [00:02,  2.82it/s][A
+7it [00:02,  2.87it/s][A
+8it [00:02,  2.89it/s][A
+9it [00:03,  2.93it/s][A
+10it [00:03,  2.88it/s][A
+11it [00:03,  2.95it/s][A
+12it [00:04,  2.88it/s][A
+13it [00:04,  2.73it/s][A
+14it [00:05,  2.73it/s][A
+15it [00:05,  2.75it/s][A
+16it [00:05,  2.83it/s][A
+17it [00:06,  2.58it/s][A
+18it [00:06,  2.70it/s][A
+19it [00:06,  2.79it/s][A
+20it [00:07,  2.89it/s][A
+21it [00:07,  3.02it/s][A
+22it [00:07,  3.06it/s][A
+23it [00:08,  2.92it/s][A
+24it [00:08,  2.76it/s][A
+25it [00:08,  2.85it/s][A
+26it [00:09,  2.78it/s][A
+27it [00:09,  2.89it/s][A
+28it [00:10,  2.71it/s][A
+29it [00:10,  2.72it/s][A
+30it [00:10,  2.59it/s][A
+31it [00:11,  2.76it/s][A
+32it [00:11,  2.90it/s][A
+                       [ARunning GPTQ optimization:  40%|████      | 4/10 [00:47<01:09, 11.60s/it]
+0it [00:00, ?it/s][A
+1it [00:00,  1.87it/s][A
+2it [00:00,  2.05it/s][A
+3it [00:01,  2.08it/s][A
+4it [00:01,  2.30it/s][A
+5it [00:02,  2.50it/s][A
+6it [00:02,  2.51it/s][A
+7it [00:02,  2.51it/s][A
+8it [00:03,  2.67it/s][A
+9it [00:03,  2.75it/s][A
+10it [00:03,  2.79it/s][A
+11it [00:04,  2.83it/s][A
+12it [00:04,  2.82it/s][A
+13it [00:05,  2.76it/s][A
+14it [00:05,  2.77it/s][A
+15it [00:05,  2.65it/s][A
+16it [00:06,  2.79it/s][A
+17it [00:06,  2.66it/s][A
+18it [00:07,  2.45it/s][A
+19it [00:07,  2.32it/s][A
+20it [00:07,  2.45it/s][A
+21it [00:08,  2.58it/s][A
+22it [00:08,  2.50it/s][A
+23it [00:09,  2.54it/s][A
+24it [00:09,  2.50it/s][A
+25it [00:09,  2.60it/s][A
+26it [00:10,  2.75it/s][A
+27it [00:10,  2.77it/s][A
+28it [00:10,  2.83it/s][A
+29it [00:11,  2.80it/s][A
+30it [00:11,  2.81it/s][A
+31it [00:11,  2.90it/s][A
+32it [00:12,  2.92it/s][A
+                       [ARunning GPTQ optimization:  50%|█████     | 5/10 [00:59<00:59, 11.83s/it]
+0it [00:00, ?it/s][A
+1it [00:00,  1.58it/s][A
+2it [00:01,  1.87it/s][A
+3it [00:01,  1.97it/s][A
+4it [00:01,  2.16it/s][A
+5it [00:02,  2.18it/s][A
+6it [00:02,  2.38it/s][A
+7it [00:03,  2.42it/s][A
+8it [00:03,  2.59it/s][A
+9it [00:03,  2.68it/s][A
+10it [00:04,  2.70it/s][A
+11it [00:04,  2.76it/s][A
+12it [00:04,  2.85it/s][A
+13it [00:05,  2.71it/s][A
+14it [00:05,  2.74it/s][A
+15it [00:05,  2.76it/s][A
+16it [00:06,  2.58it/s][A
+17it [00:06,  2.48it/s][A
+18it [00:07,  2.42it/s][A
+19it [00:07,  2.52it/s][A
+20it [00:08,  2.60it/s][A
+21it [00:08,  2.64it/s][A
+22it [00:08,  2.74it/s][A
+23it [00:09,  2.80it/s][A
+24it [00:09,  2.84it/s][A
+25it [00:09,  2.91it/s][A
+26it [00:10,  2.90it/s][A
+27it [00:10,  2.55it/s][A
+28it [00:11,  2.40it/s][A
+29it [00:11,  2.41it/s][A
+30it [00:11,  2.61it/s][A
+31it [00:12,  2.65it/s][A
+32it [00:12,  2.57it/s][A
+                       [ARunning GPTQ optimization:  60%|██████    | 6/10 [01:12<00:48, 12.10s/it]
+0it [00:00, ?it/s][A
+1it [00:00,  2.22it/s][A
+2it [00:00,  2.02it/s][A
+3it [00:01,  2.37it/s][A
+4it [00:01,  2.31it/s][A
+5it [00:02,  2.50it/s][A
+6it [00:02,  2.50it/s][A
+7it [00:02,  2.54it/s][A
+8it [00:03,  2.59it/s][A
+9it [00:03,  2.58it/s][A
+10it [00:03,  2.66it/s][A
+11it [00:04,  2.64it/s][A
+12it [00:04,  2.74it/s][A
+13it [00:05,  2.73it/s][A
+14it [00:05,  2.72it/s][A
+15it [00:05,  2.81it/s][A
+16it [00:06,  2.92it/s][A
+17it [00:06,  2.90it/s][A
+18it [00:06,  2.85it/s][A
+19it [00:07,  2.76it/s][A
+20it [00:07,  2.81it/s][A
+21it [00:07,  2.71it/s][A
+22it [00:08,  2.78it/s][A
+23it [00:08,  2.81it/s][A
+24it [00:08,  2.81it/s][A
+25it [00:09,  2.91it/s][A
+26it [00:09,  2.85it/s][A
+27it [00:09,  2.99it/s][A
+28it [00:10,  2.84it/s][A
+29it [00:10,  2.82it/s][A
+30it [00:11,  2.79it/s][A
+31it [00:11,  2.87it/s][A
+32it [00:11,  2.83it/s][A
+                       [ARunning GPTQ optimization:  70%|███████   | 7/10 [01:23<00:36, 12.01s/it]
+0it [00:00, ?it/s][A
+1it [00:00,  2.44it/s][A
+2it [00:00,  2.82it/s][A
+3it [00:01,  2.68it/s][A
+4it [00:01,  2.64it/s][A
+5it [00:01,  2.75it/s][A
+6it [00:02,  2.80it/s][A
+7it [00:02,  2.83it/s][A
+8it [00:02,  2.72it/s][A
+9it [00:03,  2.86it/s][A
+10it [00:03,  2.68it/s][A
+11it [00:03,  2.80it/s][A
+12it [00:04,  2.93it/s][A
+13it [00:04,  2.98it/s][A
+14it [00:04,  2.90it/s][A
+15it [00:05,  2.97it/s][A
+16it [00:05,  3.05it/s][A
+17it [00:05,  3.01it/s][A
+18it [00:06,  2.96it/s][A
+19it [00:06,  2.89it/s][A
+20it [00:06,  2.93it/s][A
+21it [00:07,  2.93it/s][A
+22it [00:07,  2.89it/s][A
+23it [00:08,  2.99it/s][A
+24it [00:08,  3.03it/s][A
+25it [00:08,  2.91it/s][A
+26it [00:09,  2.91it/s][A
+27it [00:09,  2.80it/s][A
+28it [00:09,  2.84it/s][A
+29it [00:10,  2.80it/s][A
+30it [00:10,  2.68it/s][A
+31it [00:10,  2.70it/s][A
+32it [00:11,  2.62it/s][A
+                       [ARunning GPTQ optimization:  80%|████████  | 8/10 [01:35<00:23, 11.82s/it]
+0it [00:00, ?it/s][A
+1it [00:00,  2.30it/s][A
+2it [00:00,  2.51it/s][A
+3it [00:01,  2.68it/s][A
+4it [00:01,  2.73it/s][A
+5it [00:01,  2.83it/s][A
+6it [00:02,  2.95it/s][A
+7it [00:02,  2.69it/s][A
+8it [00:03,  2.54it/s][A
+9it [00:03,  2.51it/s][A
+10it [00:03,  2.70it/s][A
+11it [00:04,  2.78it/s][A
+12it [00:04,  2.85it/s][A
+13it [00:04,  2.78it/s][A
+14it [00:05,  2.82it/s][A
+15it [00:05,  2.60it/s][A
+16it [00:05,  2.66it/s][A
+17it [00:06,  2.39it/s][A
+18it [00:06,  2.34it/s][A
+19it [00:07,  2.34it/s][A
+20it [00:07,  2.49it/s][A
+21it [00:08,  2.42it/s][A
+22it [00:08,  2.45it/s][A
+23it [00:08,  2.45it/s][A
+24it [00:09,  2.50it/s][A
+25it [00:09,  2.69it/s][A
+26it [00:09,  2.72it/s][A
+27it [00:10,  2.84it/s][A
+28it [00:10,  2.90it/s][A
+29it [00:11,  2.72it/s][A
+30it [00:11,  2.77it/s][A
+31it [00:11,  2.85it/s][A
+32it [00:12,  2.86it/s][A
+                       [ARunning GPTQ optimization:  90%|█████████ | 9/10 [01:47<00:11, 11.91s/it]
+0it [00:00, ?it/s][A
+1it [00:00,  2.07it/s][A
+2it [00:00,  2.39it/s][A
+3it [00:01,  2.55it/s][A
+4it [00:01,  2.50it/s][A
+5it [00:02,  2.45it/s][A
+6it [00:02,  2.61it/s][A
+7it [00:02,  2.40it/s][A
+8it [00:03,  2.56it/s][A
+9it [00:03,  2.60it/s][A
+10it [00:03,  2.74it/s][A
+11it [00:04,  2.67it/s][A
+12it [00:04,  2.75it/s][A
+13it [00:04,  2.78it/s][A
+14it [00:05,  2.86it/s][A
+15it [00:05,  2.71it/s][A
+16it [00:06,  2.73it/s][A
+17it [00:06,  2.82it/s][A
+18it [00:06,  2.89it/s][A
+19it [00:07,  2.89it/s][A
+20it [00:07,  2.77it/s][A
+21it [00:07,  2.69it/s][A
+22it [00:08,  2.77it/s][A
+23it [00:08,  2.89it/s][A
+24it [00:08,  2.79it/s][A
+25it [00:09,  2.69it/s][A
+26it [00:09,  2.74it/s][A
+27it [00:10,  2.47it/s][A
+28it [00:10,  2.41it/s][A
+29it [00:10,  2.54it/s][A
+30it [00:11,  2.62it/s][A
+31it [00:11,  2.77it/s][A
+32it [00:11,  2.83it/s][A
+                       [ARunning GPTQ optimization: 100%|██████████| 10/10 [01:59<00:00, 11.94s/it]Running GPTQ optimization: 100%|██████████| 10/10 [01:59<00:00, 11.94s/it]
+/home/jorgeba/venvs/imx/lib/python3.12/site-packages/mct_quantizers/pytorch/quantizers/weights_inferable_quantizers/weights_symmetric_inferable_quantizer.py:52: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  threshold = torch.tensor(threshold, dtype=torch.float32).to(get_working_device())
+mp_w50_gptq_s42 val: F1 macro 0.1775 · exactitud 0.3634
+mp_w50_gptq_s42 test: F1 macro 0.2294 · exactitud 0.3525
+
+Terminado. Resultados en resultados/ptq/efficientface_s42_e10
+
+real	15m38.806s
+user	30m59.710s
+sys	5m18.467s

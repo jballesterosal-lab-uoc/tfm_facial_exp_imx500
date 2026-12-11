@@ -1,0 +1,366 @@
+=== mobilenetv2_s42 -> resultados/ptq/prueba2_gptq_sinsla_mobilenetv2_s42 (2026-12-09T17:13:04+01:00) · GPTQ_SLA=0
+GPTQ: use_hessian_sample_attention=False · GPTQHessianScoresConfig(per_sample=False, hessians_num_samples=32, norm_scores=True, log_norm=True, scale_log_norm=False, hessian_batch_size=32)
+Modelo: mobilenetv2 (2,234,120 parámetros), época 10, semilla 42
+{"entrenamiento": [474693, 210], "validacion": [2000, 31], "test": [2000, 69]}
+FP32 val: F1 macro 0.2263 · exactitud 0.4280 · n=2000
+FP32 test: F1 macro 0.2199 · exactitud 0.4155 · n=2000
+AVISO: --limite-fotogramas activo; se omite la comprobación FP32. Solo sirve para probar la cadena.
+TPC 4.0 (edgemdt_tpc): {'bits_pesos': [2, 4, 8, 16, 32], 'bits_activaciones': [8, 16]}
+
+=== gptq_s42: GPTQ W8A8 ===
+WARNING:Model Compression Toolkit:OperatorSetNames.DEPTHWISE_CONV is not in model.
+Statistics Collection: 0it [00:00, ?it/s]Statistics Collection: 1it [00:03,  3.32s/it]Statistics Collection: 2it [00:06,  3.46s/it]Statistics Collection: 3it [00:10,  3.39s/it]Statistics Collection: 4it [00:13,  3.40s/it]Statistics Collection: 5it [00:16,  3.26s/it]Statistics Collection: 6it [00:19,  3.30s/it]Statistics Collection: 7it [00:23,  3.31s/it]Statistics Collection: 8it [00:26,  3.27s/it]Statistics Collection: 9it [00:30,  3.38s/it]Statistics Collection: 10it [00:33,  3.39s/it]Statistics Collection: 11it [00:37,  3.47s/it]Statistics Collection: 12it [00:40,  3.37s/it]Statistics Collection: 13it [00:43,  3.34s/it]Statistics Collection: 14it [00:46,  3.35s/it]Statistics Collection: 15it [00:50,  3.36s/it]Statistics Collection: 16it [00:53,  3.39s/it]Statistics Collection: 17it [00:57,  3.42s/it]Statistics Collection: 18it [01:00,  3.46s/it]Statistics Collection: 19it [01:04,  3.45s/it]Statistics Collection: 20it [01:08,  3.60s/it]Statistics Collection: 21it [01:11,  3.51s/it]Statistics Collection: 22it [01:14,  3.48s/it]Statistics Collection: 23it [01:18,  3.47s/it]Statistics Collection: 24it [01:21,  3.40s/it]Statistics Collection: 25it [01:25,  3.52s/it]Statistics Collection: 26it [01:29,  3.56s/it]Statistics Collection: 27it [01:32,  3.60s/it]Statistics Collection: 28it [01:36,  3.58s/it]Statistics Collection: 29it [01:40,  3.66s/it]Statistics Collection: 30it [01:43,  3.61s/it]Statistics Collection: 31it [01:46,  3.46s/it]Statistics Collection: 32it [01:50,  3.42s/it]Statistics Collection: 32it [01:50,  3.44s/it]
+Calculating quantization parameters:   0%|          | 0/102 [00:00<?, ?it/s]Calculating quantization parameters:  18%|█▊        | 18/102 [00:00<00:00, 174.29it/s]Calculating quantization parameters:  39%|███▉      | 40/102 [00:00<00:00, 196.29it/s]Calculating quantization parameters:  59%|█████▉    | 60/102 [00:00<00:00, 74.34it/s] Calculating quantization parameters:  72%|███████▏  | 73/102 [00:01<00:00, 37.87it/s]Calculating quantization parameters:  80%|████████  | 82/102 [00:02<00:00, 23.56it/s]Calculating quantization parameters:  86%|████████▋ | 88/102 [00:03<00:00, 16.54it/s]Calculating quantization parameters:  90%|█████████ | 92/102 [00:03<00:00, 12.77it/s]Calculating quantization parameters:  93%|█████████▎| 95/102 [00:05<00:00,  8.44it/s]Calculating quantization parameters:  96%|█████████▌| 98/102 [00:06<00:00,  6.41it/s]Calculating quantization parameters:  98%|█████████▊| 100/102 [00:06<00:00,  5.73it/s]Calculating quantization parameters: 100%|██████████| 102/102 [00:09<00:00,  2.71it/s]Calculating quantization parameters: 100%|██████████| 102/102 [00:09<00:00, 10.78it/s]
+Estimating representative dataset size: 0it [00:00, ?it/s]Estimating representative dataset size: 32it [00:00, 534731.98it/s]
+Hessian random iterations:   0%|          | 0/100 [00:00<?, ?it/s]Hessian random iterations:   1%|          | 1/100 [00:00<01:05,  1.51it/s]Hessian random iterations:   2%|▏         | 2/100 [00:00<00:44,  2.22it/s]Hessian random iterations:   3%|▎         | 3/100 [00:01<00:37,  2.58it/s]Hessian random iterations:   4%|▍         | 4/100 [00:01<00:34,  2.80it/s]Hessian random iterations:   5%|▌         | 5/100 [00:01<00:31,  2.97it/s]Hessian random iterations:   6%|▌         | 6/100 [00:02<00:28,  3.26it/s]Hessian random iterations:   7%|▋         | 7/100 [00:02<00:28,  3.28it/s]Hessian random iterations:   8%|▊         | 8/100 [00:02<00:27,  3.35it/s]Hessian random iterations:   9%|▉         | 9/100 [00:02<00:26,  3.44it/s]Hessian random iterations:  10%|█         | 10/100 [00:03<00:25,  3.48it/s]Hessian random iterations:  11%|█         | 11/100 [00:03<00:24,  3.65it/s]Hessian random iterations:  12%|█▏        | 12/100 [00:03<00:24,  3.60it/s]Hessian random iterations:  13%|█▎        | 13/100 [00:04<00:24,  3.55it/s]Hessian random iterations:  14%|█▍        | 14/100 [00:04<00:25,  3.41it/s]Hessian random iterations:  15%|█▌        | 15/100 [00:04<00:24,  3.42it/s]Hessian random iterations:  16%|█▌        | 16/100 [00:05<00:25,  3.27it/s]Hessian random iterations:  17%|█▋        | 17/100 [00:05<00:24,  3.35it/s]Hessian random iterations:  18%|█▊        | 18/100 [00:05<00:23,  3.52it/s]Hessian random iterations:  19%|█▉        | 19/100 [00:05<00:22,  3.66it/s]Hessian random iterations:  20%|██        | 20/100 [00:06<00:21,  3.64it/s]Hessian random iterations:  21%|██        | 21/100 [00:06<00:22,  3.59it/s]Hessian random iterations:  22%|██▏       | 22/100 [00:06<00:23,  3.36it/s]Hessian random iterations:  23%|██▎       | 23/100 [00:07<00:22,  3.43it/s]Hessian random iterations:  24%|██▍       | 24/100 [00:07<00:20,  3.78it/s]Hessian random iterations:  25%|██▌       | 25/100 [00:07<00:18,  4.08it/s]Hessian random iterations:  26%|██▌       | 26/100 [00:07<00:17,  4.19it/s]Hessian random iterations:  27%|██▋       | 27/100 [00:07<00:16,  4.38it/s]Hessian random iterations:  28%|██▊       | 28/100 [00:08<00:16,  4.45it/s]Hessian random iterations:  29%|██▉       | 29/100 [00:08<00:15,  4.54it/s]Hessian random iterations:  30%|███       | 30/100 [00:08<00:15,  4.57it/s]Hessian random iterations:  31%|███       | 31/100 [00:08<00:15,  4.54it/s]Hessian random iterations:  32%|███▏      | 32/100 [00:08<00:15,  4.37it/s]Hessian random iterations:  33%|███▎      | 33/100 [00:09<00:14,  4.65it/s]Hessian random iterations:  34%|███▍      | 34/100 [00:09<00:14,  4.56it/s]Hessian random iterations:  35%|███▌      | 35/100 [00:09<00:14,  4.62it/s]Hessian random iterations:  36%|███▌      | 36/100 [00:09<00:13,  4.58it/s]Hessian random iterations:  37%|███▋      | 37/100 [00:10<00:13,  4.54it/s]Hessian random iterations:  38%|███▊      | 38/100 [00:10<00:13,  4.60it/s]Hessian random iterations:  39%|███▉      | 39/100 [00:10<00:12,  4.72it/s]Hessian random iterations:  40%|████      | 40/100 [00:10<00:12,  4.79it/s]Hessian random iterations:  41%|████      | 41/100 [00:10<00:12,  4.75it/s]Hessian random iterations:  42%|████▏     | 42/100 [00:11<00:12,  4.73it/s]Hessian random iterations:  43%|████▎     | 43/100 [00:11<00:12,  4.72it/s]Hessian random iterations:  44%|████▍     | 44/100 [00:11<00:11,  4.72it/s]Hessian random iterations:  45%|████▌     | 45/100 [00:11<00:12,  4.29it/s]Hessian random iterations:  46%|████▌     | 46/100 [00:12<00:13,  3.96it/s]Hessian random iterations:  47%|████▋     | 47/100 [00:12<00:13,  4.01it/s]Hessian random iterations:  48%|████▊     | 48/100 [00:12<00:13,  3.83it/s]Hessian random iterations:  49%|████▉     | 49/100 [00:12<00:13,  3.77it/s]Hessian random iterations:  50%|█████     | 50/100 [00:13<00:13,  3.66it/s]Hessian random iterations:  51%|█████     | 51/100 [00:13<00:13,  3.55it/s]Hessian random iterations:  52%|█████▏    | 52/100 [00:13<00:13,  3.59it/s]Hessian random iterations:  53%|█████▎    | 53/100 [00:14<00:13,  3.52it/s]Hessian random iterations:  54%|█████▍    | 54/100 [00:14<00:12,  3.54it/s]Hessian random iterations:  55%|█████▌    | 55/100 [00:14<00:12,  3.56it/s]Hessian random iterations:  56%|█████▌    | 56/100 [00:14<00:12,  3.60it/s]Hessian random iterations:  57%|█████▋    | 57/100 [00:15<00:11,  3.68it/s]Hessian random iterations:  58%|█████▊    | 58/100 [00:15<00:11,  3.64it/s]Hessian random iterations:  59%|█████▉    | 59/100 [00:15<00:11,  3.58it/s]Hessian random iterations:  60%|██████    | 60/100 [00:15<00:11,  3.53it/s]Hessian random iterations:  61%|██████    | 61/100 [00:16<00:11,  3.54it/s]Hessian random iterations:  62%|██████▏   | 62/100 [00:16<00:10,  3.60it/s]Hessian random iterations:  63%|██████▎   | 63/100 [00:16<00:10,  3.53it/s]Hessian random iterations:  64%|██████▍   | 64/100 [00:17<00:09,  3.68it/s]Hessian random iterations:  65%|██████▌   | 65/100 [00:17<00:09,  3.61it/s]Hessian random iterations:  66%|██████▌   | 66/100 [00:17<00:09,  3.65it/s]Hessian random iterations:  67%|██████▋   | 67/100 [00:17<00:09,  3.64it/s]Hessian random iterations:  68%|██████▊   | 68/100 [00:18<00:08,  3.76it/s]Hessian random iterations:  69%|██████▉   | 69/100 [00:18<00:08,  3.61it/s]Hessian random iterations:  70%|███████   | 70/100 [00:18<00:07,  3.81it/s]Hessian random iterations:  71%|███████   | 71/100 [00:18<00:06,  4.22it/s]Hessian random iterations:  72%|███████▏  | 72/100 [00:19<00:06,  4.37it/s]Hessian random iterations:  73%|███████▎  | 73/100 [00:19<00:06,  4.27it/s]Hessian random iterations:  74%|███████▍  | 74/100 [00:19<00:05,  4.59it/s]Hessian random iterations:  75%|███████▌  | 75/100 [00:19<00:05,  4.64it/s]Hessian random iterations:  76%|███████▌  | 76/100 [00:19<00:05,  4.54it/s]Hessian random iterations:  77%|███████▋  | 77/100 [00:20<00:04,  4.63it/s]Hessian random iterations:  78%|███████▊  | 78/100 [00:20<00:04,  4.74it/s]Hessian random iterations:  79%|███████▉  | 79/100 [00:20<00:04,  4.73it/s]Hessian random iterations:  80%|████████  | 80/100 [00:20<00:04,  4.70it/s]Hessian random iterations:  81%|████████  | 81/100 [00:20<00:04,  4.68it/s]Hessian random iterations:  82%|████████▏ | 82/100 [00:21<00:03,  4.75it/s]Hessian random iterations:  83%|████████▎ | 83/100 [00:21<00:03,  4.72it/s]Hessian random iterations:  84%|████████▍ | 84/100 [00:21<00:03,  4.74it/s]Hessian random iterations:  85%|████████▌ | 85/100 [00:21<00:03,  4.74it/s]Hessian random iterations:  86%|████████▌ | 86/100 [00:22<00:02,  4.73it/s]Hessian random iterations:  87%|████████▋ | 87/100 [00:22<00:02,  4.38it/s]Hessian random iterations:  88%|████████▊ | 88/100 [00:22<00:02,  4.05it/s]Hessian random iterations:  89%|████████▉ | 89/100 [00:22<00:02,  3.79it/s]Hessian random iterations:  90%|█████████ | 90/100 [00:23<00:02,  3.61it/s]Hessian random iterations:  91%|█████████ | 91/100 [00:23<00:02,  3.50it/s]Hessian random iterations:  92%|█████████▏| 92/100 [00:23<00:02,  3.59it/s]Hessian random iterations:  93%|█████████▎| 93/100 [00:24<00:01,  3.61it/s]Hessian random iterations:  94%|█████████▍| 94/100 [00:24<00:01,  3.51it/s]Hessian random iterations:  95%|█████████▌| 95/100 [00:24<00:01,  3.57it/s]Hessian random iterations:  96%|█████████▌| 96/100 [00:24<00:01,  3.50it/s]Hessian random iterations:  97%|█████████▋| 97/100 [00:25<00:00,  3.54it/s]Hessian random iterations:  98%|█████████▊| 98/100 [00:25<00:00,  3.55it/s]Hessian random iterations:  99%|█████████▉| 99/100 [00:25<00:00,  3.60it/s]Hessian random iterations: 100%|██████████| 100/100 [00:26<00:00,  3.54it/s]Hessian random iterations: 100%|██████████| 100/100 [00:26<00:00,  3.84it/s]
+Running GPTQ optimization:   0%|          | 0/10 [00:00<?, ?it/s]
+0it [00:00, ?it/s][A
+1it [00:00,  1.33it/s][A
+2it [00:00,  2.21it/s][A
+3it [00:01,  2.80it/s][A
+4it [00:01,  3.12it/s][A
+5it [00:01,  3.26it/s][A
+6it [00:02,  3.38it/s][A
+7it [00:02,  3.60it/s][A
+8it [00:02,  3.53it/s][A
+9it [00:02,  3.54it/s][A
+10it [00:03,  3.64it/s][A
+11it [00:03,  3.63it/s][A
+12it [00:03,  3.63it/s][A
+13it [00:03,  3.70it/s][A
+14it [00:04,  3.39it/s][A
+15it [00:04,  3.62it/s][A
+16it [00:04,  3.72it/s][A
+17it [00:05,  3.82it/s][A
+18it [00:05,  3.97it/s][A
+19it [00:05,  4.00it/s][A
+20it [00:05,  3.87it/s][A
+21it [00:06,  3.68it/s][A
+22it [00:06,  3.82it/s][A
+23it [00:06,  3.91it/s][A
+24it [00:06,  3.74it/s][A
+25it [00:07,  3.87it/s][A
+26it [00:07,  3.47it/s][A
+27it [00:07,  3.68it/s][A
+28it [00:07,  3.60it/s][A
+29it [00:08,  3.44it/s][A
+30it [00:08,  3.47it/s][A
+31it [00:08,  3.45it/s][A
+32it [00:09,  3.44it/s][A
+                       [ARunning GPTQ optimization:  10%|█         | 1/10 [00:09<01:22,  9.20s/it]
+0it [00:00, ?it/s][A
+1it [00:00,  2.55it/s][A
+2it [00:00,  2.93it/s][A
+3it [00:00,  3.29it/s][A
+4it [00:01,  3.20it/s][A
+5it [00:01,  3.44it/s][A
+6it [00:01,  3.40it/s][A
+7it [00:02,  3.32it/s][A
+8it [00:02,  3.23it/s][A
+9it [00:02,  3.22it/s][A
+10it [00:03,  3.38it/s][A
+11it [00:03,  3.47it/s][A
+12it [00:03,  3.61it/s][A
+13it [00:03,  3.79it/s][A
+14it [00:04,  3.57it/s][A
+15it [00:04,  3.64it/s][A
+16it [00:04,  3.51it/s][A
+17it [00:04,  3.56it/s][A
+18it [00:05,  3.61it/s][A
+19it [00:05,  3.54it/s][A
+20it [00:05,  3.65it/s][A
+21it [00:06,  3.81it/s][A
+22it [00:06,  3.48it/s][A
+23it [00:06,  3.57it/s][A
+24it [00:06,  3.56it/s][A
+25it [00:07,  3.66it/s][A
+26it [00:07,  3.65it/s][A
+27it [00:07,  3.80it/s][A
+28it [00:07,  3.81it/s][A
+29it [00:08,  3.47it/s][A
+30it [00:08,  3.63it/s][A
+31it [00:08,  3.68it/s][A
+32it [00:09,  3.66it/s][A
+                       [ARunning GPTQ optimization:  20%|██        | 2/10 [00:18<01:13,  9.15s/it]
+0it [00:00, ?it/s][A
+1it [00:00,  2.89it/s][A
+2it [00:00,  3.42it/s][A
+3it [00:00,  3.55it/s][A
+4it [00:01,  3.69it/s][A
+5it [00:01,  3.86it/s][A
+6it [00:01,  3.86it/s][A
+7it [00:01,  3.93it/s][A
+8it [00:02,  4.03it/s][A
+9it [00:02,  4.09it/s][A
+10it [00:02,  4.11it/s][A
+11it [00:02,  4.03it/s][A
+12it [00:03,  4.10it/s][A
+13it [00:03,  3.97it/s][A
+14it [00:03,  3.74it/s][A
+15it [00:03,  3.77it/s][A
+16it [00:04,  3.74it/s][A
+17it [00:04,  3.85it/s][A
+18it [00:04,  3.75it/s][A
+19it [00:04,  3.86it/s][A
+20it [00:05,  3.77it/s][A
+21it [00:05,  3.91it/s][A
+22it [00:05,  3.67it/s][A
+23it [00:06,  3.77it/s][A
+24it [00:06,  3.92it/s][A
+25it [00:06,  3.91it/s][A
+26it [00:06,  3.94it/s][A
+27it [00:07,  3.89it/s][A
+28it [00:07,  3.50it/s][A
+29it [00:07,  3.52it/s][A
+30it [00:07,  3.56it/s][A
+31it [00:08,  3.65it/s][A
+32it [00:08,  3.55it/s][A
+                       [ARunning GPTQ optimization:  30%|███       | 3/10 [00:26<01:02,  8.86s/it]
+0it [00:00, ?it/s][A
+1it [00:00,  3.14it/s][A
+2it [00:00,  3.37it/s][A
+3it [00:00,  3.55it/s][A
+4it [00:01,  3.59it/s][A
+5it [00:01,  3.68it/s][A
+6it [00:01,  3.66it/s][A
+7it [00:01,  3.79it/s][A
+8it [00:02,  3.85it/s][A
+9it [00:02,  3.89it/s][A
+10it [00:02,  3.97it/s][A
+11it [00:02,  4.01it/s][A
+12it [00:03,  3.83it/s][A
+13it [00:03,  3.78it/s][A
+14it [00:03,  3.77it/s][A
+15it [00:03,  3.76it/s][A
+16it [00:04,  3.55it/s][A
+17it [00:04,  3.60it/s][A
+18it [00:04,  3.67it/s][A
+19it [00:05,  3.75it/s][A
+20it [00:05,  3.89it/s][A
+21it [00:05,  4.00it/s][A
+22it [00:05,  4.09it/s][A
+23it [00:06,  4.02it/s][A
+24it [00:06,  4.00it/s][A
+25it [00:06,  4.00it/s][A
+26it [00:06,  4.04it/s][A
+27it [00:07,  4.01it/s][A
+28it [00:07,  4.06it/s][A
+29it [00:07,  4.01it/s][A
+30it [00:07,  3.87it/s][A
+31it [00:08,  3.92it/s][A
+32it [00:08,  3.99it/s][A
+                       [ARunning GPTQ optimization:  40%|████      | 4/10 [00:35<00:51,  8.66s/it]
+0it [00:00, ?it/s][A
+1it [00:00,  2.43it/s][A
+2it [00:00,  3.01it/s][A
+3it [00:01,  3.07it/s][A
+4it [00:01,  3.25it/s][A
+5it [00:01,  3.37it/s][A
+6it [00:01,  3.57it/s][A
+7it [00:02,  3.60it/s][A
+8it [00:02,  3.74it/s][A
+9it [00:02,  3.88it/s][A
+10it [00:02,  4.00it/s][A
+11it [00:03,  3.96it/s][A
+12it [00:03,  4.04it/s][A
+13it [00:03,  4.07it/s][A
+14it [00:03,  4.13it/s][A
+15it [00:04,  4.02it/s][A
+16it [00:04,  3.93it/s][A
+17it [00:04,  4.00it/s][A
+18it [00:04,  4.03it/s][A
+19it [00:05,  4.08it/s][A
+20it [00:05,  3.95it/s][A
+21it [00:05,  3.96it/s][A
+22it [00:05,  3.87it/s][A
+23it [00:06,  3.80it/s][A
+24it [00:06,  3.73it/s][A
+25it [00:06,  3.47it/s][A
+26it [00:06,  3.66it/s][A
+27it [00:07,  3.74it/s][A
+28it [00:07,  3.75it/s][A
+29it [00:07,  3.73it/s][A
+30it [00:07,  3.79it/s][A
+31it [00:08,  3.75it/s][A
+32it [00:08,  3.75it/s][A
+                       [ARunning GPTQ optimization:  50%|█████     | 5/10 [00:43<00:43,  8.63s/it]
+0it [00:00, ?it/s][A
+1it [00:00,  2.83it/s][A
+2it [00:00,  3.43it/s][A
+3it [00:00,  3.61it/s][A
+4it [00:01,  3.78it/s][A
+5it [00:01,  3.74it/s][A
+6it [00:01,  3.93it/s][A
+7it [00:01,  4.02it/s][A
+8it [00:02,  3.92it/s][A
+9it [00:02,  4.05it/s][A
+10it [00:02,  4.01it/s][A
+11it [00:02,  4.07it/s][A
+12it [00:03,  3.95it/s][A
+13it [00:03,  3.99it/s][A
+14it [00:03,  3.91it/s][A
+15it [00:03,  3.79it/s][A
+16it [00:04,  3.95it/s][A
+17it [00:04,  3.78it/s][A
+18it [00:04,  3.79it/s][A
+19it [00:04,  3.77it/s][A
+20it [00:05,  3.93it/s][A
+21it [00:05,  4.05it/s][A
+22it [00:05,  3.78it/s][A
+23it [00:05,  3.93it/s][A
+24it [00:06,  3.97it/s][A
+25it [00:06,  4.02it/s][A
+26it [00:06,  4.09it/s][A
+27it [00:06,  4.06it/s][A
+28it [00:07,  4.05it/s][A
+29it [00:07,  4.08it/s][A
+30it [00:07,  3.86it/s][A
+31it [00:07,  3.76it/s][A
+32it [00:08,  3.92it/s][A
+                       [ARunning GPTQ optimization:  60%|██████    | 6/10 [00:51<00:33,  8.50s/it]
+0it [00:00, ?it/s][A
+1it [00:00,  3.11it/s][A
+2it [00:00,  3.63it/s][A
+3it [00:00,  3.91it/s][A
+4it [00:01,  4.04it/s][A
+5it [00:01,  4.07it/s][A
+6it [00:01,  4.14it/s][A
+7it [00:01,  4.01it/s][A
+8it [00:02,  4.06it/s][A
+9it [00:02,  4.07it/s][A
+10it [00:02,  4.11it/s][A
+11it [00:02,  4.19it/s][A
+12it [00:02,  4.18it/s][A
+13it [00:03,  4.16it/s][A
+14it [00:03,  4.21it/s][A
+15it [00:03,  4.13it/s][A
+16it [00:03,  4.05it/s][A
+17it [00:04,  4.00it/s][A
+18it [00:04,  3.92it/s][A
+19it [00:04,  4.03it/s][A
+20it [00:04,  3.84it/s][A
+21it [00:05,  3.84it/s][A
+22it [00:05,  3.93it/s][A
+23it [00:05,  4.02it/s][A
+24it [00:06,  3.57it/s][A
+25it [00:06,  3.47it/s][A
+26it [00:06,  3.65it/s][A
+27it [00:06,  3.69it/s][A
+28it [00:07,  3.54it/s][A
+29it [00:07,  3.38it/s][A
+30it [00:07,  3.46it/s][A
+31it [00:08,  3.70it/s][A
+32it [00:08,  3.66it/s][A
+                       [ARunning GPTQ optimization:  70%|███████   | 7/10 [01:00<00:25,  8.45s/it]
+0it [00:00, ?it/s][A
+1it [00:00,  2.82it/s][A
+2it [00:00,  3.11it/s][A
+3it [00:00,  3.47it/s][A
+4it [00:01,  3.63it/s][A
+5it [00:01,  3.82it/s][A
+6it [00:01,  3.94it/s][A
+7it [00:01,  3.87it/s][A
+8it [00:02,  3.91it/s][A
+9it [00:02,  3.84it/s][A
+10it [00:02,  3.95it/s][A
+11it [00:02,  4.05it/s][A
+12it [00:03,  4.12it/s][A
+13it [00:03,  4.15it/s][A
+14it [00:03,  4.08it/s][A
+15it [00:03,  4.14it/s][A
+16it [00:04,  4.13it/s][A
+17it [00:04,  4.17it/s][A
+18it [00:04,  4.21it/s][A
+19it [00:04,  4.03it/s][A
+20it [00:05,  3.96it/s][A
+21it [00:05,  4.01it/s][A
+22it [00:05,  3.81it/s][A
+23it [00:05,  3.78it/s][A
+24it [00:06,  3.67it/s][A
+25it [00:06,  3.76it/s][A
+26it [00:06,  3.71it/s][A
+27it [00:06,  3.82it/s][A
+28it [00:07,  3.94it/s][A
+29it [00:07,  4.05it/s][A
+30it [00:07,  3.81it/s][A
+31it [00:07,  3.83it/s][A
+32it [00:08,  3.85it/s][A
+                       [ARunning GPTQ optimization:  80%|████████  | 8/10 [01:08<00:16,  8.40s/it]
+0it [00:00, ?it/s][A
+1it [00:00,  3.15it/s][A
+2it [00:00,  3.58it/s][A
+3it [00:00,  3.76it/s][A
+4it [00:01,  3.77it/s][A
+5it [00:01,  3.73it/s][A
+6it [00:01,  3.85it/s][A
+7it [00:01,  3.90it/s][A
+8it [00:02,  3.91it/s][A
+9it [00:02,  3.78it/s][A
+10it [00:02,  3.85it/s][A
+11it [00:02,  3.80it/s][A
+12it [00:03,  3.89it/s][A
+13it [00:03,  3.94it/s][A
+14it [00:03,  3.90it/s][A
+15it [00:03,  3.90it/s][A
+16it [00:04,  3.78it/s][A
+17it [00:04,  3.74it/s][A
+18it [00:04,  3.76it/s][A
+19it [00:04,  3.87it/s][A
+20it [00:05,  3.78it/s][A
+21it [00:05,  3.81it/s][A
+22it [00:05,  3.90it/s][A
+23it [00:05,  3.99it/s][A
+24it [00:06,  3.92it/s][A
+25it [00:06,  3.91it/s][A
+26it [00:06,  4.00it/s][A
+27it [00:07,  3.91it/s][A
+28it [00:07,  4.00it/s][A
+29it [00:07,  3.88it/s][A
+30it [00:07,  3.70it/s][A
+31it [00:08,  3.73it/s][A
+32it [00:08,  3.70it/s][A
+                       [ARunning GPTQ optimization:  90%|█████████ | 9/10 [01:17<00:08,  8.40s/it]
+0it [00:00, ?it/s][A
+1it [00:00,  3.14it/s][A
+2it [00:00,  3.26it/s][A
+3it [00:00,  3.42it/s][A
+4it [00:01,  3.49it/s][A
+5it [00:01,  3.56it/s][A
+6it [00:01,  3.78it/s][A
+7it [00:01,  3.92it/s][A
+8it [00:02,  3.86it/s][A
+9it [00:02,  3.98it/s][A
+10it [00:02,  4.06it/s][A
+11it [00:02,  4.00it/s][A
+12it [00:03,  3.92it/s][A
+13it [00:03,  3.84it/s][A
+14it [00:03,  3.92it/s][A
+15it [00:03,  3.92it/s][A
+16it [00:04,  3.54it/s][A
+17it [00:04,  3.68it/s][A
+18it [00:04,  3.85it/s][A
+19it [00:05,  3.86it/s][A
+20it [00:05,  3.85it/s][A
+21it [00:05,  3.90it/s][A
+22it [00:05,  3.97it/s][A
+23it [00:06,  4.05it/s][A
+24it [00:06,  4.08it/s][A
+25it [00:06,  4.10it/s][A
+26it [00:06,  4.14it/s][A
+27it [00:06,  4.07it/s][A
+28it [00:07,  3.96it/s][A
+29it [00:07,  4.04it/s][A
+30it [00:07,  4.06it/s][A
+31it [00:07,  4.04it/s][A
+32it [00:08,  3.73it/s][A
+                       [ARunning GPTQ optimization: 100%|██████████| 10/10 [01:25<00:00,  8.38s/it]Running GPTQ optimization: 100%|██████████| 10/10 [01:25<00:00,  8.54s/it]
+/home/jorgeba/venvs/imx/lib/python3.12/site-packages/mct_quantizers/pytorch/quantizers/weights_inferable_quantizers/weights_symmetric_inferable_quantizer.py:52: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  threshold = torch.tensor(threshold, dtype=torch.float32).to(get_working_device())
+gptq_s42 val: F1 macro 0.2205 · exactitud 0.4405
+gptq_s42 test: F1 macro 0.2107 · exactitud 0.4095
+
+Terminado. Resultados en resultados/ptq/prueba2_gptq_sinsla_mobilenetv2_s42
+
+real	8m38.123s
+user	15m54.287s
+sys	1m30.154s

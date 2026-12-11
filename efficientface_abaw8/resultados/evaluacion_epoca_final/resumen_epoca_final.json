@@ -1,0 +1,422 @@
+{
+  "resumen": {
+    "EfficientFace": {
+      "semillas": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "f1_mejor_epoca": {
+        "media": 0.18284336067572154,
+        "desv": 0.03651948706946844,
+        "min": 0.11884328320919654,
+        "max": 0.20674310930951378,
+        "n": 5
+      },
+      "f1_epoca_final": {
+        "media": 0.20456298417789345,
+        "desv": 0.01840207251986928,
+        "min": 0.18082043640342638,
+        "max": 0.23173666294323397,
+        "n": 5
+      },
+      "exactitud_mejor_epoca": {
+        "media": 0.3284880374907506,
+        "desv": 0.05635672964561511,
+        "min": 0.2277720385059464,
+        "max": 0.3563909075635659,
+        "n": 5
+      },
+      "exactitud_epoca_final": {
+        "media": 0.3504348541013551,
+        "desv": 0.008548962290025218,
+        "min": 0.3354185359018263,
+        "max": 0.3563909075635659,
+        "n": 5
+      },
+      "f1_por_clase_epoca_final": {
+        "Neutral": {
+          "media": 0.41626347345606707,
+          "desv": 0.027503625923980736,
+          "min": 0.3834762370642246,
+          "max": 0.45786431765033747,
+          "n": 5
+        },
+        "Anger": {
+          "media": 0.09634490377125181,
+          "desv": 0.12243240830796337,
+          "min": 0.003995006242197253,
+          "max": 0.28776241679467485,
+          "n": 5
+        },
+        "Disgust": {
+          "media": 0.006234366931462181,
+          "desv": 0.007696923319355702,
+          "min": 0.0013993353157250306,
+          "max": 0.01973119816985988,
+          "n": 5
+        },
+        "Fear": {
+          "media": 0.05275604244794259,
+          "desv": 0.04413346446210586,
+          "min": 0.005736434108527132,
+          "max": 0.1217129977460556,
+          "n": 5
+        },
+        "Happiness": {
+          "media": 0.34565936187182644,
+          "desv": 0.03453170479150751,
+          "min": 0.2974292411708867,
+          "max": 0.3843092563448563,
+          "n": 5
+        },
+        "Sadness": {
+          "media": 0.1805467912037848,
+          "desv": 0.04377005261282881,
+          "min": 0.13224973870011306,
+          "max": 0.22397897931909302,
+          "n": 5
+        },
+        "Surprise": {
+          "media": 0.12411087373858946,
+          "desv": 0.040155310279032116,
+          "min": 0.06809457579972183,
+          "max": 0.17575124439255208,
+          "n": 5
+        },
+        "Other": {
+          "media": 0.4145880600022231,
+          "desv": 0.027190644774415296,
+          "min": 0.37482107786025765,
+          "max": 0.4505938634114154,
+          "n": 5
+        }
+      }
+    },
+    "MobileNetV2": {
+      "semillas": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "f1_mejor_epoca": {
+        "media": 0.23480469141815674,
+        "desv": 0.010980065866777251,
+        "min": 0.22369352872368597,
+        "max": 0.24889520262163767,
+        "n": 5
+      },
+      "f1_epoca_final": {
+        "media": 0.23305926719741019,
+        "desv": 0.0132740487631743,
+        "min": 0.21565685469061727,
+        "max": 0.2512719248328944,
+        "n": 5
+      },
+      "exactitud_mejor_epoca": {
+        "media": 0.4282789214617389,
+        "desv": 0.014698210230539542,
+        "min": 0.4076082488230521,
+        "max": 0.4469184876442811,
+        "n": 5
+      },
+      "exactitud_epoca_final": {
+        "media": 0.4405141752070606,
+        "desv": 0.017469920658653017,
+        "min": 0.4103821640113101,
+        "max": 0.455704935495748,
+        "n": 5
+      },
+      "f1_por_clase_epoca_final": {
+        "Neutral": {
+          "media": 0.5640714055369902,
+          "desv": 0.01668577199963325,
+          "min": 0.542950690529529,
+          "max": 0.5798758803430724,
+          "n": 5
+        },
+        "Anger": {
+          "media": 0.11072700671751534,
+          "desv": 0.07764287310803923,
+          "min": 0.008634335875665563,
+          "max": 0.2112621359223301,
+          "n": 5
+        },
+        "Disgust": {
+          "media": 0.001574913366059583,
+          "desv": 0.0022058561866528776,
+          "min": 0.0,
+          "max": 0.005054151624548736,
+          "n": 5
+        },
+        "Fear": {
+          "media": 0.0185628164953457,
+          "desv": 0.010530450296250576,
+          "min": 0.011915359857563514,
+          "max": 0.03700097370983447,
+          "n": 5
+        },
+        "Happiness": {
+          "media": 0.3964089005928738,
+          "desv": 0.013710078931597064,
+          "min": 0.37359061325511045,
+          "max": 0.4083168724665088,
+          "n": 5
+        },
+        "Sadness": {
+          "media": 0.13447790013956434,
+          "desv": 0.037844139916411,
+          "min": 0.08973730499726058,
+          "max": 0.17727955622327515,
+          "n": 5
+        },
+        "Surprise": {
+          "media": 0.16162802071804988,
+          "desv": 0.029844376853240227,
+          "min": 0.12996259744941643,
+          "max": 0.19360934547328637,
+          "n": 5
+        },
+        "Other": {
+          "media": 0.47702317401288274,
+          "desv": 0.03093723197540277,
+          "min": 0.4239712242538432,
+          "max": 0.49746402734716594,
+          "n": 5
+        }
+      }
+    }
+  },
+  "por_ejecucion": [
+    {
+      "modelo": "EfficientFace",
+      "seed": 42,
+      "run": "resultados/fp32_efficientface_s42_20261207_173155",
+      "mejor_epoca": 1,
+      "f1_mejor_epoca": 0.11884328320919654,
+      "exactitud_mejor_epoca": 0.2277720385059464,
+      "f1_epoca_final": 0.23173666294323397,
+      "exactitud_epoca_final": 0.35192976561131584,
+      "f1_por_clase_epoca_final": {
+        "Neutral": 0.42260836223573905,
+        "Anger": 0.28776241679467485,
+        "Disgust": 0.0033987915407854984,
+        "Fear": 0.1217129977460556,
+        "Happiness": 0.2974292411708867,
+        "Sadness": 0.19583626462388284,
+        "Surprise": 0.1059768175711563,
+        "Other": 0.419168411862691
+      },
+      "concordancia": 0.33336669657442924,
+      "control": null
+    },
+    {
+      "modelo": "EfficientFace",
+      "seed": 43,
+      "run": "resultados/fp32_efficientface_s43",
+      "mejor_epoca": 10,
+      "f1_mejor_epoca": 0.20257811093000816,
+      "exactitud_mejor_epoca": 0.3547287032303958,
+      "f1_epoca_final": 0.20257811093000816,
+      "exactitud_epoca_final": 0.3547287032303958,
+      "f1_por_clase_epoca_final": {
+        "Neutral": 0.4029826014913007,
+        "Anger": 0.036750936329588015,
+        "Disgust": 0.005112287748767573,
+        "Fear": 0.042071197411003236,
+        "Happiness": 0.369324889986047,
+        "Sadness": 0.21505982837113735,
+        "Surprise": 0.12975121553039715,
+        "Other": 0.41957193057182407
+      },
+      "concordancia": 1.0,
+      "control": {
+        "predicciones_identicas": true,
+        "max_dif_logits": 0.0
+      }
+    },
+    {
+      "modelo": "EfficientFace",
+      "seed": 44,
+      "run": "resultados/fp32_efficientface_s44",
+      "mejor_epoca": 10,
+      "f1_mejor_epoca": 0.19896942682927357,
+      "exactitud_mejor_epoca": 0.3563909075635659,
+      "f1_epoca_final": 0.19896942682927357,
+      "exactitud_epoca_final": 0.3563909075635659,
+      "f1_por_clase_epoca_final": {
+        "Neutral": 0.4143858488387334,
+        "Anger": 0.003995006242197253,
+        "Disgust": 0.01973119816985988,
+        "Fear": 0.06512521001680134,
+        "Happiness": 0.3265638985579314,
+        "Sadness": 0.13560914500469778,
+        "Surprise": 0.17575124439255208,
+        "Other": 0.4505938634114154
+      },
+      "concordancia": 1.0,
+      "control": {
+        "predicciones_identicas": true,
+        "max_dif_logits": 0.0
+      }
+    },
+    {
+      "modelo": "EfficientFace",
+      "seed": 45,
+      "run": "resultados/fp32_efficientface_s45",
+      "mejor_epoca": 9,
+      "f1_mejor_epoca": 0.20674310930951378,
+      "exactitud_mejor_epoca": 0.3538922391143489,
+      "f1_epoca_final": 0.20871028378352513,
+      "exactitud_epoca_final": 0.35370635819967183,
+      "f1_por_clase_epoca_final": {
+        "Neutral": 0.45786431765033747,
+        "Anger": 0.14892365604046584,
+        "Disgust": 0.0013993353157250306,
+        "Fear": 0.029134372957325613,
+        "Happiness": 0.3843092563448563,
+        "Sadness": 0.13224973870011306,
+        "Surprise": 0.14098051539912004,
+        "Other": 0.37482107786025765
+      },
+      "concordancia": 0.9584520409366968,
+      "control": null
+    },
+    {
+      "modelo": "EfficientFace",
+      "seed": 46,
+      "run": "resultados/fp32_efficientface_s46",
+      "mejor_epoca": 6,
+      "f1_mejor_epoca": 0.18708287310061578,
+      "exactitud_mejor_epoca": 0.34965629903949613,
+      "f1_epoca_final": 0.18082043640342638,
+      "exactitud_epoca_final": 0.3354185359018263,
+      "f1_por_clase_epoca_final": {
+        "Neutral": 0.3834762370642246,
+        "Anger": 0.004292503449333129,
+        "Disgust": 0.001530221882172915,
+        "Fear": 0.005736434108527132,
+        "Happiness": 0.3506695232994108,
+        "Sadness": 0.22397897931909302,
+        "Surprise": 0.06809457579972183,
+        "Other": 0.4087850163049274
+      },
+      "concordancia": 0.8521424562733021,
+      "control": null
+    },
+    {
+      "modelo": "MobileNetV2",
+      "seed": 42,
+      "run": "../tfm_facial_imx500/resultados/fp32_propio_s42_20261126_002117",
+      "mejor_epoca": 7,
+      "f1_mejor_epoca": 0.24120788743486532,
+      "exactitud_mejor_epoca": 0.42330446221434215,
+      "f1_epoca_final": 0.21565685469061727,
+      "exactitud_epoca_final": 0.4103821640113101,
+      "f1_por_clase_epoca_final": {
+        "Neutral": 0.542950690529529,
+        "Anger": 0.14009913905557006,
+        "Disgust": 0.0024926000934725034,
+        "Fear": 0.01212322511002242,
+        "Happiness": 0.37359061325511045,
+        "Sadness": 0.10006474777797399,
+        "Surprise": 0.12996259744941643,
+        "Other": 0.4239712242538432
+      },
+      "concordancia": 0.8683569914459033,
+      "control": null
+    },
+    {
+      "modelo": "MobileNetV2",
+      "seed": 43,
+      "run": "../tfm_facial_imx500/resultados/fp32_abaw8_s43",
+      "mejor_epoca": 6,
+      "f1_mejor_epoca": 0.2362465241291139,
+      "exactitud_mejor_epoca": 0.43626250674711975,
+      "f1_epoca_final": 0.2363217551749769,
+      "exactitud_epoca_final": 0.44629292687373323,
+      "f1_por_clase_epoca_final": {
+        "Neutral": 0.5753218672709077,
+        "Anger": 0.13098028402040535,
+        "Disgust": 0.0,
+        "Fear": 0.011915359857563514,
+        "Happiness": 0.401,
+        "Sadness": 0.08973730499726058,
+        "Surprise": 0.18722399545275675,
+        "Other": 0.49439522980092115
+      },
+      "concordancia": 0.8433274113580388,
+      "control": null
+    },
+    {
+      "modelo": "MobileNetV2",
+      "seed": 44,
+      "run": "../tfm_facial_imx500/resultados/fp32_abaw8_s44",
+      "mejor_epoca": 9,
+      "f1_mejor_epoca": 0.24889520262163767,
+      "exactitud_mejor_epoca": 0.4469184876442811,
+      "f1_epoca_final": 0.2512719248328944,
+      "exactitud_epoca_final": 0.4469292115432048,
+      "f1_por_clase_epoca_final": {
+        "Neutral": 0.5728007374082822,
+        "Anger": 0.2112621359223301,
+        "Disgust": 0.0,
+        "Fear": 0.03700097370983447,
+        "Happiness": 0.40448514296393195,
+        "Sadness": 0.17727955622327515,
+        "Surprise": 0.13214367421642645,
+        "Other": 0.4752031782190748
+      },
+      "concordancia": 0.9627487497721171,
+      "control": null
+    },
+    {
+      "modelo": "MobileNetV2",
+      "seed": 45,
+      "run": "../tfm_facial_imx500/resultados/fp32_abaw8_s45",
+      "mejor_epoca": 4,
+      "f1_mejor_epoca": 0.22369352872368597,
+      "exactitud_mejor_epoca": 0.4076082488230521,
+      "f1_epoca_final": 0.23608843209633046,
+      "exactitud_epoca_final": 0.4432616381113069,
+      "f1_por_clase_epoca_final": {
+        "Neutral": 0.5494078521331592,
+        "Anger": 0.06265913871360566,
+        "Disgust": 0.005054151624548736,
+        "Fear": 0.014541585387480049,
+        "Happiness": 0.4083168724665088,
+        "Sadness": 0.15765448362488893,
+        "Surprise": 0.19360934547328637,
+        "Other": 0.49746402734716594
+      },
+      "concordancia": 0.7380330224594189,
+      "control": null
+    },
+    {
+      "modelo": "MobileNetV2",
+      "seed": 46,
+      "run": "../tfm_facial_imx500/resultados/fp32_abaw8_s46",
+      "mejor_epoca": 5,
+      "f1_mejor_epoca": 0.2239803141814808,
+      "exactitud_mejor_epoca": 0.4273009018798995,
+      "f1_epoca_final": 0.22595736919223194,
+      "exactitud_epoca_final": 0.455704935495748,
+      "f1_por_clase_epoca_final": {
+        "Neutral": 0.5798758803430724,
+        "Anger": 0.008634335875665563,
+        "Disgust": 0.00032781511227667593,
+        "Fear": 0.01723293841182806,
+        "Happiness": 0.39465187427881815,
+        "Sadness": 0.14765340807442304,
+        "Surprise": 0.16520049099836334,
+        "Other": 0.4940822104434085
+      },
+      "concordancia": 0.8013719441356358,
+      "control": null
+    }
+  ]
+}

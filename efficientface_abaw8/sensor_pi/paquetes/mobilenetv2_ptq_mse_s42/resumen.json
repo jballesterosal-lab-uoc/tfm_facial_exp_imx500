@@ -1,0 +1,21 @@
+{
+  "n": 2728,
+  "videos": 70,
+  "por_clase": {
+    "Neutral": 705,
+    "Anger": 150,
+    "Disgust": 150,
+    "Fear": 150,
+    "Happiness": 295,
+    "Sadness": 215,
+    "Surprise": 150,
+    "Other": 913
+  },
+  "f1_macro_pc_subconjunto": {
+    "fp32": 0.2144142276193506,
+    "ptq_torch": 0.2148497078131037,
+    "ptq_onnx": 0.2133691343854771
+  },
+  "sha256_entradas": "19deb4ba8eb9c93528dea7215823d33387232b3ef10587a975f35139b0b19eee",
+  "nota": "Con mínimo por clase, el F1 del subconjunto no es comparable con el del test completo."
+}

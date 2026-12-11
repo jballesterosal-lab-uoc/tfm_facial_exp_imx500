@@ -1,0 +1,43 @@
+{
+  "checkpoint": "/mnt/e/Estudios/Master UOC/TFM/efficientface_abaw8/resultados/evaluacion_epoca_final/fp32_efficientface_s42_20261207_173155/fp32_epoca10.pt",
+  "sha256_checkpoint": "d9f4eb1e6adb4df6a9b2c518e6bdff4713c84c715320d325f2d85d706a9864d9",
+  "partitions": "../tfm_facial_imx500/datos_abaw_v2/particiones.json",
+  "expr_root": "../datasets/ABAW_8th/8th_ABAW_Annotations/8th_ABAW_Annotations/EXPR_Recognition_Challenge",
+  "images": [
+    "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned",
+    "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned_new_50_vids"
+  ],
+  "pred_fp32": "/mnt/e/Estudios/Master UOC/TFM/efficientface_abaw8/resultados/evaluacion_epoca_final/fp32_efficientface_s42_20261207_173155/predicciones_test_epoca_final.npz",
+  "f1_test_esperado": 0.23173666294323397,
+  "tolerancia_logits": 0.0001,
+  "forzar": false,
+  "run": "resultados/ptq/efficientface_s42_e10",
+  "variantes": [
+    "ptq_kl"
+  ],
+  "semillas_calib": [
+    42
+  ],
+  "n_calib": 1024,
+  "lote_calib": 32,
+  "z_threshold": 16.0,
+  "gptq_epocas": 10,
+  "mp_imagenes": 64,
+  "tpc_version": "4.0",
+  "device": "cuda",
+  "workers": 6,
+  "lote_eval": 256,
+  "paso_validacion": 5,
+  "verificar_onnx": 256,
+  "convertir_cmd": "imxconv-pt -i {onnx} -o {salida}",
+  "limite_fotogramas": 0,
+  "variantes_def": {
+    "ptq_kl": {
+      "metodo": "ptq",
+      "act": "KL",
+      "pesos": "MSE",
+      "mp": null,
+      "descripcion": "PTQ W8A8, activaciones por KL"
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "sample_count": 279749,
+  "accuracy": 0.2277720385059464,
+  "f1_macro": 0.11884328320919654,
+  "labels": [
+    "Neutral",
+    "Anger",
+    "Disgust",
+    "Fear",
+    "Happiness",
+    "Sadness",
+    "Surprise",
+    "Other"
+  ],
+  "confusion_expected_by_predicted": [
+    [
+      13233,
+      0,
+      0,
+      0,
+      16579,
+      20578,
+      3463,
+      28366
+    ],
+    [
+      667,
+      0,
+      0,
+      0,
+      1047,
+      3241,
+      767,
+      404
+    ],
+    [
+      986,
+      0,
+      0,
+      0,
+      2229,
+      986,
+      116,
+      582
+    ],
+    [
+      387,
+      0,
+      0,
+      0,
+      3749,
+      488,
+      765,
+      3019
+    ],
+    [
+      6128,
+      0,
+      0,
+      0,
+      12318,
+      5062,
+      833,
+      10007
+    ],
+    [
+      2206,
+      0,
+      0,
+      0,
+      3647,
+      6974,
+      5286,
+      6978
+    ],
+    [
+      2072,
+      0,
+      0,
+      0,
+      2395,
+      5095,
+      349,
+      2303
+    ],
+    [
+      22183,
+      0,
+      0,
+      0,
+      26563,
+      20800,
+      6053,
+      30845
+    ]
+  ],
+  "per_class": {
+    "Neutral": {
+      "precision": 0.2764823868622289,
+      "recall": 0.16094819932132476,
+      "f1": 0.20345784549626772,
+      "support": 82219
+    },
+    "Anger": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 6126
+    },
+    "Disgust": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 4899
+    },
+    "Fear": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 8408
+    },
+    "Happiness": {
+      "precision": 0.17975396559020532,
+      "recall": 0.3586235006405031,
+      "f1": 0.23947509113001214,
+      "support": 34348
+    },
+    "Sadness": {
+      "precision": 0.11030621283057067,
+      "recall": 0.2779482683033757,
+      "f1": 0.1579346656853309,
+      "support": 25091
+    },
+    "Surprise": {
+      "precision": 0.019793557168784028,
+      "recall": 0.02857376780743409,
+      "f1": 0.02338671848823963,
+      "support": 12214
+    },
+    "Other": {
+      "precision": 0.3738606613012702,
+      "recall": 0.28977678403667656,
+      "f1": 0.32649194487372185,
+      "support": 106444
+    }
+  },
+  "split": "test (validación oficial de ABAW 8th)",
+  "test_stride": 1,
+  "best_epoch": 1,
+  "val_f1_macro_best": 0.19251750711450336,
+  "fp32_sha256": "e49e20e963f9c2c89510e0b4c9cffa29d6cb5d70b9e13bad555223ad19db2898",
+  "partitions_sha256": "78707d5d2527e3bb93554359f54c9fc3c10d2181594f38a1230cce1fdf4eb0cc",
+  "note": "Solo fotogramas útiles (etiqueta válida y recorte disponible); ver resumen.md del inventario."
+}

@@ -1,0 +1,77 @@
+{
+  "ejecuciones": {
+    "ptq_mse_s42": {
+      "variante": "ptq_mse",
+      "semilla_calib": 42,
+      "metodo": "ptq",
+      "act": "MSE",
+      "pesos": "MSE",
+      "mp": null,
+      "descripcion": "PTQ W8A8, umbrales MSE (por defecto)",
+      "config_cuantizacion": {
+        "act": "MSE",
+        "pesos": "MSE",
+        "z_threshold": 16.0
+      },
+      "segundos_cuantizacion": 112.2,
+      "mct": {
+        "mixed_precision_cfg": []
+      },
+      "onnx_bytes": 9032588,
+      "onnx_sha256": "acb7a749cf26ef2282522d41f4193359cfd0495abe17be7423d3385675573239",
+      "f1_val": 0.23135367515347544,
+      "f1_test": 0.22211979826174,
+      "vs_fp32_test": {
+        "concordancia": 0.932,
+        "n_discrepancias": 136,
+        "ref_bien_var_mal": 36,
+        "ref_mal_var_bien": 31
+      },
+      "onnx_vs_torch": {
+        "n": 256,
+        "concordancia_pred": 0.98046875,
+        "max_abs_dif_logits": 1.0
+      },
+      "conversor": {
+        "comando": "imxconv-pt -i resultados/ptq/prueba_mobilenetv2_s42/ptq_mse_s42/modelo.onnx -o resultados/ptq/prueba_mobilenetv2_s42/ptq_mse_s42/conversor",
+        "codigo_salida": 0,
+        "segundos": 71.5,
+        "archivos": [
+          "conversor/dnnParams.xml",
+          "conversor/modelo.pbtxt",
+          "conversor/modelo_MemoryReport.json",
+          "conversor/packerOut.zip"
+        ]
+      },
+      "estado": "ok",
+      "bytes_pesos_teoricos": 2200000.0
+    },
+    "mp_w50_gptq_s42": {
+      "variante": "mp_w50_gptq",
+      "semilla_calib": 42,
+      "metodo": "gptq",
+      "act": "MSE",
+      "pesos": "MSE",
+      "mp": 0.5,
+      "descripcion": "Precisión mixta 50 % + GPTQ",
+      "estado": "error",
+      "error": "TypeError: LpVariable.__init__() got an unexpected keyword argument 'lowBound'",
+      "bytes_pesos_teoricos": null
+    }
+  },
+  "checkpoint_sha256": "58f9672e38d3adda8f70fce4d8951a9a8313fa37319a1157672b923118af6a4b",
+  "tpc_via": "edgemdt_tpc",
+  "tpc_bits": {
+    "bits_pesos": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "bits_activaciones": [
+      8,
+      16
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "ejecucion": "../tfm_facial_imx500/resultados/fp32_propio_s42_20261126_002117",
+  "epoca": 10,
+  "ultimo_sha256": "4029815cda0c5220c13d61067c9f80c4304a6c7626b4765c4e05e1fa1efaeec3",
+  "checkpoint": "resultados/evaluacion_epoca_final/fp32_propio_s42_20261126_002117/fp32_epoca10.pt",
+  "checkpoint_sha256": "58f9672e38d3adda8f70fce4d8951a9a8313fa37319a1157672b923118af6a4b",
+  "arquitectura": "MobileNetV2",
+  "semilla": 42,
+  "mejor_epoca_validacion": 7,
+  "control_igual_a_fp32_pt": null
+}

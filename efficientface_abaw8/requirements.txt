@@ -1,0 +1,12 @@
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0+cu124
+torchvision==0.21.0+cu124
+edge-mdt[pt]==1.3.0
+edge-mdt-tpc==1.3.0
+model-compression-toolkit==2.5.1
+imx500-converter==3.18.2
+numpy==2.5.4
+pillow==13.0.0
+scikit-learn==1.9.1
+matplotlib==3.9.4
+pulp==3.3.2  # PuLP 4.x rompe la precisión mixta de MCT 2.5.1 (LpVariable(..., lowBound=...)); 4.2.0 falló el 08/12/2026

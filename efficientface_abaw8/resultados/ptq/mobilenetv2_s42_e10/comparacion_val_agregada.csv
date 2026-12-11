@@ -1,0 +1,8 @@
+variante,descripcion,metodo,mp,n_semillas,f1_media,f1_dt,delta_media,delta_dt,ic95_semilla_principal,concordancia_media,bytes_pesos_media,parametros_por_bits_principal,activaciones_por_bits_principal,memoria_conversor_mb_principal
+ptq_mse,"PTQ W8A8, umbrales MSE (por defecto)",ptq,,3,0.23007493956799166,0.00104254602453593,0.0020367715726547684,0.0010425460245359298,"[-0.0027, +0.0074]",0.92386741138247,2200000.0,8 b: 2.20 M,8 b: 65,
+ptq_minmax,"PTQ W8A8, umbrales min/max",ptq,,1,0.22280820934564216,,-0.0052299586496947215,,"[-0.0089, +0.0024]",0.8878545613842953,2200000.0,8 b: 2.20 M,8 b: 65,
+ptq_kl,"PTQ W8A8, activaciones por KL",ptq,,1,0.051456838443139814,,-0.17658132955219707,,"[-0.1976, -0.1202]",0.20988938779980287,2200000.0,8 b: 2.20 M,8 b: 65,
+gptq,GPTQ W8A8,gptq,,1,0.22963411836691083,,0.001595950371573951,,"[-0.0040, +0.0099]",0.908224728945351,2200000.0,8 b: 2.20 M,8 b: 65,
+mp_w75,"Precisión mixta de pesos, 75 % de W8",ptq,0.75,1,0.23041192726205015,,0.0023737592667132656,,"[-0.0056, +0.0070]",0.902310809330851,1611200.0,"4 b: 1.18 M, 8 b: 1.02 M",8 b: 65,
+mp_w50,"Precisión mixta de pesos, 50 % de W8",ptq,0.5,1,0.23288261415167838,,0.0048444461563414976,,"[-0.0080, +0.0141]",0.8581206877669477,1097984.0,"2 b: 0.41 M, 4 b: 1.59 M, 8 b: 0.20 M",8 b: 65,
+mp_w50_gptq,Precisión mixta 50 % + GPTQ,gptq,0.5,1,0.2346359934326471,,0.006597825437310217,,"[-0.0302, +0.0226]",0.8004052130106232,1097984.0,"2 b: 0.41 M, 4 b: 1.59 M, 8 b: 0.20 M",8 b: 65,

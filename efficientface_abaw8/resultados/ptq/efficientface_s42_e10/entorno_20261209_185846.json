@@ -1,0 +1,23 @@
+{
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "plataforma": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "paquetes": {
+    "torch": "2.6.0+cu124",
+    "torchvision": "0.21.0+cu124",
+    "model-compression-toolkit": "2.5.1",
+    "mct-quantizers": "1.6.0",
+    "edge-mdt-tpc": "1.3.0",
+    "onnx": "1.17.0",
+    "onnxruntime": "1.21.1",
+    "onnxruntime-extensions": "0.13.0",
+    "imx500-converter": "3.18.2",
+    "numpy": "2.5.4",
+    "pillow": "13.0.0"
+  },
+  "cuda_disponible": true,
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "cuda": "12.4",
+  "cudnn": 90100,
+  "fecha": "2026-12-09T18:58:46",
+  "comando": "'/mnt/e/Estudios/Master UOC/TFM/tfm_facial_imx500/cuantizacion/cuantizar_variantes.py' --partitions ../tfm_facial_imx500/datos_abaw_v2/particiones.json --expr-root ../datasets/ABAW_8th/8th_ABAW_Annotations/8th_ABAW_Annotations/EXPR_Recognition_Challenge --images /home/jorgeba/datasets/abaw8_alineados/cropped_aligned /home/jorgeba/datasets/abaw8_alineados/cropped_aligned_new_50_vids --convertir-cmd 'imxconv-pt -i {onnx} -o {salida}' --run resultados/ptq/efficientface_s42_e10 --variantes mp_w75 --semillas-calib 42 --checkpoint '/mnt/e/Estudios/Master UOC/TFM/efficientface_abaw8/resultados/evaluacion_epoca_final/fp32_efficientface_s42_20261207_173155/fp32_epoca10.pt' --pred-fp32 '/mnt/e/Estudios/Master UOC/TFM/efficientface_abaw8/resultados/evaluacion_epoca_final/fp32_efficientface_s42_20261207_173155/predicciones_test_epoca_final.npz' --f1-test-esperado 0.23173666294323397 --sha256-checkpoint d9f4eb1e6adb4df6a9b2c518e6bdff4713c84c715320d325f2d85d706a9864d9"
+}

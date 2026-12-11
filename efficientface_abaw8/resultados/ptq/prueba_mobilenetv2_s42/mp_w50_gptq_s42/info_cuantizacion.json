@@ -1,0 +1,11 @@
+{
+  "variante": "mp_w50_gptq",
+  "semilla_calib": 42,
+  "metodo": "gptq",
+  "act": "MSE",
+  "pesos": "MSE",
+  "mp": 0.5,
+  "descripcion": "Precisión mixta 50 % + GPTQ",
+  "estado": "error",
+  "error": "TypeError: LpVariable.__init__() got an unexpected keyword argument 'lowBound'"
+}

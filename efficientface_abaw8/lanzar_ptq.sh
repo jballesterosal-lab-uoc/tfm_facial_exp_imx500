@@ -1,0 +1,183 @@
+#!/usr/bin/env bash
+# PTQ de los modelos FP32 de MobileNetV2 y EfficientFace (época 10, regla fija del 08/12/2026) con la cadena
+# del 28/11 (tfm_facial_imx500/cuantizacion), a través de cuantizar_modelo.py.
+#
+# Uso (WSL, con el entorno activado). Las rutas por defecto son las del bloque de Preparación de la guía; se
+# pueden cambiar con variables de entorno (particiones, expr, recortes). Antes de una ejecución larga,
+# desactiva la suspensión de Windows.
+#   bash lanzar_ptq.sh prueba            # prueba de humo: semilla 42 de cada modelo, 2.000 fotogramas, ptq_mse y mp_w50_gptq
+#   bash lanzar_ptq.sh fase1             # ptq_mse con las calibraciones 42, 43 y 44 en las 5 semillas de los dos modelos
+#   bash lanzar_ptq.sh prueba2 [variantes…]  # prueba de humo de las variantes indicadas (por defecto, gptq mp_w50),
+#                                         # 2.000 fotogramas, en resultados/ptq/prueba2_<variantes>_<modelo>
+#   GPTQ_SLA=0 bash lanzar_ptq.sh fase2  # las otras 6 variantes en la semilla 42 de cada modelo (en la carpeta de la
+#                                         # fase 1), cada variante en un proceso aparte; GPTQ_SLA es obligatorio aquí
+#   CALIB_FASE2=42 GPTQ_SLA=0 bash lanzar_ptq.sh fase2   # ídem con una sola semilla de calibración (por defecto, 42 43 44)
+#   GPTQ_SLA=0 …                         # GPTQ sin Sample-Layer Attention (--gptq-sin-sla de cuantizar_modelo.py);
+#                                         # GPTQ_SLA=1 o sin definir: la configuración por defecto de MCT
+#
+# Resultados en resultados/ptq/<modelo>_s<semilla>_e10. Cada ejecución terminada deja un archivo fase1.ok o
+# fase2_<variante>.ok (este, solo si todas sus calibraciones tienen "estado": "ok"): si se corta (p. ej., por la
+# suspensión o por falta de memoria), basta con volver a lanzar la fase y solo se repiten las que no terminaron.
+# En la fase 2, una variante cortada no detiene las demás; al final se listan las que faltan. El conversor se
+# ejecuta para la primera semilla de calibración (42) de cada variante. Cada ejecución deja memoria_<fecha>.log
+# con la RAM, la swap y la memoria de la GPU cada 30 s.
+set -euo pipefail
+cd "$(dirname "$0")"
+particiones="${particiones:-../tfm_facial_imx500/datos_abaw_v2/particiones.json}"
+expr="${expr:-../datasets/ABAW_8th/8th_ABAW_Annotations/8th_ABAW_Annotations/EXPR_Recognition_Challenge}"
+recortes="${recortes:-$HOME/datasets/abaw8_alineados}"
+export TORCH_HOME="${TORCH_HOME:-/tmp/tfm-abaw8-torch}"
+
+# nombre|carpeta de la ejecución FP32
+EJECUCIONES=(
+  "efficientface_s42|resultados/fp32_efficientface_s42_20261207_173155"
+  "efficientface_s43|resultados/fp32_efficientface_s43"
+  "efficientface_s44|resultados/fp32_efficientface_s44"
+  "efficientface_s45|resultados/fp32_efficientface_s45"
+  "efficientface_s46|resultados/fp32_efficientface_s46"
+  "mobilenetv2_s42|../tfm_facial_imx500/resultados/fp32_propio_s42_20261126_002117"
+  "mobilenetv2_s43|../tfm_facial_imx500/resultados/fp32_abaw8_s43"
+  "mobilenetv2_s44|../tfm_facial_imx500/resultados/fp32_abaw8_s44"
+  "mobilenetv2_s45|../tfm_facial_imx500/resultados/fp32_abaw8_s45"
+  "mobilenetv2_s46|../tfm_facial_imx500/resultados/fp32_abaw8_s46"
+)
+VARIANTES_F2=(ptq_minmax ptq_kl mp_w75 mp_w50 gptq mp_w50_gptq)  # de menos a más memoria y tiempo
+read -r -a CALIB_F2 <<< "${CALIB_FASE2:-42 43 44}"
+COMUNES=(--regla final --partitions "$particiones" --expr-root "$expr"
+         --images "$recortes/cropped_aligned" "$recortes/cropped_aligned_new_50_vids"
+         --convertir-cmd "imxconv-pt -i {onnx} -o {salida}")
+if [ "${GPTQ_SLA:-1}" = 0 ]; then
+  COMUNES+=(--gptq-sin-sla)
+fi
+
+vigia=""  # proceso que registra la memoria; se detiene al salir, también si una ejecución falla
+trap 'if [ -n "$vigia" ]; then kill "$vigia" 2>/dev/null || true; fi' EXIT
+
+vigilar_memoria() {  # vigilar_memoria <archivo>: cada 30 s, RAM usada y disponible y swap usada (MiB, free -m) y GPU (MiB)
+  echo "hora ram_usada ram_disponible swap_usada gpu_usada" > "$1"
+  while true; do
+    echo "$(date +%T) $(free -m | awk '/^Mem:/{printf "%s %s", $3, $7} /^Swap:/{printf " %s", $3}') $(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits 2>/dev/null | head -n 1)" >> "$1"
+    sleep 30
+  done
+}
+
+exportar() {
+  local carpetas=()
+  for e in "${EJECUCIONES[@]}"; do carpetas+=("${e#*|}"); done
+  python exportar_epoca_final.py "${carpetas[@]}" --destino resultados/evaluacion_epoca_final
+}
+
+variante_ok() {  # variante_ok <carpeta> <variante> <semillas…>: todas sus calibraciones con "estado": "ok"
+  python - "$@" <<'PY'
+import json, sys
+from pathlib import Path
+run, variante, *semillas = sys.argv[1:]
+try:
+    estados = [json.loads((Path(run) / f"{variante}_s{s}" / "info_cuantizacion.json").read_text(encoding="utf-8"))
+               .get("estado") for s in semillas]
+except (OSError, ValueError):
+    sys.exit(1)
+sys.exit(0 if all(e == "ok" for e in estados) else 1)
+PY
+}
+
+lanzar() {  # lanzar <nombre> <carpeta FP32> <carpeta de salida> <argumentos de cuantizar_variantes…>
+  local nombre=$1 ejecucion=$2 run=$3 fecha nuevo ultimo estado
+  shift 3
+  fecha=$(date +%Y%m%d_%H%M%S)
+  mkdir -p "$run"
+  # pip freeze: entorno_pip.txt la primera vez; después, entorno_pip_<fecha>.txt solo si el entorno ha cambiado
+  # (así no se pisa el registro de una fase anterior en la misma carpeta)
+  nuevo=$(mktemp)
+  python -m pip freeze > "$nuevo"
+  ultimo=$(ls -t "$run"/entorno_pip*.txt 2>/dev/null | head -n 1 || true)
+  if [ -z "$ultimo" ]; then
+    mv "$nuevo" "$run/entorno_pip.txt"
+  elif cmp -s "$nuevo" "$ultimo"; then
+    rm -f "$nuevo"
+  else
+    mv "$nuevo" "$run/entorno_pip_$fecha.txt"
+  fi
+  echo "=== $nombre -> $run ($(date -Is)) · GPTQ_SLA=${GPTQ_SLA:-1}" | tee -a "$run/ejecucion.log"
+  vigilar_memoria "$run/memoria_$fecha.log" > /dev/null 2>&1 &
+  vigia=$!
+  # Fuera de un if, un fallo detiene el script (set -e). Dentro de un if (fase 2), devuelve el código de salida.
+  { time python -u cuantizar_modelo.py --ejecucion "$ejecucion" "${COMUNES[@]}" --run "$run" "$@" ; } \
+    2>&1 | tee -a "$run/ejecucion.log"
+  estado=${PIPESTATUS[0]}
+  kill "$vigia" 2>/dev/null || true
+  vigia=""
+  return "$estado"
+}
+
+fase=${1:-}
+case "$fase" in
+  prueba)
+    exportar
+    for e in "${EJECUCIONES[@]}"; do
+      nombre=${e%%|*}
+      [[ "$nombre" == *_s42 ]] || continue
+      run="resultados/ptq/prueba_${nombre}"
+      if [ -e "$run" ]; then echo "Ya existe $run: bórralo o renómbralo para repetir la prueba." >&2; exit 1; fi
+      lanzar "$nombre" "${e#*|}" "$run" --variantes ptq_mse mp_w50_gptq --semillas-calib 42 --limite-fotogramas 2000
+    done
+    ;;
+  prueba2)
+    shift
+    variantes=("$@")
+    if [ ${#variantes[@]} -eq 0 ]; then variantes=(gptq mp_w50); fi
+    etiqueta=$(IFS=_; echo "${variantes[*]}")
+    if [ "${GPTQ_SLA:-1}" = 0 ]; then etiqueta+="_sinsla"; fi
+    for e in "${EJECUCIONES[@]}"; do
+      nombre=${e%%|*}
+      [[ "$nombre" == *_s42 ]] || continue
+      run="resultados/ptq/prueba2_${etiqueta}_${nombre}"
+      if [ -e "$run" ]; then echo "Ya existe $run: bórralo o renómbralo para repetir la prueba." >&2; exit 1; fi
+      lanzar "$nombre" "${e#*|}" "$run" --variantes "${variantes[@]}" --semillas-calib 42 --limite-fotogramas 2000
+    done
+    ;;
+  fase1)
+    exportar
+    for e in "${EJECUCIONES[@]}"; do
+      nombre=${e%%|*}
+      run="resultados/ptq/${nombre}_e10"
+      if [ -e "$run/fase1.ok" ]; then echo "$nombre: fase 1 ya terminada, se omite"; continue; fi
+      lanzar "$nombre" "${e#*|}" "$run" --variantes ptq_mse --semillas-calib 42 43 44
+      touch "$run/fase1.ok"
+    done
+    ;;
+  fase2)
+    if [ -z "${GPTQ_SLA:-}" ]; then
+      echo "Indica la configuración de GPTQ: GPTQ_SLA=0 (sin Sample-Layer Attention) o GPTQ_SLA=1 (la de MCT por defecto)." >&2
+      exit 1
+    fi
+    echo "Semillas de calibración de la fase 2: ${CALIB_F2[*]} · GPTQ_SLA=$GPTQ_SLA"
+    # Cada variante en un proceso aparte: la memoria se libera entre variantes y, si el sistema mata una, las
+    # demás siguen y no se repiten.
+    fallos=()
+    for v in "${VARIANTES_F2[@]}"; do
+      for e in "${EJECUCIONES[@]}"; do
+        nombre=${e%%|*}
+        [[ "$nombre" == *_s42 ]] || continue
+        run="resultados/ptq/${nombre}_e10"
+        if [ ! -e "$run/fase1.ok" ]; then echo "$nombre: falta la fase 1" >&2; exit 1; fi
+        if [ -e "$run/fase2_$v.ok" ]; then echo "$nombre: $v ya terminada, se omite"; continue; fi
+        if lanzar "$nombre" "${e#*|}" "$run" --variantes "$v" --semillas-calib "${CALIB_F2[@]}" \
+           && variante_ok "$run" "$v" "${CALIB_F2[@]}"; then
+          touch "$run/fase2_$v.ok"
+        else
+          fallos+=("$nombre $v")
+        fi
+      done
+    done
+    if [ ${#fallos[@]} -gt 0 ]; then
+      printf 'Sin terminar (ERROR o proceso cortado; ver ejecucion.log y memoria_*.log): %s\n' "${fallos[@]}" >&2
+      exit 1
+    fi
+    ;;
+  *)
+    echo "Uso: bash lanzar_ptq.sh prueba|fase1|prueba2 [variantes…]|fase2" >&2
+    exit 1
+    ;;
+esac
+echo "Terminado: $fase"

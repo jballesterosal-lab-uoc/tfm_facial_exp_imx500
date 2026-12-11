@@ -1,0 +1,11 @@
+{
+  "ejecucion": "../tfm_facial_imx500/resultados/fp32_abaw8_s45",
+  "epoca": 10,
+  "ultimo_sha256": "3d311f6bf0084953942efb5fd84e4fd31e91b191955adef7236057c7c0ab3074",
+  "checkpoint": "resultados/evaluacion_epoca_final/fp32_abaw8_s45/fp32_epoca10.pt",
+  "checkpoint_sha256": "6215b4a98e772424d97bc52f6f807b73548a34fab923269fbc81015264fe2ef3",
+  "arquitectura": "MobileNetV2",
+  "semilla": 45,
+  "mejor_epoca_validacion": 4,
+  "control_igual_a_fp32_pt": null
+}

@@ -1,0 +1,28 @@
+torch 2.6.0+cu124
+[OK] 1a. Pesos del original cargados en la versión adaptada: 416 iguales + 2 Linear -> Conv 1x1
+[OK] 1b. Misma salida que el original a 224 (evaluación): máx |Δ| relativo = 1.24e-07
+[OK] 1c. Misma salida que el original a 224 (entrenamiento): máx |Δ| relativo = 2.06e-06
+[OK] 2. Ramas global y local con el mismo tamaño a 160: {'modulator': (2, 116, 20, 20), 'local': (2, 116, 20, 20)}; salida (2, 8)
+[OK] 3. Trazado con torch.fx: máx |Δ| relativo = 0.00e+00; funciones y métodos: {'adaptive_avg_pool2d': 1, 'add': 1, 'cat': 19, 'chunk': 16, 'contiguous': 16, 'flatten': 1, 'floordiv': 16, 'getitem': 96, 'mul': 2, 'sigmoid': 1, 'size': 16, 'transpose': 16, 'view': 32}
+[OK] 4. Paso de entrenamiento con channels_last: pérdida 2.1205
+[OK] 5. Plegado de la normalización en conv1 (píxeles interiores): máx |Δ| relativo = 3.19e-07
+[OK] 6a. Exportación a ONNX: 5.1 MB
+     Operadores ONNX: {'Add': 17, 'Concat': 19, 'Constant': 128, 'Conv': 70, 'Div': 16, 'Flatten': 1, 'Gather': 16, 'Gemm': 1, 'GlobalAveragePool': 2, 'MaxPool': 1, 'Mul': 34, 'Relu': 49, 'Reshape': 32, 'Shape': 16, 'Sigmoid': 1, 'Slice': 32, 'Transpose': 16}
+[OK] 6b. ONNX Runtime = PyTorch: máx |Δ| relativo = 3.35e-07
+Downloading: "https://download.pytorch.org/models/shufflenetv2_x1-5666bf0f80.pth" to /tmp/tfm-abaw8-torch/hub/checkpoints/shufflenetv2_x1-5666bf0f80.pth
+  0%|          | 0.00/8.79M [00:00<?, ?B/s] 13%|█▎        | 1.12M/8.79M [00:00<00:00, 11.4MB/s] 26%|██▌       | 2.25M/8.79M [00:00<00:00, 11.5MB/s] 38%|███▊      | 3.38M/8.79M [00:00<00:00, 11.5MB/s]100%|██████████| 8.79M/8.79M [00:00<00:00, 54.5MB/s]
+[OK] 7. Carga parcial de ShuffleNetV2 IMAGENET1K_V1: 268 completos, 12 parciales, 2 omitidos (fc); SHA-256 5666bf0f80d1e7f8fb61f6a65742b9c27c37f3208c1f087cdcd7c1ec1aa8b848
+     parcial: conv1.0.weight: [24, 3, 3, 3] -> [29, 3, 3, 3]
+     parcial: conv1.1.weight: [24] -> [29]
+     parcial: conv1.1.bias: [24] -> [29]
+     parcial: conv1.1.running_mean: [24] -> [29]
+     parcial: conv1.1.running_var: [24] -> [29]
+     parcial: stage2.0.branch1.0.weight: [24, 1, 3, 3] -> [29, 1, 3, 3]
+     parcial: stage2.0.branch1.1.weight: [24] -> [29]
+     parcial: stage2.0.branch1.1.bias: [24] -> [29]
+     parcial: stage2.0.branch1.1.running_mean: [24] -> [29]
+     parcial: stage2.0.branch1.1.running_var: [24] -> [29]
+     parcial: stage2.0.branch1.2.weight: [58, 24, 1, 1] -> [58, 29, 1, 1]
+     parcial: stage2.0.branch2.0.weight: [58, 24, 1, 1] -> [58, 29, 1, 1]
+Parámetros con 8 clases: EfficientFace 1.276.318; MobileNetV2 2.234.120
+Todas las comprobaciones son correctas.

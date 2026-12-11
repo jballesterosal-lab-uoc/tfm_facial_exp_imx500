@@ -1,0 +1,66 @@
+{
+  "ejecuciones": {
+    "gptq_s42": {
+      "variante": "gptq",
+      "semilla_calib": 42,
+      "metodo": "gptq",
+      "act": "MSE",
+      "pesos": "MSE",
+      "mp": null,
+      "descripcion": "GPTQ W8A8",
+      "config_cuantizacion": {
+        "act": "MSE",
+        "pesos": "MSE",
+        "z_threshold": 16.0
+      },
+      "gptq_epocas": 10,
+      "segundos_cuantizacion": 270.6,
+      "mct": {
+        "mixed_precision_cfg": []
+      },
+      "onnx_bytes": 5303302,
+      "onnx_sha256": "30c6d554200cd45eb362698d019ffc63fa2fc093e0fc701b140ed6f340e59334",
+      "f1_val": 0.17969119405112047,
+      "f1_test": 0.23126224051385225,
+      "vs_fp32_test": {
+        "concordancia": 0.914,
+        "n_discrepancias": 172,
+        "ref_bien_var_mal": 42,
+        "ref_mal_var_bien": 50
+      },
+      "onnx_vs_torch": {
+        "n": 256,
+        "concordancia_pred": 0.9921875,
+        "max_abs_dif_logits": 0.375
+      },
+      "conversor": {
+        "comando": "imxconv-pt -i resultados/ptq/prueba2_gptq_sinsla_efficientface_s42/gptq_s42/modelo.onnx -o resultados/ptq/prueba2_gptq_sinsla_efficientface_s42/gptq_s42/conversor",
+        "codigo_salida": 0,
+        "segundos": 66.0,
+        "archivos": [
+          "conversor/dnnParams.xml",
+          "conversor/modelo.pbtxt",
+          "conversor/modelo_MemoryReport.json",
+          "conversor/packerOut.zip"
+        ]
+      },
+      "estado": "ok",
+      "bytes_pesos_teoricos": 1258053.0
+    }
+  },
+  "checkpoint_sha256": "d9f4eb1e6adb4df6a9b2c518e6bdff4713c84c715320d325f2d85d706a9864d9",
+  "tpc_via": "edgemdt_tpc",
+  "tpc_bits": {
+    "bits_pesos": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "bits_activaciones": [
+      8,
+      16
+    ]
+  }
+}
