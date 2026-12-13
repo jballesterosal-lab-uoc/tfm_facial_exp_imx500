@@ -1,0 +1,21 @@
+2026-12-11T20:19:13+01:00
+Linux RaspPi5-JB 6.18.60+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 GNU/Linux
+Raspberry Pi 5 Model B Rev 1.1
+17:camera_auto_detect=0
+55:dtoverlay=imx500,bypass-cache
+imx500-all 1.15.0-1
+imx500-firmware 0.FF23+3
+imx500-models 1:1.0.0-1
+imx500-tools 0~20241022+2-1+trixie
+libcamera0 
+libcamera0.8 0.8.0+rpt20261104-1
+python3-libcamera 0.8.0+rpt20261104-1
+python3-picamera2 0.3.39-1
+rpicam-apps 1.15.0-1
+rpicam-apps-core 1.15.0-1
+rpicam-apps-encoder 1.15.0-1
+rpicam-apps-imx500-postprocess 1.15.0-1
+rpicam-apps-lite 1.15.0-1
+rpicam-apps-opencv-postprocess 1.15.0-1
+rpicam-apps-preview 1.15.0-1
+numpy 2.2.4
