@@ -16,7 +16,9 @@
 #   bash pi_sensor.sh estado      # qué está hecho
 #
 # Variables opcionales: MODULOS (modulos.sh del kit imx500_patch; por defecto ~/imx500_patch/modulos.sh),
-# KERNEL_ESPERADO (6.18.60+rpt-rpi-2712), EJECUCIONES ("01 02"), FPS (12), REANUDACIONES (3).
+# KERNEL_ESPERADO (6.18.60+rpt-rpi-2712), EJECUCIONES ("01 02"), FPS (12), REANUDACIONES (30; el 11/12, con 3,
+# la primera ejecución se detuvo 4 veces por fotogramas perdidos tras 20 reintentos; reanudar, que reinicia la
+# cámara, permitió seguir avanzando).
 # Cada orden se puede repetir: lo terminado se omite y una inyección cortada se reanuda donde se quedó.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -28,7 +30,7 @@ KERNEL_ESPERADO=${KERNEL_ESPERADO:-6.18.60+rpt-rpi-2712}
 MODULOS=${MODULOS:-$HOME/imx500_patch/modulos.sh}
 read -r -a EJECUCIONES <<< "${EJECUCIONES:-01 02}"
 FPS=${FPS:-12}
-REANUDACIONES=${REANUDACIONES:-3}
+REANUDACIONES=${REANUDACIONES:-30}
 R=resultados
 
 registrar_entorno() {
@@ -76,7 +78,8 @@ PY
   if command -v imx500-package > /dev/null; then echo "OK    imx500-package"
   else echo "FALLO falta imx500-package (paquete imx500-tools)"; fallos=1; fi
   if command -v rpicam-hello > /dev/null; then
-    if rpicam-hello --list-cameras 2>&1 | grep -qi imx500; then echo "OK    cámara IMX500 detectada"
+    local camaras; camaras=$(rpicam-hello --list-cameras 2>&1 || true)   # sin tubería: con pipefail, grep -q daba falsos FALLO
+    if grep -qi imx500 <<< "$camaras"; then echo "OK    cámara IMX500 detectada"
     else echo "FALLO rpicam-hello no lista la cámara IMX500 (conector, cable, config.txt)"; fallos=1; fi
   fi
   if ! compgen -G "paquetes/*/tensores/*.bin" > /dev/null; then
@@ -192,14 +195,14 @@ subir() {
     echo "Configura git antes: git config --global user.name \"Tu nombre\"; git config --global user.email <correo>" >&2
     return 1
   fi
-  if git ls-files --others --exclude-standard | grep -q '/tensores/'; then
+  if grep -q '/tensores/' <<< "$(git ls-files --others --exclude-standard)"; then
     echo "Hay tensores sin ignorar: revisa .gitignore antes de subir" >&2; return 1
   fi
   local rutas=(resultados)
   [ -d analisis ] && rutas+=(analisis)
   compgen -G "modelos/*/huellas.sha256" > /dev/null && rutas+=(modelos/*/huellas.sha256)
   git add "${rutas[@]}"
-  if git diff --cached --name-only | grep -qE '(^|/)tensores/|\.(bin|tar)$'; then  # el repositorio es público
+  if grep -qE '(^|/)tensores/|\.(bin|tar)$' <<< "$(git diff --cached --name-only)"; then  # el repositorio es público
     git reset -q; echo "ERROR: había tensores o archivos .bin/.tar preparados para subir; no se sube nada" >&2; return 1
   fi
   if git diff --cached --quiet; then echo "Sin cambios que subir"

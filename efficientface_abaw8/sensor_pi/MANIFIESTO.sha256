@@ -2,7 +2,7 @@
 c53499b4a1d340014e8b2397ac93f9f08904dd58e633c4793ccce097670b9d69  ../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py
 8ea50adba4c71e18239566ebdd33a757ff951a1a4f988efd2903ec9ce0af3f1d  ../../tfm_facial_imx500/cuantizacion/metricas_ptq.py
 f5872bb2cce7605f573797b419b52bbd5fbe4081e64e7a562a3eddd6296b531c  ../../tfm_facial_imx500/cuantizacion/prueba_en_vivo.py
-b94a489a375ce03011b383290602195adb836fbfc9996ad9f69e5d619828288c  ../pi_sensor.sh
+5fd3037e53c9d10151a9bc90d08e67d2ff00f924ce9d24dad541053678002206  ../pi_sensor.sh
 741b5c9c603a612923afa232f83f760ff807b1bf0c60d98af95f38c7e7ed27c8  ../resumir_sensor.py
 abe3d988d3917e08e5985f787f4470555dcfff66b1c987b304afb80414c3496f  modelos/efficientface_ptq_mse_s42/etiquetas.txt
 c956b218443b3e6c52c8730b57764c295d96c6891d72c867cfc0e3fdc289ffdc  modelos/efficientface_ptq_mse_s42/input_format.json
