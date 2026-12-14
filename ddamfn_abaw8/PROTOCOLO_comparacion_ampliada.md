@@ -1,8 +1,5 @@
 # Protocolo de la comparación ampliada (fijado el 14/12/2026)
 
-[BORRADOR IA] Redactado con asistencia de IA a partir de las decisiones de la sesión del 14/12/2026. Revisar
-antes de darlo por bueno.
-
 Se fija **antes de entrenar ninguna de las versiones nuevas** y antes de ver ningún resultado suyo.
 Cualquier desviación se anota con fecha en `estado_tfm.md`. Conviene publicarlo en el repositorio antes de
 lanzar la primera semilla: el commit deja constancia de la fecha.
