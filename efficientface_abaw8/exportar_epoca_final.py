@@ -6,7 +6,8 @@ del entrenamiento (pesos, optimizador, historial…); la cadena de PTQ espera el
 de la misma época que ya generó evaluar_epoca_final.py, de modo que la PTQ pueda comprobar que el modelo
 reproduce esas predicciones antes de cuantizar.
 
-Sirve para EfficientFace (entrenar_fp32_efficientface.py) y para MobileNetV2 (entrenar_fp32.py).
+Sirve para EfficientFace (entrenar_fp32_efficientface.py), MobileNetV2 (entrenar_fp32.py) y DDAMFN
+(../ddamfn_abaw8/entrenar_fp32_ddamfn.py).
 Control: si la mejor época de validación de la ejecución fue la última, los pesos exportados deben ser
 idénticos a los de su fp32.pt.
 
@@ -47,6 +48,9 @@ def exportar(run, destino):
     if config.get("architecture") == "EfficientFace":
         checkpoint.update({"architecture": "efficientface", "init": config["init"],
                            "normalization": config["normalization"]})
+    elif config.get("architecture") == "DDAMFN":
+        checkpoint.update({"architecture": "ddamfn", "init": config["init"], "normalization": config["normalization"],
+                           "ddamfn_repo": config["ddamfn_repo"], "ddamfn_commit": config["ddamfn_upstream"]["commit"]})
 
     out = folder / f"fp32_epoca{epoch}.pt"
     if out.exists():

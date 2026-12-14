@@ -14,6 +14,15 @@
 #   CALIB_FASE2=42 GPTQ_SLA=0 bash lanzar_ptq.sh fase2   # ídem con una sola semilla de calibración (por defecto, 42 43 44)
 #   GPTQ_SLA=0 …                         # GPTQ sin Sample-Layer Attention (--gptq-sin-sla de cuantizar_modelo.py);
 #                                         # GPTQ_SLA=1 o sin definir: la configuración por defecto de MCT
+#   bash lanzar_ptq.sh prueba_nuevas     # prueba de humo de las versiones nuevas (14/12/2026): semilla 42 de cada
+#                                         # una, 2.000 fotogramas, ptq_mse con la calibración 42
+#   bash lanzar_ptq.sh fase1_nuevas      # ptq_mse × calibraciones 42–44 en las versiones nuevas: EfficientFace con
+#                                         # AffectNet-8, DDAMFN con AffectNet-8 y DDAMFN desde cero. Se omiten las
+#                                         # ejecuciones FP32 que aún no existan. Sin fase 2 (decisión del 14/12/2026)
+#
+# Versiones nuevas: la PTQ y la época final se guardan en la carpeta de resultados de cada modelo
+# (resultados/ para EfficientFace, ../ddamfn_abaw8/resultados/ para DDAMFN): <resultados>/ptq/<nombre>_e10 y
+# <resultados>/evaluacion_epoca_final. Antes hay que ejecutar evaluar_epoca_final.py con esa carpeta de salida.
 #
 # Resultados en resultados/ptq/<modelo>_s<semilla>_e10. Cada ejecución terminada deja un archivo fase1.ok o
 # fase2_<variante>.ok (este, solo si todas sus calibraciones tienen "estado": "ok"): si se corta (p. ej., por la
@@ -41,6 +50,13 @@ EJECUCIONES=(
   "mobilenetv2_s45|../tfm_facial_imx500/resultados/fp32_abaw8_s45"
   "mobilenetv2_s46|../tfm_facial_imx500/resultados/fp32_abaw8_s46"
 )
+# Versiones nuevas (14/12/2026): nombre|carpeta de la ejecución FP32
+EJECUCIONES_NUEVAS=()
+for semilla in 42 43 44 45 46; do
+  EJECUCIONES_NUEVAS+=("efficientface_affectnet8_s$semilla|resultados/fp32_efficientface_affectnet8_s$semilla"
+                       "ddamfn_affectnet8_s$semilla|../ddamfn_abaw8/resultados/fp32_ddamfn_affectnet8_s$semilla"
+                       "ddamfn_scratch_s$semilla|../ddamfn_abaw8/resultados/fp32_ddamfn_scratch_s$semilla")
+done
 VARIANTES_F2=(ptq_minmax ptq_kl mp_w75 mp_w50 gptq mp_w50_gptq)  # de menos a más memoria y tiempo
 read -r -a CALIB_F2 <<< "${CALIB_FASE2:-42 43 44}"
 COMUNES=(--regla final --partitions "$particiones" --expr-root "$expr"
@@ -65,6 +81,10 @@ exportar() {
   local carpetas=()
   for e in "${EJECUCIONES[@]}"; do carpetas+=("${e#*|}"); done
   python exportar_epoca_final.py "${carpetas[@]}" --destino resultados/evaluacion_epoca_final
+}
+
+exportar_nueva() {  # exportar_nueva <carpeta FP32>: época final en <resultados del modelo>/evaluacion_epoca_final
+  python exportar_epoca_final.py "$1" --destino "${1%/*}/evaluacion_epoca_final"
 }
 
 variante_ok() {  # variante_ok <carpeta> <variante> <semillas…>: todas sus calibraciones con "estado": "ok"
@@ -175,8 +195,30 @@ case "$fase" in
       exit 1
     fi
     ;;
+  prueba_nuevas|fase1_nuevas)
+    for e in "${EJECUCIONES_NUEVAS[@]}"; do
+      nombre=${e%%|*}
+      ejecucion=${e#*|}
+      if [ "$fase" = prueba_nuevas ] && [[ "$nombre" != *_s42 ]]; then continue; fi
+      if [ ! -d "$ejecucion" ]; then echo "$nombre: no existe $ejecucion, se omite"; continue; fi
+      exportar_nueva "$ejecucion"
+      resultados=${ejecucion%/*}
+      if [ "$fase" = prueba_nuevas ]; then
+        run="$resultados/ptq/prueba_${nombre}"
+        if [ -e "$run" ]; then echo "Ya existe $run: bórralo o renómbralo para repetir la prueba." >&2; exit 1; fi
+        lanzar "$nombre" "$ejecucion" "$run" --epoca-final "$resultados/evaluacion_epoca_final" \
+          --variantes ptq_mse --semillas-calib 42 --limite-fotogramas 2000
+      else
+        run="$resultados/ptq/${nombre}_e10"
+        if [ -e "$run/fase1.ok" ]; then echo "$nombre: fase 1 ya terminada, se omite"; continue; fi
+        lanzar "$nombre" "$ejecucion" "$run" --epoca-final "$resultados/evaluacion_epoca_final" \
+          --variantes ptq_mse --semillas-calib 42 43 44
+        touch "$run/fase1.ok"
+      fi
+    done
+    ;;
   *)
-    echo "Uso: bash lanzar_ptq.sh prueba|fase1|prueba2 [variantes…]|fase2" >&2
+    echo "Uso: bash lanzar_ptq.sh prueba|fase1|prueba2 [variantes…]|fase2|prueba_nuevas|fase1_nuevas" >&2
     exit 1
     ;;
 esac

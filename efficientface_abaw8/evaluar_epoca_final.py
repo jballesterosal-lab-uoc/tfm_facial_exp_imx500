@@ -6,7 +6,9 @@ de Sadness; el de Sadness aporta el 24,8 % de los fotogramas evaluados y decidi�
 EfficientFace (semilla 42) y en MobileNetV2 (semilla 42). La regla se aplica igual a los dos modelos y no
 usa el test para elegir nada.
 
-Sirve para ejecuciones de entrenar_fp32_efficientface.py (EfficientFace) y de entrenar_fp32.py (MobileNetV2):
+Sirve para ejecuciones de entrenar_fp32_efficientface.py (EfficientFace), de entrenar_fp32.py (MobileNetV2) y de
+../ddamfn_abaw8/entrenar_fp32_ddamfn.py (DDAMFN). Todas las ejecuciones de una llamada deben compartir la
+entrada: DDAMFN (112 × 112) se evalúa en una llamada aparte.
 - No reentrena: carga el estado de la última época que guarda ultimo.pt (normalización ya plegada).
 - Lee el test una sola vez y evalúa todos los modelos sobre los mismos lotes, en FP32 y sin TF32, con el
   mismo cargador y la misma configuración de cuDNN que el entrenamiento.
@@ -27,6 +29,7 @@ y confusion_test_epoca_final.png) y el resumen resumen_epoca_final.json / .md.
 
 import argparse
 import json
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -64,9 +67,21 @@ def load_run(path):
     state = torch.load(path / "ultimo.pt", map_location="cpu", weights_only=False)
     if state["epoch"] != config["epochs"]:
         raise ValueError(f"{path}: ultimo.pt es de la época {state['epoch']}, no de la última ({config['epochs']})")
-    name = config.get("architecture", "MobileNetV2")  # la configuración de la línea base no guarda la clave
-    if name == "EfficientFace":
+    arch = config.get("architecture", "MobileNetV2")  # la configuración de la línea base no guarda la clave
+    # Etiqueta del modelo: con pesos iniciales distintos de ImageNet (la comparación principal), se añaden entre
+    # paréntesis para no mezclar versiones en el resumen, p. ej. «EfficientFace (AffectNet-8)».
+    init, pesos = config.get("init"), str(config.get("init_weights") or "").lower()
+    origen = {"affectnet8": "AffectNet-8", "scratch": "desde cero"}.get(init)
+    if init == "efficientface":
+        origen = "AffectNet-8" if "affectnet8" in pesos else "pesos de los autores"
+    name = arch if origen is None else f"{arch} ({origen})"
+    if arch == "EfficientFace":
         net = build_efficientface(len(config["labels"]), config["input_size"])
+    elif arch == "DDAMFN":
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "ddamfn_abaw8"))
+        from modelo_ddamfn import ClasificadorDDAMFN, cargar_codigo_ddamfn, construir_ddamnet
+        DDAM, _ = cargar_codigo_ddamfn(config["ddamfn_repo"])
+        net = ClasificadorDDAMFN(construir_ddamnet(DDAM, len(config["labels"])))   # grafo entrenado
     else:
         net = build_model(len(config["labels"]), pretrained=False)
     return {"path": path, "name": name, "seed": config["seed"], "config": config, "test": test,
@@ -85,8 +100,11 @@ def main():
     parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     parser.add_argument("--workers", type=int, default=6)
     args = parser.parse_args()
-    if args.output.exists():
-        raise FileExistsError(f"{args.output} ya existe: usa otra carpeta")
+    # La carpeta puede existir (p. ej., resultados/evaluacion_epoca_final ya tiene MobileNetV2 y EfficientFace),
+    # pero no se sobrescribe ninguna ejecución ya evaluada.
+    ya_evaluadas = [path.name for path in args.runs if (args.output / path.name).exists()]
+    if ya_evaluadas:
+        raise FileExistsError(f"Ya hay resultados en {args.output} para {ya_evaluadas}: usa otra carpeta")
 
     seed_everything(0)  # cuDNN determinista y sin TF32, como en el entrenamiento
     device = torch.device(args.device)
@@ -130,7 +148,7 @@ def main():
     expected, seen = np.concatenate(expected), np.concatenate(seen)
     video_index, frame = test_index.video_index[seen], test_index.frame[seen]
 
-    args.output.mkdir(parents=True)
+    args.output.mkdir(parents=True, exist_ok=True)
     rows = []
     for i, run in enumerate(runs):
         values = np.concatenate(logits[i])
@@ -206,8 +224,12 @@ def main():
         lines.append(f"| {label} | " + " | ".join(mean_sd(summary[m]["f1_por_clase_epoca_final"][label]) for m in models) + " |")
     if failed:
         lines += ["", f"**Control fallido** (no reproduce las predicciones guardadas de su mejor época): {', '.join(failed)}."]
-    write_report(args.output / "resumen_epoca_final.json", {"resumen": summary, "por_ejecucion": rows})
-    (args.output / "resumen_epoca_final.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    stem = "resumen_epoca_final"   # si ya hay un resumen de otra llamada, se añade la fecha
+    if (args.output / f"{stem}.json").exists():
+        from datetime import datetime
+        stem += f"_{datetime.now():%Y%m%d_%H%M%S}"
+    write_report(args.output / f"{stem}.json", {"resumen": summary, "por_ejecucion": rows})
+    (args.output / f"{stem}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 
 
