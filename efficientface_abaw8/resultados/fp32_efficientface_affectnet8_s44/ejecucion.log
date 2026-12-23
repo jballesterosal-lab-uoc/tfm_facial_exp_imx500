@@ -1,0 +1,16 @@
+{"train_usable_frames": 474693, "val_eval_frames": 18262, "test_usable_frames": 279749, "train_counts": [149791, 13778, 5696, 7545, 75922, 53525, 26286, 142150], "class_weight_values": [0.7160856084226973, 2.3611018169304354, 3.6721703129252634, 3.19064277748548, 1.0058286121584374, 1.1979245563153242, 1.7094072982534063, 0.7350796055264041], "total_steps": 3712, "parameters": 1276318, "pretrained": "checkpoint de los autores: EfficientFace_Trained_on_AffectNet8.pth.tar", "normalization": "affectnet", "pretrained_modules": ["conv1", "stage2", "stage3", "stage4", "local", "modulator", "conv5"]}
+época 01 | pérdida 1.7706 | F1 macro val 0.2329 | exactitud val 0.4011 | 33 s | mejor
+época 02 | pérdida 0.6178 | F1 macro val 0.2258 | exactitud val 0.3782 | 45 s
+época 03 | pérdida 0.3941 | F1 macro val 0.1816 | exactitud val 0.3151 | 44 s
+época 04 | pérdida 0.3277 | F1 macro val 0.2819 | exactitud val 0.4410 | 43 s | mejor
+época 05 | pérdida 0.2775 | F1 macro val 0.2421 | exactitud val 0.3781 | 45 s
+época 06 | pérdida 0.2371 | F1 macro val 0.2542 | exactitud val 0.4121 | 43 s
+época 07 | pérdida 0.2049 | F1 macro val 0.2523 | exactitud val 0.4274 | 45 s
+época 08 | pérdida 0.1727 | F1 macro val 0.2391 | exactitud val 0.4288 | 46 s
+época 09 | pérdida 0.1502 | F1 macro val 0.2429 | exactitud val 0.4323 | 47 s
+época 10 | pérdida 0.1374 | F1 macro val 0.2399 | exactitud val 0.4306 | 44 s
+Test FP32 (EfficientFace): F1 macro=0.1919; exactitud=0.3485 (época 4, F1 macro val=0.2819)
+
+real	9m6.647s
+user	34m40.552s
+sys	6m53.036s

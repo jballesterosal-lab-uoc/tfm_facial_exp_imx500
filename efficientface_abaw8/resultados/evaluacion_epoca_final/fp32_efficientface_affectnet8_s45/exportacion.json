@@ -1,0 +1,11 @@
+{
+  "ejecucion": "resultados/fp32_efficientface_affectnet8_s45",
+  "epoca": 10,
+  "ultimo_sha256": "abc258df790a83d8a306dc63af3139ba6bbb62d95394a5cb06a78505a1e8b46a",
+  "checkpoint": "resultados/evaluacion_epoca_final/fp32_efficientface_affectnet8_s45/fp32_epoca10.pt",
+  "checkpoint_sha256": "44b1e7d83f873cd3ee69f86539d679ecd2c4fbca0368441301d9c0c9ecc9331e",
+  "arquitectura": "EfficientFace",
+  "semilla": 45,
+  "mejor_epoca_validacion": 8,
+  "control_igual_a_fp32_pt": null
+}

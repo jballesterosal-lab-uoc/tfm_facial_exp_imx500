@@ -1,0 +1,37 @@
+2026-12-19 15:18:16,505 INFO : Running version 3.18.2 [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/uni/common/logger.py:179]
+2026-12-19 15:18:16,506 INFO : Converting resultados/ptq/efficientface_affectnet8_s45_e10/ptq_mse_s42/modelo.onnx [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/uni/common/logger.py:179]
+2026-12-19 15:18:22,506 INFO : Wrote outputs to /tmp/tmpqc_arcv3/modelo.uni-pytorch.um.pb [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/uni/common/logger.py:179]
+2026-12-19 15:18:22,507 INFO : Converted successfully [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/uni/common/logger.py:179]
+2026-12-19 15:18:23.750 INFO : CODE: [START] Starting SDSPconv
+2026-12-19 15:18:45.147 INFO : ConvFe conversion finished successfully
+2026-12-19 15:18:48.260 INFO : CBE component - DspConvParser has started conversion.
+2026-12-19 15:18:48.550 INFO : Dsp-Dnn-Parser finished successfully !
+2026-12-19 15:18:52.829 INFO : LogicModel generated successfully ! 
+2026-12-19 15:18:52.832 INFO : DspConvParser runs: 4598 [msec]
+2026-12-19 15:18:52.833 INFO : CBE component - DspConvParser finished conversion.
+2026-12-19 15:18:55.814 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /conv1_0_bn/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 23 , ML = 1.52587890625E-5 , max(Abs(val)) = 2.384185791015625E-7
+2026-12-19 15:18:55.830 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /stage2_0_branch2_0_bn/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 21 , ML = 1.52587890625E-5 , max(Abs(val)) = 7.152557373046875E-7
+2026-12-19 15:18:55.851 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /stage2_0_branch1_0_bn/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 12 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7
+2026-12-19 15:18:55.856 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /stage2_0_branch2_3_bn/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 36 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7
+2026-12-19 15:18:55.868 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /stage2_1_branch2_0_bn/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 31 , ML = 1.52587890625E-5 , max(Abs(val)) = 7.033348083496094E-6
+2026-12-19 15:18:55.944 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /stage3_1_branch2_0_bn/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 17 , ML = 1.52587890625E-5 , max(Abs(val)) = 6.4373016357421875E-6
+2026-12-19 15:18:55.946 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /stage3_1_branch2_3_bn/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 7 , ML = 1.52587890625E-5 , max(Abs(val)) = 2.384185791015625E-7
+2026-12-19 15:18:55.988 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /stage3_3_branch2_0_bn/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 106 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7
+2026-12-19 15:18:55.990 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /stage3_3_branch2_3_bn/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 98 , ML = 1.52587890625E-5 , max(Abs(val)) = 8.344650268554688E-7
+2026-12-19 15:18:56.007 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /stage3_4_branch2_0_bn/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 12 , ML = 1.52587890625E-5 , max(Abs(val)) = 5.960464477539062E-7
+2026-12-19 15:18:56.024 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /stage3_5_branch2_3_bn/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 85 , ML = 1.52587890625E-5 , max(Abs(val)) = 4.76837158203125E-7
+2026-12-19 15:18:56.054 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /stage3_6_branch2_0_bn/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 20 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.3113021850585938E-6
+2026-12-19 15:18:56.185 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /stage4_0_branch2_0_bn/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 21 , ML = 1.52587890625E-5 , max(Abs(val)) = 2.384185791015625E-7
+2026-12-19 15:18:56.187 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /stage4_0_branch2_3_bn/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 91 , ML = 1.52587890625E-5 , max(Abs(val)) = 2.384185791015625E-7
+2026-12-19 15:18:56.246 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /stage4_1_branch2_0_bn/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 153 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7
+2026-12-19 15:18:56.248 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /stage4_1_branch2_3_bn/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 108 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7
+2026-12-19 15:18:56.308 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /stage4_2_branch2_0_bn/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 174 , ML = 1.52587890625E-5 , max(Abs(val)) = 5.960464477539062E-7
+2026-12-19 15:18:56.310 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /stage4_2_branch2_3_bn/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 161 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7
+2026-12-19 15:18:56.370 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /stage4_3_branch2_0_bn/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 91 , ML = 1.52587890625E-5 , max(Abs(val)) = 4.76837158203125E-7
+2026-12-19 15:18:56.372 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /stage4_3_branch2_3_bn/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 136 , ML = 1.52587890625E-5 , max(Abs(val)) = 3.5762786865234375E-7
+2026-12-19 15:19:21.166 INFO : Converter Backend successfully completed!
+2026-12-19 15:19:21.167 INFO : Conversion time is 28.1 Seconds
+2026-12-19 15:19:23.813 INFO : packer zip successfully generated under /mnt/e/Estudios/Master UOC/TFM/efficientface_abaw8/resultados/ptq/efficientface_affectnet8_s45_e10/ptq_mse_s42/conversor/packerOut.zip
+2026-12-19 15:19:26.702 INFO : CODE: [OUTPUT] Output is in /mnt/e/Estudios/Master UOC/TFM/efficientface_abaw8/resultados/ptq/efficientface_affectnet8_s45_e10/ptq_mse_s42/conversor
+
+--- stderr ---

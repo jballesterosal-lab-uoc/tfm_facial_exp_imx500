@@ -1,0 +1,21 @@
+{
+  "init": "affectnet8",
+  "commit_checkpoint": "cebfe5c5969b7d1fd64ecd775e318d3834ca76bb",
+  "codigo": {
+    "repositorio": "https://github.com/simon20010923/DDAMFN",
+    "commit": "cebfe5c5969b7d1fd64ecd775e318d3834ca76bb",
+    "sha256": {
+      "DDAM.py": "fa73e9b8a0a04e634b04d33f8d100beecfac05c28135b187fbab823983ce921d",
+      "MixedFeatureNet.py": "7e1186767d3cdee975ad099ae218046a38949f0ceb2f99e4d611e900863451d5"
+    }
+  },
+  "cambios": {
+    "coordatt_mfn": 34,
+    "coordatt_cabeza": 2,
+    "mdconv": 34,
+    "pooling_fijo": 68,
+    "hswish_a_nn": 36,
+    "prelu_descompuesta": 71
+  },
+  "max_abs_dif_logits_lote_calibracion": 5.7220458984375e-06
+}

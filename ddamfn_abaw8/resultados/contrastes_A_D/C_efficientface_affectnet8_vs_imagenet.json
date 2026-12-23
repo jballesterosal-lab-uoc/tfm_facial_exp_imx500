@@ -1,0 +1,124 @@
+{
+  "regla": "época 10 (fija)",
+  "modelo_a": "EfficientFace (ImageNet)",
+  "modelo_b": "EfficientFace (AffectNet-8)",
+  "semillas": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "fotogramas_test": 279749,
+  "grupos_de_video_test": 66,
+  "bootstrap": {
+    "replicas": 10000,
+    "semilla": 42,
+    "unidad": "vídeo de origen (abaw.video_group)"
+  },
+  "por_semilla": [
+    {
+      "seed": 42,
+      "f1_a": 0.23173666294323397,
+      "exactitud_a": 0.35192976561131584,
+      "f1_b": 0.23401849880156989,
+      "exactitud_b": 0.4026144865575927,
+      "dif_f1": 0.002281835858335912
+    },
+    {
+      "seed": 43,
+      "f1_a": 0.20257811093000816,
+      "exactitud_a": 0.3547287032303958,
+      "f1_b": 0.22753669011882288,
+      "exactitud_b": 0.41657700295622146,
+      "dif_f1": 0.024958579188814722
+    },
+    {
+      "seed": 44,
+      "f1_a": 0.19896942682927357,
+      "exactitud_a": 0.3563909075635659,
+      "f1_b": 0.2443539434467279,
+      "exactitud_b": 0.4403197151732446,
+      "dif_f1": 0.045384516617454324
+    },
+    {
+      "seed": 45,
+      "f1_a": 0.20871028378352513,
+      "exactitud_a": 0.35370635819967183,
+      "f1_b": 0.23189236236941965,
+      "exactitud_b": 0.4163196293820532,
+      "dif_f1": 0.023182078585894522
+    },
+    {
+      "seed": 46,
+      "f1_a": 0.18082043640342638,
+      "exactitud_a": 0.3354185359018263,
+      "f1_b": 0.23617417650925288,
+      "exactitud_b": 0.4218853329234421,
+      "dif_f1": 0.0553537401058265
+    }
+  ],
+  "f1_a": {
+    "media": 0.20456298417789345,
+    "desv": 0.01840207251986928
+  },
+  "f1_b": {
+    "media": 0.23479513424915863,
+    "desv": 0.006224685719538795
+  },
+  "dif_f1_b_menos_a": {
+    "media": 0.030232150071265194,
+    "desv": 0.020732960595493736
+  },
+  "semillas_con_b_mejor": 5,
+  "prueba_t_emparejada": {
+    "t": 3.260563890716941,
+    "p_bilateral": 0.03106428351548553
+  },
+  "ic95_modelos_fijos": {
+    "f1_a": [
+      0.16502550525774246,
+      0.23430020624459055
+    ],
+    "f1_b": [
+      0.19633575417321453,
+      0.2628839658661883
+    ],
+    "dif_f1": [
+      -0.006610212188507521,
+      0.06789133804811714
+    ],
+    "prob_dif_positiva": 0.942
+  },
+  "ic95_videos_y_semillas": {
+    "f1_a": [
+      0.16209917070682572,
+      0.23722202852532734
+    ],
+    "f1_b": [
+      0.1943912179505949,
+      0.26437148255456544
+    ],
+    "dif_f1": [
+      -0.010644256594244847,
+      0.0718751669134289
+    ],
+    "prob_dif_positiva": 0.9258
+  },
+  "ficheros": {
+    "a": {
+      "42": "resultados/evaluacion_epoca_final/fp32_efficientface_s42_20261207_173155/predicciones_test_epoca_final.npz",
+      "43": "resultados/evaluacion_epoca_final/fp32_efficientface_s43/predicciones_test_epoca_final.npz",
+      "44": "resultados/evaluacion_epoca_final/fp32_efficientface_s44/predicciones_test_epoca_final.npz",
+      "45": "resultados/evaluacion_epoca_final/fp32_efficientface_s45/predicciones_test_epoca_final.npz",
+      "46": "resultados/evaluacion_epoca_final/fp32_efficientface_s46/predicciones_test_epoca_final.npz"
+    },
+    "b": {
+      "42": "resultados/evaluacion_epoca_final/fp32_efficientface_affectnet8_s42/predicciones_test_epoca_final.npz",
+      "43": "resultados/evaluacion_epoca_final/fp32_efficientface_affectnet8_s43/predicciones_test_epoca_final.npz",
+      "44": "resultados/evaluacion_epoca_final/fp32_efficientface_affectnet8_s44/predicciones_test_epoca_final.npz",
+      "45": "resultados/evaluacion_epoca_final/fp32_efficientface_affectnet8_s45/predicciones_test_epoca_final.npz",
+      "46": "resultados/evaluacion_epoca_final/fp32_efficientface_affectnet8_s46/predicciones_test_epoca_final.npz"
+    }
+  }
+}

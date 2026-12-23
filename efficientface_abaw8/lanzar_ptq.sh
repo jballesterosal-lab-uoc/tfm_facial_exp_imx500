@@ -19,6 +19,21 @@
 #   bash lanzar_ptq.sh fase1_nuevas      # ptq_mse × calibraciones 42–44 en las versiones nuevas: EfficientFace con
 #                                         # AffectNet-8, DDAMFN con AffectNet-8 y DDAMFN desde cero. Se omiten las
 #                                         # ejecuciones FP32 que aún no existan. Sin fase 2 (decisión del 14/12/2026)
+#   bash lanzar_ptq.sh medir_ddamfn      # mide la velocidad y la memoria de GPU al evaluar el DDAMFN cuantizado con
+#                                         # los lotes de LOTES_MEDIDA (por defecto, 16 32 64 96). No es un resultado
+#
+# DDAMFN (17/12/2026): el modelo cuantizado de MCT guarda en memoria la salida de cada uno de sus ~1.000 nodos
+# durante la inferencia, así que con el lote de evaluación de 256 se queda sin memoria de GPU (CUDA out of memory
+# en predecir()). Para DDAMFN, el modelo cuantizado se evalúa con --lote-eval-cuantizado LOTE_EVAL_DDAMFN (32 por
+# defecto; el FP32 sigue con 256). No cambia los resultados, solo la memoria y el tiempo. Medido el 19/12/2026
+# (medir_ddamfn; predicciones idénticas con todos los lotes): 16 → 49 fotogramas/s y 3,3 GB de pico en la GPU;
+# 32 → 91 fotogramas/s y 6,6 GB; 64 → 13,1 GB, desborda los 12 GB de la RTX 3060 y baja a 33–39 fotogramas/s;
+# 96 → sin memoria. Unos 204 MiB por imagen del lote. Cada calibración va en
+# un proceso aparte (marcadores fase1_s<c>.ok), como la fase 2. Como en el resto de modelos, el conversor solo se
+# ejecuta en la calibración 42; en DDAMFN, la comprobación ONNX frente a PyTorch también (unos 14 min por
+# calibración en CPU), porque resumir_ptq.py solo usa la de la primera calibración.
+# Orden de fase1_nuevas, por prioridad: EfficientFace (AffectNet-8), DDAMFN (AffectNet-8) y DDAMFN desde cero.
+# SOLO=<expresión regular> limita las versiones (p. ej., SOLO=ddamfn_affectnet8_s42).
 #
 # Versiones nuevas: la PTQ y la época final se guardan en la carpeta de resultados de cada modelo
 # (resultados/ para EfficientFace, ../ddamfn_abaw8/resultados/ para DDAMFN): <resultados>/ptq/<nombre>_e10 y
@@ -53,10 +68,17 @@ EJECUCIONES=(
 # Versiones nuevas (14/12/2026): nombre|carpeta de la ejecución FP32
 EJECUCIONES_NUEVAS=()
 for semilla in 42 43 44 45 46; do
-  EJECUCIONES_NUEVAS+=("efficientface_affectnet8_s$semilla|resultados/fp32_efficientface_affectnet8_s$semilla"
-                       "ddamfn_affectnet8_s$semilla|../ddamfn_abaw8/resultados/fp32_ddamfn_affectnet8_s$semilla"
-                       "ddamfn_scratch_s$semilla|../ddamfn_abaw8/resultados/fp32_ddamfn_scratch_s$semilla")
+  EJECUCIONES_NUEVAS+=("efficientface_affectnet8_s$semilla|resultados/fp32_efficientface_affectnet8_s$semilla")
 done
+for semilla in 42 43 44 45 46; do
+  EJECUCIONES_NUEVAS+=("ddamfn_affectnet8_s$semilla|../ddamfn_abaw8/resultados/fp32_ddamfn_affectnet8_s$semilla")
+done
+for semilla in 42 43 44 45 46; do
+  EJECUCIONES_NUEVAS+=("ddamfn_scratch_s$semilla|../ddamfn_abaw8/resultados/fp32_ddamfn_scratch_s$semilla")
+done
+LOTE_EVAL_DDAMFN="${LOTE_EVAL_DDAMFN:-32}"
+SOLO="${SOLO:-}"
+CALIB_F1=(42 43 44)
 VARIANTES_F2=(ptq_minmax ptq_kl mp_w75 mp_w50 gptq mp_w50_gptq)  # de menos a más memoria y tiempo
 read -r -a CALIB_F2 <<< "${CALIB_FASE2:-42 43 44}"
 COMUNES=(--regla final --partitions "$particiones" --expr-root "$expr"
@@ -196,29 +218,89 @@ case "$fase" in
     fi
     ;;
   prueba_nuevas|fase1_nuevas)
+    fallos=()
     for e in "${EJECUCIONES_NUEVAS[@]}"; do
       nombre=${e%%|*}
       ejecucion=${e#*|}
       if [ "$fase" = prueba_nuevas ] && [[ "$nombre" != *_s42 ]]; then continue; fi
+      if [ -n "$SOLO" ] && ! [[ "$nombre" =~ $SOLO ]]; then continue; fi
       if [ ! -d "$ejecucion" ]; then echo "$nombre: no existe $ejecucion, se omite"; continue; fi
       exportar_nueva "$ejecucion"
       resultados=${ejecucion%/*}
+      extra=(--epoca-final "$resultados/evaluacion_epoca_final")
+      if [[ "$nombre" == ddamfn_* ]]; then extra+=(--lote-eval-cuantizado "$LOTE_EVAL_DDAMFN"); fi
       if [ "$fase" = prueba_nuevas ]; then
         run="$resultados/ptq/prueba_${nombre}"
         if [ -e "$run" ]; then echo "Ya existe $run: bórralo o renómbralo para repetir la prueba." >&2; exit 1; fi
-        lanzar "$nombre" "$ejecucion" "$run" --epoca-final "$resultados/evaluacion_epoca_final" \
-          --variantes ptq_mse --semillas-calib 42 --limite-fotogramas 2000
+        lanzar "$nombre" "$ejecucion" "$run" "${extra[@]}" --variantes ptq_mse --semillas-calib 42 --limite-fotogramas 2000
       else
         run="$resultados/ptq/${nombre}_e10"
         if [ -e "$run/fase1.ok" ]; then echo "$nombre: fase 1 ya terminada, se omite"; continue; fi
-        lanzar "$nombre" "$ejecucion" "$run" --epoca-final "$resultados/evaluacion_epoca_final" \
-          --variantes ptq_mse --semillas-calib 42 43 44
-        touch "$run/fase1.ok"
+        if [[ "$nombre" == ddamfn_* ]]; then
+          # Una calibración por proceso: la memoria se libera entre calibraciones y, si el sistema mata una,
+          # las demás siguen y no se repiten.
+          for c in "${CALIB_F1[@]}"; do
+            if [ -e "$run/fase1_s$c.ok" ]; then echo "$nombre: calibración $c ya terminada, se omite"; continue; fi
+            resto=()
+            if [ "$c" != "${CALIB_F1[0]}" ]; then resto=(--verificar-onnx 0 --convertir-cmd ""); fi
+            if lanzar "$nombre" "$ejecucion" "$run" "${extra[@]}" "${resto[@]}" --variantes ptq_mse --semillas-calib "$c" \
+               && variante_ok "$run" ptq_mse "$c"; then
+              touch "$run/fase1_s$c.ok"
+            else
+              fallos+=("$nombre calibración $c")
+            fi
+          done
+          if variante_ok "$run" ptq_mse "${CALIB_F1[@]}"; then touch "$run/fase1.ok"; fi
+        else
+          lanzar "$nombre" "$ejecucion" "$run" "${extra[@]}" --variantes ptq_mse --semillas-calib "${CALIB_F1[@]}"
+          touch "$run/fase1.ok"
+        fi
       fi
     done
+    if [ ${#fallos[@]} -gt 0 ]; then
+      printf 'Sin terminar (ERROR o proceso cortado; ver ejecucion.log y memoria_*.log): %s\n' "${fallos[@]}" >&2
+      exit 1
+    fi
+    ;;
+  medir_ddamfn)
+    # Velocidad y pico de memoria de GPU de la evaluación del DDAMFN (AffectNet-8, s42) cuantizado, por lote.
+    # Para que sea corta: 64 fotogramas de calibración, 4.000 de validación y de test, sin ONNX Runtime ni conversor.
+    read -r -a lotes <<< "${LOTES_MEDIDA:-16 32 64 96}"
+    ejecucion=../ddamfn_abaw8/resultados/fp32_ddamfn_affectnet8_s42
+    resultados=${ejecucion%/*}
+    exportar_nueva "$ejecucion"
+    for l in "${lotes[@]}"; do
+      run="$resultados/ptq/medida_lote$l"
+      if [ -e "$run" ]; then echo "Ya existe $run, se omite"; continue; fi
+      lanzar "medida_lote$l" "$ejecucion" "$run" --epoca-final "$resultados/evaluacion_epoca_final" \
+        --lote-eval-cuantizado "$l" --variantes ptq_mse --semillas-calib 42 --n-calib 64 \
+        --limite-fotogramas 4000 --verificar-onnx 0 --convertir-cmd "" || echo "medida_lote$l: código de salida $?"
+    done
+    python - "$resultados"/ptq/medida_lote* <<'PY'
+import json, sys
+from pathlib import Path
+import numpy as np
+filas, ref = [], None
+for c in sorted(map(Path, sys.argv[1:]), key=lambda p: int(p.name.removeprefix("medida_lote"))):
+    try:
+        r = json.loads((c / "resumen_ejecucion.json").read_text(encoding="utf-8"))["ejecuciones"]["ptq_mse_s42"]
+        n = json.loads((c / "datos_resumen.json").read_text(encoding="utf-8"))
+    except (OSError, KeyError, ValueError) as e:
+        print(f"{c.name}: sin resultados ({type(e).__name__})"); continue
+    if r.get("estado") != "ok":
+        print(f"{c.name}: {r.get('estado')} · {r.get('error', '')[:150]}"); continue
+    pred = np.load(c / "ptq_mse_s42" / "pred_test.npz")["logits"]
+    if ref is None:
+        ref = (c.name, pred)
+    fps = [n[k]["fotogramas"] / r[f"segundos_eval_{s}"] for k, s in (("validacion", "val"), ("test", "test"))]
+    print(f"{c.name}: lote {r['lote_eval_cuantizado']} · val {fps[0]:.1f} fps · test {fps[1]:.1f} fps · "
+          f"pico GPU {r.get('gpu_pico_mib_eval_val')}/{r.get('gpu_pico_mib_eval_test')} MiB · F1 test {r['f1_test']:.4f} · "
+          f"máx. dif. logits frente a {ref[0]} {np.abs(pred - ref[1]).max():.3g} · "
+          f"predicciones iguales {np.mean(pred.argmax(1) == ref[1].argmax(1)):.4f}")
+PY
     ;;
   *)
-    echo "Uso: bash lanzar_ptq.sh prueba|fase1|prueba2 [variantes…]|fase2|prueba_nuevas|fase1_nuevas" >&2
+    echo "Uso: bash lanzar_ptq.sh prueba|fase1|prueba2 [variantes…]|fase2|prueba_nuevas|fase1_nuevas|medir_ddamfn" >&2
     exit 1
     ;;
 esac

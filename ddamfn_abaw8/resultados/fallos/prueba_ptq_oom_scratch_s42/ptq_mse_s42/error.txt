@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/mnt/e/Estudios/Master UOC/TFM/tfm_facial_imx500/cuantizacion/cuantizar_variantes.py", line 554, in main
+    logits = predecir(qmodelo, fot, args.device, args.lote_eval, args.workers)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/Estudios/Master UOC/TFM/tfm_facial_imx500/cuantizacion/cuantizar_variantes.py", line 273, in predecir
+    salida = modelo(x.to(dispositivo, non_blocking=True, memory_format=formato))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/core/pytorch/back2framework/pytorch_model_builder.py", line 377, in forward
+    out_tensors_of_n, out_tensors_of_n_float = _run_operation(node,
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/core/pytorch/back2framework/pytorch_model_builder.py", line 155, in _run_operation
+    out_tensors_of_n_float = op_func(*merged_inputs, **functional_kwargs)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 98.00 MiB. GPU 0 has a total capacity of 12.00 GiB of which 0 bytes is free. Including non-PyTorch memory, this process has 17179869184.00 GiB memory in use. Of the allocated memory 18.09 GiB is allocated by PyTorch, and 58.13 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

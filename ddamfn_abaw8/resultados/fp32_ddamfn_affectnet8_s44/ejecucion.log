@@ -1,0 +1,18 @@
+{"train_usable_frames": 474693, "val_eval_frames": 18262, "test_usable_frames": 279749, "train_counts": [149791, 13778, 5696, 7545, 75922, 53525, 26286, 142150], "class_weight_values": [0.7160856084226973, 2.3611018169304354, 3.6721703129252634, 3.19064277748548, 1.0058286121584374, 1.1979245563153242, 1.7094072982534063, 0.7350796055264041], "total_steps": 3712, "parameters": 4106512, "pretrained": "checkpoint publicado: affecnet8_epoch25_acc0.6469.pth", "normalization": "imagenet", "pretrained_modules": ["features", "cat_head0", "cat_head1", "Linear"]}
+época 01 | pérdida 1.4531 | F1 macro val 0.3935 | exactitud val 0.5629 | 63 s | mejor
+/home/jorgeba/venvs/imx/lib/python3.12/site-packages/torch/autograd/graph.py:823: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:92.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+época 02 | pérdida 0.5553 | F1 macro val 0.3853 | exactitud val 0.5693 | 143 s
+época 03 | pérdida 0.3276 | F1 macro val 0.3924 | exactitud val 0.5704 | 140 s
+época 04 | pérdida 0.2598 | F1 macro val 0.3850 | exactitud val 0.5914 | 142 s
+época 05 | pérdida 0.2044 | F1 macro val 0.3864 | exactitud val 0.5956 | 139 s
+época 06 | pérdida 0.1675 | F1 macro val 0.3965 | exactitud val 0.6176 | 140 s | mejor
+época 07 | pérdida 0.1360 | F1 macro val 0.3863 | exactitud val 0.6088 | 140 s
+época 08 | pérdida 0.1110 | F1 macro val 0.3756 | exactitud val 0.5923 | 141 s
+época 09 | pérdida 0.0898 | F1 macro val 0.3770 | exactitud val 0.5996 | 141 s
+época 10 | pérdida 0.0828 | F1 macro val 0.3775 | exactitud val 0.5982 | 139 s
+Test FP32 (DDAMFN, affectnet8): F1 macro=0.3137; exactitud=0.4973 (época 6, F1 macro val=0.3965)
+
+real	28m1.466s
+user	37m3.916s
+sys	8m22.888s

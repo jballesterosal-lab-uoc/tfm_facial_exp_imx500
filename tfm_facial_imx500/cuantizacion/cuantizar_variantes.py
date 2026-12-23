@@ -444,6 +444,9 @@ def argumentos():
     p.add_argument("--device", default="cuda")
     p.add_argument("--workers", type=int, default=6)
     p.add_argument("--lote-eval", type=int, default=256)
+    p.add_argument("--lote-eval-cuantizado", type=int, default=None,
+                   help="lote para evaluar el modelo cuantizado (por defecto, --lote-eval). El modelo de MCT guarda "
+                        "la salida de todos sus nodos durante la inferencia: DDAMFN no cabe en la GPU con 256")
     p.add_argument("--paso-validacion", type=int, default=5, help="el --val-stride del entrenamiento")
     p.add_argument("--verificar-onnx", type=int, default=256, help="fotogramas de test para comparar ONNX y PyTorch (0 = no)")
     p.add_argument("--convertir-cmd", default=None,
@@ -550,8 +553,17 @@ def main() -> None:
                 registro["onnx_bytes"] = ruta_onnx.stat().st_size
                 registro["onnx_sha256"] = sha256(ruta_onnx)
 
+                lote_q = args.lote_eval_cuantizado or args.lote_eval
+                registro["lote_eval_cuantizado"] = lote_q
                 for nombre, fot in (("val", fot_val), ("test", fot_test)):
-                    logits = predecir(qmodelo, fot, args.device, args.lote_eval, args.workers)
+                    # Tiempo y pico de memoria de GPU de la evaluación (no cambian los resultados)
+                    if torch.cuda.is_available():
+                        torch.cuda.reset_peak_memory_stats()
+                    t_eval = time.perf_counter()
+                    logits = predecir(qmodelo, fot, args.device, lote_q, args.workers)
+                    registro[f"segundos_eval_{nombre}"] = round(time.perf_counter() - t_eval, 1)
+                    if torch.cuda.is_available():
+                        registro[f"gpu_pico_mib_eval_{nombre}"] = round(torch.cuda.max_memory_allocated() / 2**20)
                     guardar_predicciones(carpeta / f"pred_{nombre}.npz", fot, logits)
                     y = np.array([f.etiqueta for f in fot])
                     m = metricas(y, logits.argmax(1), ad.NUM_CLASES, ad.NOMBRES_CLASES)
@@ -560,7 +572,9 @@ def main() -> None:
                     if nombre == "test":
                         registro["vs_fp32_test"] = comparar_predicciones(y, logits_test_fp32.argmax(1), logits.argmax(1))
                         if args.verificar_onnx:
+                            t_ort = time.perf_counter()
                             registro["onnx_vs_torch"] = verificar_onnx(ruta_onnx, fot, logits, args.verificar_onnx)
+                            registro["onnx_vs_torch"]["segundos"] = round(time.perf_counter() - t_ort, 1)
                     print(f"{clave} {nombre}: F1 macro {m['f1_macro']:.4f} · exactitud {m['exactitud']:.4f}", flush=True)
 
                 if args.convertir_cmd and k_semilla == 0:

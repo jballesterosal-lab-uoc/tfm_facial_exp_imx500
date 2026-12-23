@@ -1,0 +1,5 @@
+2026-12-14 11:53:55,004 INFO : Running version 3.18.2 [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/uni/common/logger.py:179]
+2026-12-14 11:53:55,004 INFO : Converting resultados/prueba_conversion_ddamfn_nativa/nativa/imx500.onnx [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/uni/common/logger.py:179]
+2026-12-14 11:54:07,726 ERROR : CODE: [USOP] The network contains unsupported ops: PRelu [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/uni/common/logger.py:185]
+
+--- stderr ---

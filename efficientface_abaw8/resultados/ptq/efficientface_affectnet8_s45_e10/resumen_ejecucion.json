@@ -1,0 +1,153 @@
+{
+  "ejecuciones": {
+    "ptq_mse_s42": {
+      "variante": "ptq_mse",
+      "semilla_calib": 42,
+      "metodo": "ptq",
+      "act": "MSE",
+      "pesos": "MSE",
+      "mp": null,
+      "descripcion": "PTQ W8A8, umbrales MSE (por defecto)",
+      "config_cuantizacion": {
+        "act": "MSE",
+        "pesos": "MSE",
+        "z_threshold": 16.0
+      },
+      "segundos_cuantizacion": 86.7,
+      "mct": {
+        "mixed_precision_cfg": []
+      },
+      "onnx_bytes": 5303302,
+      "onnx_sha256": "9ebd0530990d2cb85bfc90e137aad080fbfec76e82762a5bd0a93ef938677f3e",
+      "lote_eval_cuantizado": 256,
+      "segundos_eval_val": 24.2,
+      "gpu_pico_mib_eval_val": 4818,
+      "f1_val": 0.27685352791516876,
+      "segundos_eval_test": 242.4,
+      "gpu_pico_mib_eval_test": 4815,
+      "f1_test": 0.22874711686311638,
+      "vs_fp32_test": {
+        "concordancia": 0.949097226442275,
+        "n_discrepancias": 14240,
+        "ref_bien_var_mal": 3668,
+        "ref_mal_var_bien": 4281
+      },
+      "onnx_vs_torch": {
+        "n": 256,
+        "concordancia_pred": 1.0,
+        "max_abs_dif_logits": 0.25,
+        "segundos": 85.9
+      },
+      "conversor": {
+        "comando": "imxconv-pt -i resultados/ptq/efficientface_affectnet8_s45_e10/ptq_mse_s42/modelo.onnx -o resultados/ptq/efficientface_affectnet8_s45_e10/ptq_mse_s42/conversor",
+        "codigo_salida": 0,
+        "segundos": 73.2,
+        "archivos": [
+          "conversor/dnnParams.xml",
+          "conversor/modelo.pbtxt",
+          "conversor/modelo_MemoryReport.json",
+          "conversor/packerOut.zip"
+        ]
+      },
+      "estado": "ok",
+      "bytes_pesos_teoricos": 1258053.0
+    },
+    "ptq_mse_s43": {
+      "variante": "ptq_mse",
+      "semilla_calib": 43,
+      "metodo": "ptq",
+      "act": "MSE",
+      "pesos": "MSE",
+      "mp": null,
+      "descripcion": "PTQ W8A8, umbrales MSE (por defecto)",
+      "config_cuantizacion": {
+        "act": "MSE",
+        "pesos": "MSE",
+        "z_threshold": 16.0
+      },
+      "segundos_cuantizacion": 102.2,
+      "mct": {
+        "mixed_precision_cfg": []
+      },
+      "onnx_bytes": 5303302,
+      "onnx_sha256": "071dbab60c164ecc9b2f5a764d8501b7a04d121be8ff455fff5e10ba0e1558c1",
+      "lote_eval_cuantizado": 256,
+      "segundos_eval_val": 21.0,
+      "gpu_pico_mib_eval_val": 4809,
+      "f1_val": 0.2783450083340512,
+      "segundos_eval_test": 243.6,
+      "gpu_pico_mib_eval_test": 4806,
+      "f1_test": 0.2291630102035605,
+      "vs_fp32_test": {
+        "concordancia": 0.948400173012236,
+        "n_discrepancias": 14435,
+        "ref_bien_var_mal": 3654,
+        "ref_mal_var_bien": 4474
+      },
+      "onnx_vs_torch": {
+        "n": 256,
+        "concordancia_pred": 1.0,
+        "max_abs_dif_logits": 0.25,
+        "segundos": 85.8
+      },
+      "estado": "ok",
+      "bytes_pesos_teoricos": 1258053.0
+    },
+    "ptq_mse_s44": {
+      "variante": "ptq_mse",
+      "semilla_calib": 44,
+      "metodo": "ptq",
+      "act": "MSE",
+      "pesos": "MSE",
+      "mp": null,
+      "descripcion": "PTQ W8A8, umbrales MSE (por defecto)",
+      "config_cuantizacion": {
+        "act": "MSE",
+        "pesos": "MSE",
+        "z_threshold": 16.0
+      },
+      "segundos_cuantizacion": 84.1,
+      "mct": {
+        "mixed_precision_cfg": []
+      },
+      "onnx_bytes": 5303302,
+      "onnx_sha256": "64c8eb760c4839d845aa8c67c6ec564f270836586de1152712060ae9278f4ea6",
+      "lote_eval_cuantizado": 256,
+      "segundos_eval_val": 20.3,
+      "gpu_pico_mib_eval_val": 4814,
+      "f1_val": 0.27843493798292207,
+      "segundos_eval_test": 268.3,
+      "gpu_pico_mib_eval_test": 4813,
+      "f1_test": 0.22900824733556108,
+      "vs_fp32_test": {
+        "concordancia": 0.9483358296186939,
+        "n_discrepancias": 14453,
+        "ref_bien_var_mal": 3694,
+        "ref_mal_var_bien": 4430
+      },
+      "onnx_vs_torch": {
+        "n": 256,
+        "concordancia_pred": 1.0,
+        "max_abs_dif_logits": 0.25,
+        "segundos": 87.4
+      },
+      "estado": "ok",
+      "bytes_pesos_teoricos": 1258053.0
+    }
+  },
+  "checkpoint_sha256": "44b1e7d83f873cd3ee69f86539d679ecd2c4fbca0368441301d9c0c9ecc9331e",
+  "tpc_via": "edgemdt_tpc",
+  "tpc_bits": {
+    "bits_pesos": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "bits_activaciones": [
+      8,
+      16
+    ]
+  }
+}

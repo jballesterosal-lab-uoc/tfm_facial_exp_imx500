@@ -1,0 +1,141 @@
+{
+  "ejecuciones": {
+    "ptq_mse_s42": {
+      "variante": "ptq_mse",
+      "semilla_calib": 42,
+      "metodo": "ptq",
+      "act": "MSE",
+      "pesos": "MSE",
+      "mp": null,
+      "descripcion": "PTQ W8A8, umbrales MSE (por defecto)",
+      "config_cuantizacion": {
+        "act": "MSE",
+        "pesos": "MSE",
+        "z_threshold": 16.0
+      },
+      "segundos_cuantizacion": 955.9,
+      "mct": {
+        "mixed_precision_cfg": []
+      },
+      "onnx_bytes": 18364353,
+      "onnx_sha256": "3dad6192abe8263ccfbbed5a98c249ab15cfaa348a730618c903102571b4364d",
+      "lote_eval_cuantizado": 32,
+      "segundos_eval_val": 297.1,
+      "gpu_pico_mib_eval_val": 6585,
+      "f1_val": 0.33347439438665855,
+      "segundos_eval_test": 2831.6,
+      "gpu_pico_mib_eval_test": 6585,
+      "f1_test": 0.31445073872970025,
+      "vs_fp32_test": {
+        "concordancia": 0.8988414614529453,
+        "n_discrepancias": 28299,
+        "ref_bien_var_mal": 7983,
+        "ref_mal_var_bien": 9278
+      },
+      "onnx_vs_torch": {
+        "n": 256,
+        "concordancia_pred": 0.96484375,
+        "max_abs_dif_logits": 1.5,
+        "segundos": 843.1
+      },
+      "conversor": {
+        "comando": "imxconv-pt -i ../ddamfn_abaw8/resultados/ptq/ddamfn_affectnet8_s45_e10/ptq_mse_s42/modelo.onnx -o ../ddamfn_abaw8/resultados/ptq/ddamfn_affectnet8_s45_e10/ptq_mse_s42/conversor",
+        "codigo_salida": 0,
+        "segundos": 336.0,
+        "archivos": [
+          "conversor/dnnParams.xml",
+          "conversor/modelo.pbtxt",
+          "conversor/modelo_MemoryReport.json",
+          "conversor/packerOut.zip"
+        ]
+      },
+      "estado": "ok",
+      "bytes_pesos_teoricos": 4059168.0
+    },
+    "ptq_mse_s43": {
+      "variante": "ptq_mse",
+      "semilla_calib": 43,
+      "metodo": "ptq",
+      "act": "MSE",
+      "pesos": "MSE",
+      "mp": null,
+      "descripcion": "PTQ W8A8, umbrales MSE (por defecto)",
+      "config_cuantizacion": {
+        "act": "MSE",
+        "pesos": "MSE",
+        "z_threshold": 16.0
+      },
+      "segundos_cuantizacion": 941.8,
+      "mct": {
+        "mixed_precision_cfg": []
+      },
+      "onnx_bytes": 18364353,
+      "onnx_sha256": "32c96b1b2013f6ee9f18af88400b5b4285124195d693a024c83318213ab0e5d2",
+      "lote_eval_cuantizado": 32,
+      "segundos_eval_val": 284.3,
+      "gpu_pico_mib_eval_val": 6585,
+      "f1_val": 0.32835824471633634,
+      "segundos_eval_test": 2844.3,
+      "gpu_pico_mib_eval_test": 6585,
+      "f1_test": 0.31543323910720883,
+      "vs_fp32_test": {
+        "concordancia": 0.8993597832342565,
+        "n_discrepancias": 28154,
+        "ref_bien_var_mal": 7938,
+        "ref_mal_var_bien": 9250
+      },
+      "estado": "ok",
+      "bytes_pesos_teoricos": 4059168.0
+    },
+    "ptq_mse_s44": {
+      "variante": "ptq_mse",
+      "semilla_calib": 44,
+      "metodo": "ptq",
+      "act": "MSE",
+      "pesos": "MSE",
+      "mp": null,
+      "descripcion": "PTQ W8A8, umbrales MSE (por defecto)",
+      "config_cuantizacion": {
+        "act": "MSE",
+        "pesos": "MSE",
+        "z_threshold": 16.0
+      },
+      "segundos_cuantizacion": 935.0,
+      "mct": {
+        "mixed_precision_cfg": []
+      },
+      "onnx_bytes": 18364353,
+      "onnx_sha256": "2d5f5c3cc44d2958c0a840bef99d86a84ca32e4bb9c8009de4fc4c23df0dfb8e",
+      "lote_eval_cuantizado": 32,
+      "segundos_eval_val": 289.6,
+      "gpu_pico_mib_eval_val": 6585,
+      "f1_val": 0.3316868054504599,
+      "segundos_eval_test": 2828.3,
+      "gpu_pico_mib_eval_test": 6585,
+      "f1_test": 0.3152541332516221,
+      "vs_fp32_test": {
+        "concordancia": 0.9003249341373875,
+        "n_discrepancias": 27884,
+        "ref_bien_var_mal": 7893,
+        "ref_mal_var_bien": 9178
+      },
+      "estado": "ok",
+      "bytes_pesos_teoricos": 4059168.0
+    }
+  },
+  "checkpoint_sha256": "f668280886221a1dc166051db0dad8c9181c00e73f87691bcc0f7a351a49b661",
+  "tpc_via": "edgemdt_tpc",
+  "tpc_bits": {
+    "bits_pesos": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "bits_activaciones": [
+      8,
+      16
+    ]
+  }
+}

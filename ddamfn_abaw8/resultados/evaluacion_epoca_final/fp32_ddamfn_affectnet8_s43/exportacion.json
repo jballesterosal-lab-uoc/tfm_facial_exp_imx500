@@ -1,0 +1,11 @@
+{
+  "ejecucion": "../ddamfn_abaw8/resultados/fp32_ddamfn_affectnet8_s43",
+  "epoca": 10,
+  "ultimo_sha256": "63c292787769e181dbee3d466713026cc9aa31fe6a7b7a78b906b721d871b69f",
+  "checkpoint": "../ddamfn_abaw8/resultados/evaluacion_epoca_final/fp32_ddamfn_affectnet8_s43/fp32_epoca10.pt",
+  "checkpoint_sha256": "0a585b10a95a1d9de17ec32f07d997f90cd63229f425f3d94a454fa275e3afe3",
+  "arquitectura": "DDAMFN",
+  "semilla": 43,
+  "mejor_epoca_validacion": 7,
+  "control_igual_a_fp32_pt": null
+}

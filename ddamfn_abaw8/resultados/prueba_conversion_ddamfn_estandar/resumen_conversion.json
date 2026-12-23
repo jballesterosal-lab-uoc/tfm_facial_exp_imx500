@@ -1,0 +1,224 @@
+{
+  "architecture": "DDAMFN (DDAMFN++, MixedFeatureNet + 2 cabezas CoordAtt)",
+  "input_size": 112,
+  "num_classes": 8,
+  "checkpoint": "/home/jorgeba/DDAMFN/DDAMFN++/checkpoints_ver2.0/affecnet8_epoch25_acc0.6469.pth",
+  "checkpoint_sha256": "5584ddf6140e2aafbc9c40d79e1e8e4b84ca71794e1be0ed0a09b135936edbfd",
+  "clases_checkpoint": 8,
+  "cabeza_sustituida": false,
+  "ddamfn_repo_commit": "cebfe5c5969b7d1fd64ecd775e318d3834ca76bb",
+  "calibracion": "aleatoria_uint8",
+  "calib_count": 1024,
+  "calib_batch": 32,
+  "seed": 42,
+  "fold_normalization": true,
+  "normalizacion_pesos": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "tpc": "4.0",
+  "z_threshold": 16,
+  "error_method": "MSE (pesos y activaciones)",
+  "python": "3.12.3",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "java": "openjdk version \"17.0.21.1\" 2026-11-17",
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "torchvision": "0.21.0+cu124",
+    "model-compression-toolkit": "2.5.1",
+    "edge-mdt": "1.3.0",
+    "edge-mdt-tpc": "1.3.0",
+    "mct-quantizers": "1.6.0",
+    "imx500-converter": "3.18.2",
+    "onnx": "1.17.0",
+    "onnxruntime": "1.21.1"
+  },
+  "variantes": {
+    "estandar": {
+      "prelu": "descompuesta",
+      "hswish": "nn",
+      "cabeza": "nearest",
+      "maximo": "relu"
+    }
+  },
+  "results": [
+    {
+      "variante": "estandar",
+      "opciones": {
+        "prelu": "descompuesta",
+        "hswish": "nn",
+        "cabeza": "nearest",
+        "maximo": "relu"
+      },
+      "etapa": "completa",
+      "sustituciones": {
+        "coordatt_mfn": 34,
+        "coordatt_cabeza": 2,
+        "mdconv": 34,
+        "pooling_fijo": 68,
+        "hswish_a_nn": 36,
+        "prelu_descompuesta": 71
+      },
+      "equivalencia_adaptado": {
+        "max_abs": 4.470348358154297e-06,
+        "coincidencia_argmax": 1.0,
+        "tolerancia": 0.0011822735071182252,
+        "equivalente": true
+      },
+      "equivalencia_plegado": {
+        "max_abs": 0.1017615795135498,
+        "coincidencia_argmax": 0.9716796875
+      },
+      "parametros_grafo": 4116880,
+      "operadores_fx": {
+        "función:add": 69,
+        "función:cat": 34,
+        "función:flatten": 1,
+        "función:getitem": 78,
+        "función:mul": 71,
+        "función:relu": 1,
+        "función:sigmoid": 72,
+        "función:split": 34,
+        "función:sub": 1,
+        "módulo:AvgPool2d": 68,
+        "módulo:BatchNorm2d": 148,
+        "módulo:Conv2d": 372,
+        "módulo:Hardswish": 72,
+        "módulo:Linear": 1,
+        "módulo:ReLU": 37,
+        "módulo:Upsample": 2
+      },
+      "equivalencia_fx": {
+        "max_abs": 0.0,
+        "coincidencia_argmax": 1.0
+      },
+      "calibracion_lotes": [
+        32,
+        32
+      ],
+      "segundos_mct": 948.8,
+      "onnx_bytes": 18377942,
+      "operadores_onnx": {
+        "Add": 104,
+        "AveragePool": 68,
+        "BatchNormalization": 72,
+        "Concat": 34,
+        "Constant": 416,
+        "Conv": 372,
+        "Flatten": 1,
+        "Gemm": 1,
+        "HardSwish": 72,
+        "Identity": 1,
+        "Mul": 71,
+        "Relu": 38,
+        "Resize": 2,
+        "Sigmoid": 72,
+        "Split": 34,
+        "Sub": 1,
+        "mct_quantizers.ActivationPOTQuantizer": 835,
+        "mct_quantizers.WeightsSymmetricQuantizer": 301
+      },
+      "coincidencia_argmax_fp32_vs_onnx": 0.84375,
+      "max_abs_logits_fp32_vs_onnx": 0.5155191421508789,
+      "segundos_conversor": 308.2,
+      "command": "imxconv-pt -i resultados/prueba_conversion_ddamfn_estandar/estandar/imx500.onnx -o resultados/prueba_conversion_ddamfn_estandar/estandar/conversion",
+      "returncode": 0,
+      "flagged_log_lines": [
+        "2026-12-14 12:20:18.614 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /red_features_0_conv_bn/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 23 , ML = 1.52587890625E-5 , max(Abs(val)) = 4.410743713378906E-6",
+        "2026-12-14 12:20:18.622 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /red_features_0_prelu_lineal/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 57 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7",
+        "2026-12-14 12:20:18.628 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /red_features_1_conv_bn/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 23 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.9073486328125E-6",
+        "2026-12-14 12:20:18.633 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /red_features_1_prelu_lineal/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 57 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7",
+        "2026-12-14 12:20:18.674 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /red_features_2_conv_prelu_lineal/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 107 , ML = 1.52587890625E-5 , max(Abs(val)) = 8.344650268554688E-7",
+        "2026-12-14 12:20:18.677 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /red_features_2_conv_dw_mixed_depthwise_conv_0/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 28 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7",
+        "2026-12-14 12:20:18.743 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /red_features_3_model_0_conv_dw_mixed_depthwise_conv_0/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 13 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7",
+        "2026-12-14 12:20:18.798 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /red_features_3_model_1_conv_prelu_lineal/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 126 , ML = 1.52587890625E-5 , max(Abs(val)) = 3.5762786865234375E-7",
+        "2026-12-14 12:20:18.799 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /red_features_3_model_1_conv_dw_mixed_depthwise_conv_0/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 94 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7",
+        "2026-12-14 12:20:18.821 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /red_features_3_model_2_conv_prelu_lineal/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 62 , ML = 1.52587890625E-5 , max(Abs(val)) = 2.384185791015625E-7",
+        "2026-12-14 12:20:18.823 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /red_features_3_model_2_conv_dw_mixed_depthwise_conv_0/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 13 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7",
+        "2026-12-14 12:20:18.827 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /red_features_3_model_2_ca_conv2/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 62 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7",
+        "2026-12-14 12:20:18.828 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /red_features_3_model_2_ca_conv3/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 62 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7",
+        "2026-12-14 12:20:18.867 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /red_features_3_model_4_conv_dw_mixed_depthwise_conv_0/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 7 , ML = 1.52587890625E-5 , max(Abs(val)) = 2.384185791015625E-7",
+        "2026-12-14 12:20:18.967 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /red_features_4_conv_dw_mixed_depthwise_conv_0/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 24 , ML = 1.52587890625E-5 , max(Abs(val)) = 2.384185791015625E-7",
+        "2026-12-14 12:20:19.022 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /red_features_5_model_0_conv_prelu_lineal/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 221 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7",
+        "2026-12-14 12:20:19.027 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /red_features_5_model_0_conv_dw_mixed_depthwise_conv_0/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 52 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7",
+        "2026-12-14 12:20:19.033 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /red_features_5_model_0_ca_conv3/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 171 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7",
+        "2026-12-14 12:20:19.072 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /red_features_5_model_1_conv_prelu_lineal/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 76 , ML = 1.6983914974844083E-5 , max(Abs(val)) = 2.653736714819388E-7",
+        "2026-12-14 12:20:19.075 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /red_features_5_model_1_conv_dw_mixed_depthwise_conv_0/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 151 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7",
+        "2026-12-14 12:20:19.082 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /red_features_5_model_1_ca_conv3/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 97 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7",
+        "2026-12-14 12:20:19.192 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /red_features_5_model_3_conv_dw_mixed_depthwise_conv_0/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 93 , ML = 1.52587890625E-5 , max(Abs(val)) = 5.960464477539062E-7"
+      ],
+      "memory_report": {
+        "Name": "imx500",
+        "Runtime Memory Physical Size": "1.21MB",
+        "Model Memory Physical Size": "5.94MB",
+        "Reserved Memory": "1.00KB",
+        "Memory Usage": "7.15MB",
+        "Total Memory Available On Chip": "8.00MB",
+        "Memory Utilization": "90%",
+        "Fit In Chip": true,
+        "Input Persistent": true,
+        "Networks": [
+          {
+            "Hash": "imx500",
+            "Name": "imx500",
+            "Runtime Memory Physical Size": "1.21MB",
+            "Model Memory Physical Size": "5.94MB",
+            "Input Persistence Cost": "46.00KB"
+          }
+        ]
+      },
+      "dnn_params": {
+        "inputs": [
+          {
+            "persistency": "1",
+            "ordinal": "0",
+            "name": "Placeholder.input.uid1:0",
+            "l2Offset": "2089184",
+            "numOfDimensions": "3",
+            "bitsPerElement": "8",
+            "shift": "0",
+            "scale": "0.00390625",
+            "format": "unsigned",
+            "dimensions": [
+              3,
+              112,
+              112
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "ordinal": "0",
+            "name": "transform-0-/red_fc/layer/Gemm:0",
+            "l2Offset": "884960",
+            "numOfDimensions": "1",
+            "bitsPerElement": "8",
+            "shift": "0",
+            "scale": "0.015625",
+            "format": "signed",
+            "dimensions": [
+              8
+            ]
+          }
+        ],
+        "l2memory": {
+          "totalSize": "8388480",
+          "coefficientsSize": "6235680",
+          "reservedMemorySize": "1024",
+          "networksRuntimeSize": "1267840"
+        }
+      },
+      "fit_in_chip": true,
+      "input_as_pilot": true,
+      "output_has_num_classes": true
+    }
+  ]
+}

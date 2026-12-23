@@ -1,0 +1,4 @@
+== Variante nativa: {'prelu': 'nativa', 'hswish': 'original', 'cabeza': 'difusion', 'maximo': 'max'}
+representative_data_gen generates a batch size of 1 which can be slow for optimization: consider increasing the batch size
+WARNING:Model Compression Toolkit:OperatorSetNames.DEPTHWISE_CONV is not in model.
+Statistics Collection: 0it [00:00, ?it/s]Statistics Collection: 1it [00:00,  1.08it/s]Statistics Collection: 2it [00:02,  1.06s/it]Statistics Collection: 3it [00:03,  1.03s/it]Statistics Collection: 4it [00:03,  1.02it/s]Statistics Collection: 5it [00:04,  1.06it/s]Statistics Collection: 6it [00:06,  1.08s/it]Statistics Collection: 7it [00:07,  1.13s/it]Statistics Collection: 8it [00:08,  1.05s/it]Statistics Collection: 9it [00:09,  1.00it/s]Statistics Collection: 10it [00:10,  1.04it/s]

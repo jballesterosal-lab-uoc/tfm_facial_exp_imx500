@@ -1,0 +1,38 @@
+Timeout (0:00:15)!
+Thread 0x000077fdb25ff6c0 (most recent call first):
+  File "/mnt/e/Estudios/Master UOC/TFM/ddamfn_abaw8/prueba_conversion_ddamfn.py", line 95 in bucle
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000077fe9f5ac080 (most recent call first):
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/torch/cuda/__init__.py", line 129 in is_available
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/core/pytorch/pytorch_device_config.py", line 39 in __new__
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/core/pytorch/pytorch_device_config.py", line 122 in get_working_device
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/core/pytorch/utils.py", line 40 in set_model
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/core/pytorch/reader/reader.py", line 108 in fx_graph_module_generation
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/core/pytorch/reader/reader.py", line 174 in model_reader
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/core/pytorch/pytorch_implementation.py", line 175 in model_reader
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/core/graph_prep_runner.py", line 211 in read_model_to_graph
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/core/graph_prep_runner.py", line 73 in graph_preparation_runner
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/core/runner.py", line 99 in core_runner
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/ptq/pytorch/quantization_facade.py", line 125 in pytorch_post_training_quantization
+  File "/mnt/e/Estudios/Master UOC/TFM/ddamfn_abaw8/prueba_conversion_ddamfn.py", line 245 in probar_variante
+  File "/mnt/e/Estudios/Master UOC/TFM/ddamfn_abaw8/prueba_conversion_ddamfn.py", line 424 in main
+  File "/mnt/e/Estudios/Master UOC/TFM/ddamfn_abaw8/prueba_conversion_ddamfn.py", line 439 in <module>
+Timeout (0:00:15)!
+Thread 0x000077fd752fe6c0 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 359 in wait
+  File "/usr/lib/python3.12/threading.py", line 655 in wait
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/tqdm/_monitor.py", line 69 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000077fdb25ff6c0 (most recent call first):
+  File "/mnt/e/Estudios/Master UOC/TFM/ddamfn_abaw8/prueba_conversion_ddamfn.py", line 95 in bucle
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x000077fe9f5ac080 (most recent call first):
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/numpy/lib/_histograms_impl.py"

@@ -1,0 +1,322 @@
+[
+  {
+    "video": "3-25-1920x1080",
+    "frame": 119,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/3-25-1920x1080/00119.jpg"
+  },
+  {
+    "video": "35-30-1920x1080",
+    "frame": 17011,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/35-30-1920x1080/17011.jpg"
+  },
+  {
+    "video": "10-60-1280x720",
+    "frame": 1093,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/10-60-1280x720/01093.jpg"
+  },
+  {
+    "video": "75-30-960x720",
+    "frame": 495,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/75-30-960x720/00495.jpg"
+  },
+  {
+    "video": "337",
+    "frame": 796,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/337/00796.jpg"
+  },
+  {
+    "video": "386",
+    "frame": 1717,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/386/01717.jpg"
+  },
+  {
+    "video": "46-30-484x360_left",
+    "frame": 203,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/46-30-484x360_left/00203.jpg"
+  },
+  {
+    "video": "video24",
+    "frame": 3741,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/video24/03741.jpg"
+  },
+  {
+    "video": "387",
+    "frame": 406,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/387/00406.jpg"
+  },
+  {
+    "video": "video79",
+    "frame": 4043,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/video79/04043.jpg"
+  },
+  {
+    "video": "10-60-1280x720_right",
+    "frame": 1160,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/10-60-1280x720_right/01160.jpg"
+  },
+  {
+    "video": "116-30-1280x720",
+    "frame": 1375,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/116-30-1280x720/01375.jpg"
+  },
+  {
+    "video": "25-25-600x480",
+    "frame": 2289,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/25-25-600x480/02289.jpg"
+  },
+  {
+    "video": "449",
+    "frame": 1983,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/449/01983.jpg"
+  },
+  {
+    "video": "video72",
+    "frame": 42,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/video72/00042.jpg"
+  },
+  {
+    "video": "video94",
+    "frame": 63,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/video94/00063.jpg"
+  },
+  {
+    "video": "364",
+    "frame": 3107,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/364/03107.jpg"
+  },
+  {
+    "video": "113",
+    "frame": 7326,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/113/07326.jpg"
+  },
+  {
+    "video": "video49_left",
+    "frame": 5245,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/video49_left/05245.jpg"
+  },
+  {
+    "video": "56-30-1080x1920",
+    "frame": 3938,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/56-30-1080x1920/03938.jpg"
+  },
+  {
+    "video": "11-24-1920x1080",
+    "frame": 2320,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/11-24-1920x1080/02320.jpg"
+  },
+  {
+    "video": "380",
+    "frame": 800,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/380/00800.jpg"
+  },
+  {
+    "video": "103-30-384x480",
+    "frame": 290,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/103-30-384x480/00290.jpg"
+  },
+  {
+    "video": "22-30-1920x1080",
+    "frame": 6,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/22-30-1920x1080/00006.jpg"
+  },
+  {
+    "video": "41-24-1280x720",
+    "frame": 277,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/41-24-1280x720/00277.jpg"
+  },
+  {
+    "video": "47-30-654x480",
+    "frame": 1791,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/47-30-654x480/01791.jpg"
+  },
+  {
+    "video": "video2_left",
+    "frame": 1799,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/video2_left/01799.jpg"
+  },
+  {
+    "video": "68-24-1920x1080",
+    "frame": 1080,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/68-24-1920x1080/01080.jpg"
+  },
+  {
+    "video": "441",
+    "frame": 2665,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/441/02665.jpg"
+  },
+  {
+    "video": "336",
+    "frame": 4208,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/336/04208.jpg"
+  },
+  {
+    "video": "355",
+    "frame": 51,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/355/00051.jpg"
+  },
+  {
+    "video": "105",
+    "frame": 8616,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/105/08616.jpg"
+  },
+  {
+    "video": "video45_5",
+    "frame": 350,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/video45_5/00350.jpg"
+  },
+  {
+    "video": "416",
+    "frame": 6236,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/416/06236.jpg"
+  },
+  {
+    "video": "115-30-1280x720",
+    "frame": 1189,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/115-30-1280x720/01189.jpg"
+  },
+  {
+    "video": "102-30-640x360",
+    "frame": 103,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/102-30-640x360/00103.jpg"
+  },
+  {
+    "video": "359",
+    "frame": 395,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/359/00395.jpg"
+  },
+  {
+    "video": "video3",
+    "frame": 2185,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/video3/02185.jpg"
+  },
+  {
+    "video": "332",
+    "frame": 1886,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/332/01886.jpg"
+  },
+  {
+    "video": "370",
+    "frame": 373,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/370/00373.jpg"
+  },
+  {
+    "video": "59-30-1280x720",
+    "frame": 5330,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/59-30-1280x720/05330.jpg"
+  },
+  {
+    "video": "374",
+    "frame": 587,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/374/00587.jpg"
+  },
+  {
+    "video": "106-30-720x1280",
+    "frame": 496,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/106-30-720x1280/00496.jpg"
+  },
+  {
+    "video": "110",
+    "frame": 1667,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/110/01667.jpg"
+  },
+  {
+    "video": "90-30-1080x1920",
+    "frame": 7088,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/90-30-1080x1920/07088.jpg"
+  },
+  {
+    "video": "112",
+    "frame": 984,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/112/00984.jpg"
+  },
+  {
+    "video": "358",
+    "frame": 271,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/358/00271.jpg"
+  },
+  {
+    "video": "344",
+    "frame": 2306,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/344/02306.jpg"
+  },
+  {
+    "video": "198",
+    "frame": 388,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/198/00388.jpg"
+  },
+  {
+    "video": "100-29-1080x1920",
+    "frame": 2478,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/100-29-1080x1920/02478.jpg"
+  },
+  {
+    "video": "62-30-654x480",
+    "frame": 10666,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/62-30-654x480/10666.jpg"
+  },
+  {
+    "video": "80-30-320x240",
+    "frame": 4972,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/80-30-320x240/04972.jpg"
+  },
+  {
+    "video": "95-24-1920x1080",
+    "frame": 606,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/95-24-1920x1080/00606.jpg"
+  },
+  {
+    "video": "392",
+    "frame": 2760,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/392/02760.jpg"
+  },
+  {
+    "video": "377",
+    "frame": 1536,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/377/01536.jpg"
+  },
+  {
+    "video": "46-30-484x360_right",
+    "frame": 2523,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/46-30-484x360_right/02523.jpg"
+  },
+  {
+    "video": "74-25-1920x1080",
+    "frame": 2580,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/74-25-1920x1080/02580.jpg"
+  },
+  {
+    "video": "31-30-1920x1080",
+    "frame": 70,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/31-30-1920x1080/00070.jpg"
+  },
+  {
+    "video": "376",
+    "frame": 799,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/376/00799.jpg"
+  },
+  {
+    "video": "331",
+    "frame": 2721,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/331/02721.jpg"
+  },
+  {
+    "video": "video63",
+    "frame": 165,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/video63/00165.jpg"
+  },
+  {
+    "video": "video45_6",
+    "frame": 305,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/video45_6/00305.jpg"
+  },
+  {
+    "video": "video2",
+    "frame": 1549,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/video2/01549.jpg"
+  },
+  {
+    "video": "98-30-360x360",
+    "frame": 3693,
+    "ruta": "/home/jorgeba/datasets/abaw8_alineados/cropped_aligned/98-30-360x360/03693.jpg"
+  }
+]

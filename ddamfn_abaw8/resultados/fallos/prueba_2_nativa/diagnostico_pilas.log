@@ -1,0 +1,49 @@
+Timeout (0:00:15)!
+Thread 0x00007a12513fe6c0 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 359 in wait
+  File "/usr/lib/python3.12/threading.py", line 655 in wait
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/tqdm/_monitor.py", line 69 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x00007a12a41fb6c0 (most recent call first):
+  File "/mnt/e/Estudios/Master UOC/TFM/ddamfn_abaw8/prueba_conversion_ddamfn.py", line 95 in bucle
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x00007a138909f080 (most recent call first):
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/networkx/classes/digraph.py", line 691 in successors
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/networkx/algorithms/dag.py", line 216 in topological_generations
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/networkx/algorithms/dag.py", line 305 in topological_sort
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/core/common/graph/base_graph.py", line 166 in get_topo_sorted_nodes
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/core/common/fusion/fusing_info.py", line 292 in validate
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/core/common/graph/base_graph.py", line 924 in validate
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/core/common/graph/base_graph.py", line 58 in wrapper
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/core/common/graph/base_graph.py", line 102 in __init__
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/core/pytorch/reader/reader.py", line 91 in build_graph
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/core/pytorch/reader/reader.py", line 175 in model_reader
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/core/pytorch/pytorch_implementation.py", line 175 in model_reader
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/core/graph_prep_runner.py", line 211 in read_model_to_graph
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/core/graph_prep_runner.py", line 73 in graph_preparation_runner
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/core/runner.py", line 99 in core_runner
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/model_compression_toolkit/ptq/pytorch/quantization_facade.py", line 125 in pytorch_post_training_quantization
+  File "/mnt/e/Estudios/Master UOC/TFM/ddamfn_abaw8/prueba_conversion_ddamfn.py", line 245 in probar_variante
+  File "/mnt/e/Estudios/Master UOC/TFM/ddamfn_abaw8/prueba_conversion_ddamfn.py", line 424 in main
+  File "/mnt/e/Estudios/Master UOC/TFM/ddamfn_abaw8/prueba_conversion_ddamfn.py", line 439 in <module>
+Timeout (0:00:15)!
+Thread 0x00007a12513fe6c0 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 359 in wait
+  File "/usr/lib/python3.12/threading.py", line 655 in wait
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/tqdm/_monitor.py", line 69 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x00007a12a41fb6c0 (most recent call first):
+  File "/mnt/e/Estudios/Master UOC/TFM/ddamfn_abaw8/prueba_conversion_ddamfn.py", line 95 in bucle
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Thread 0x00007a138909f080 (most recent call first):
+  File "/home/jorgeba/venvs/imx/lib/python3.12/site-packages/numpy/lib/_histograms_impl.py"

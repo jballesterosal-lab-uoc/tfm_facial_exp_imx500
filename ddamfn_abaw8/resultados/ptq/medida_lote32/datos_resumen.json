@@ -1,0 +1,44 @@
+{
+  "entrenamiento": {
+    "fotogramas": 474693,
+    "videos": 210,
+    "por_clase": {
+      "Happiness": 75922,
+      "Neutral": 149791,
+      "Surprise": 26286,
+      "Fear": 7545,
+      "Sadness": 53525,
+      "Other": 142150,
+      "Disgust": 5696,
+      "Anger": 13778
+    }
+  },
+  "validacion": {
+    "fotogramas": 4000,
+    "videos": 31,
+    "por_clase": {
+      "Other": 1044,
+      "Disgust": 32,
+      "Neutral": 1091,
+      "Happiness": 550,
+      "Surprise": 151,
+      "Anger": 75,
+      "Sadness": 989,
+      "Fear": 68
+    }
+  },
+  "test": {
+    "fotogramas": 4000,
+    "videos": 69,
+    "por_clase": {
+      "Other": 1528,
+      "Neutral": 1168,
+      "Sadness": 358,
+      "Disgust": 69,
+      "Happiness": 496,
+      "Surprise": 171,
+      "Fear": 120,
+      "Anger": 90
+    }
+  }
+}

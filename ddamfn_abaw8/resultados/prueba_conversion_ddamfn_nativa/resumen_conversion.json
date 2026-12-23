@@ -1,0 +1,140 @@
+{
+  "architecture": "DDAMFN (DDAMFN++, MixedFeatureNet + 2 cabezas CoordAtt)",
+  "input_size": 112,
+  "num_classes": 8,
+  "checkpoint": "/home/jorgeba/DDAMFN/DDAMFN++/checkpoints_ver2.0/affecnet8_epoch25_acc0.6469.pth",
+  "checkpoint_sha256": "5584ddf6140e2aafbc9c40d79e1e8e4b84ca71794e1be0ed0a09b135936edbfd",
+  "clases_checkpoint": 8,
+  "cabeza_sustituida": false,
+  "ddamfn_repo_commit": "cebfe5c5969b7d1fd64ecd775e318d3834ca76bb",
+  "calibracion": "aleatoria_uint8",
+  "calib_count": 1024,
+  "calib_batch": 32,
+  "seed": 42,
+  "fold_normalization": true,
+  "normalizacion_pesos": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "tpc": "4.0",
+  "z_threshold": 16,
+  "error_method": "MSE (pesos y activaciones)",
+  "python": "3.12.3",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "java": "openjdk version \"17.0.21.1\" 2026-11-17",
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "torchvision": "0.21.0+cu124",
+    "model-compression-toolkit": "2.5.1",
+    "edge-mdt": "1.3.0",
+    "edge-mdt-tpc": "1.3.0",
+    "mct-quantizers": "1.6.0",
+    "imx500-converter": "3.18.2",
+    "onnx": "1.17.0",
+    "onnxruntime": "1.21.1"
+  },
+  "variantes": {
+    "nativa": {
+      "prelu": "nativa",
+      "hswish": "original",
+      "cabeza": "difusion",
+      "maximo": "max"
+    }
+  },
+  "results": [
+    {
+      "variante": "nativa",
+      "opciones": {
+        "prelu": "nativa",
+        "hswish": "original",
+        "cabeza": "difusion",
+        "maximo": "max"
+      },
+      "etapa": "conversor",
+      "sustituciones": {
+        "coordatt_mfn": 34,
+        "coordatt_cabeza": 2,
+        "mdconv": 34,
+        "pooling_fijo": 68
+      },
+      "equivalencia_adaptado": {
+        "max_abs": 0.0,
+        "coincidencia_argmax": 1.0,
+        "tolerancia": 0.0011822735071182252,
+        "equivalente": true
+      },
+      "equivalencia_plegado": {
+        "max_abs": 0.10176008939743042,
+        "coincidencia_argmax": 0.9716796875
+      },
+      "parametros_grafo": 4106512,
+      "operadores_fx": {
+        "función:add": 103,
+        "función:cat": 34,
+        "función:flatten": 1,
+        "función:getitem": 78,
+        "función:maximum": 1,
+        "función:mul": 143,
+        "función:sigmoid": 72,
+        "función:split": 34,
+        "función:truediv": 72,
+        "módulo:AvgPool2d": 68,
+        "módulo:BatchNorm2d": 148,
+        "módulo:Conv2d": 298,
+        "módulo:Linear": 1,
+        "módulo:PReLU": 37,
+        "módulo:ReLU6": 72
+      },
+      "equivalencia_fx": {
+        "max_abs": 0.0,
+        "coincidencia_argmax": 1.0
+      },
+      "calibracion_lotes": [
+        32,
+        32
+      ],
+      "segundos_mct": 615.4,
+      "onnx_bytes": 18100154,
+      "operadores_onnx": {
+        "Add": 103,
+        "AveragePool": 68,
+        "BatchNormalization": 72,
+        "Clip": 72,
+        "Concat": 34,
+        "Constant": 593,
+        "Conv": 298,
+        "Div": 72,
+        "Flatten": 1,
+        "Gemm": 1,
+        "Max": 1,
+        "Mul": 143,
+        "PRelu": 37,
+        "Sigmoid": 72,
+        "Split": 34,
+        "mct_quantizers.ActivationPOTQuantizer": 793,
+        "mct_quantizers.WeightsSymmetricQuantizer": 227
+      },
+      "coincidencia_argmax_fp32_vs_onnx": 0.859375,
+      "max_abs_logits_fp32_vs_onnx": 0.48426884412765503,
+      "segundos_conversor": 14.0,
+      "command": "imxconv-pt -i resultados/prueba_conversion_ddamfn_nativa/nativa/imx500.onnx -o resultados/prueba_conversion_ddamfn_nativa/nativa/conversion",
+      "returncode": 2,
+      "flagged_log_lines": [
+        "2026-12-14 11:54:07,726 ERROR : CODE: [USOP] The network contains unsupported ops: PRelu [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/uni/common/logger.py:185]"
+      ],
+      "memory_report": null,
+      "dnn_params": null,
+      "fit_in_chip": null,
+      "input_as_pilot": false,
+      "output_has_num_classes": false
+    }
+  ]
+}

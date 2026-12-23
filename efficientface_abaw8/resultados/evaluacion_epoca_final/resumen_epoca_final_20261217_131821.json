@@ -1,0 +1,211 @@
+{
+  "resumen": {
+    "EfficientFace (AffectNet-8)": {
+      "semillas": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "f1_mejor_epoca": {
+        "media": 0.2347787914686041,
+        "desv": 0.025911340439418565,
+        "min": 0.1918736653319945,
+        "max": 0.26127698945121003,
+        "n": 5
+      },
+      "f1_epoca_final": {
+        "media": 0.23479513424915863,
+        "desv": 0.006224685719538795,
+        "min": 0.22753669011882288,
+        "max": 0.2443539434467279,
+        "n": 5
+      },
+      "exactitud_mejor_epoca": {
+        "media": 0.3961265277087675,
+        "desv": 0.02937081135395511,
+        "min": 0.3484981179557389,
+        "max": 0.4214385038016222,
+        "n": 5
+      },
+      "exactitud_epoca_final": {
+        "media": 0.41954323339851085,
+        "desv": 0.013628281628805125,
+        "min": 0.4026144865575927,
+        "max": 0.4403197151732446,
+        "n": 5
+      },
+      "f1_por_clase_epoca_final": {
+        "Neutral": {
+          "media": 0.5553529504438501,
+          "desv": 0.015942837649784904,
+          "min": 0.5389499519795112,
+          "max": 0.576931323242038,
+          "n": 5
+        },
+        "Anger": {
+          "media": 0.10612396342834027,
+          "desv": 0.04773421526860719,
+          "min": 0.06417592280937956,
+          "max": 0.18485133862505046,
+          "n": 5
+        },
+        "Disgust": {
+          "media": 0.01372025309060089,
+          "desv": 0.008063203295553042,
+          "min": 0.003953089998682303,
+          "max": 0.02347891946478162,
+          "n": 5
+        },
+        "Fear": {
+          "media": 0.021153324173136354,
+          "desv": 0.020161626545087307,
+          "min": 0.0030575845082384916,
+          "max": 0.05261200966722439,
+          "n": 5
+        },
+        "Happiness": {
+          "media": 0.3910693012354881,
+          "desv": 0.018181703690799182,
+          "min": 0.373209554355838,
+          "max": 0.41603223091254715,
+          "n": 5
+        },
+        "Sadness": {
+          "media": 0.20062616448898657,
+          "desv": 0.04815157927610994,
+          "min": 0.12507835479049134,
+          "max": 0.24642674550425678,
+          "n": 5
+        },
+        "Surprise": {
+          "media": 0.13967178459086288,
+          "desv": 0.018030321566174984,
+          "min": 0.11554630953928835,
+          "max": 0.16569930724583412,
+          "n": 5
+        },
+        "Other": {
+          "media": 0.45064333254200406,
+          "desv": 0.03390375364227809,
+          "min": 0.40270142924454216,
+          "max": 0.49283925517664934,
+          "n": 5
+        }
+      }
+    }
+  },
+  "por_ejecucion": [
+    {
+      "modelo": "EfficientFace (AffectNet-8)",
+      "seed": 42,
+      "run": "resultados/fp32_efficientface_affectnet8_s42",
+      "mejor_epoca": 7,
+      "f1_mejor_epoca": 0.2358386746649033,
+      "exactitud_mejor_epoca": 0.3911863849379265,
+      "f1_epoca_final": 0.23401849880156989,
+      "exactitud_epoca_final": 0.4026144865575927,
+      "f1_por_clase_epoca_final": {
+        "Neutral": 0.5389499519795112,
+        "Anger": 0.18485133862505046,
+        "Disgust": 0.01732875592610757,
+        "Fear": 0.006832763936338638,
+        "Happiness": 0.373209554355838,
+        "Sadness": 0.18257488909933708,
+        "Surprise": 0.16569930724583412,
+        "Other": 0.40270142924454216
+      },
+      "concordancia": 0.8358528538082353,
+      "control": null
+    },
+    {
+      "modelo": "EfficientFace (AffectNet-8)",
+      "seed": 43,
+      "run": "resultados/fp32_efficientface_affectnet8_s43",
+      "mejor_epoca": 5,
+      "f1_mejor_epoca": 0.26127698945121003,
+      "exactitud_mejor_epoca": 0.4214385038016222,
+      "f1_epoca_final": 0.22753669011882288,
+      "exactitud_epoca_final": 0.41657700295622146,
+      "f1_por_clase_epoca_final": {
+        "Neutral": 0.5421812632073256,
+        "Anger": 0.10350718520751684,
+        "Disgust": 0.016916780354706683,
+        "Fear": 0.02881972814380153,
+        "Happiness": 0.38900582153454416,
+        "Sadness": 0.12507835479049134,
+        "Surprise": 0.14384422110552764,
+        "Other": 0.4709401666066693
+      },
+      "concordancia": 0.7468087464119622,
+      "control": null
+    },
+    {
+      "modelo": "EfficientFace (AffectNet-8)",
+      "seed": 44,
+      "run": "resultados/fp32_efficientface_affectnet8_s44",
+      "mejor_epoca": 4,
+      "f1_mejor_epoca": 0.1918736653319945,
+      "exactitud_mejor_epoca": 0.3484981179557389,
+      "f1_epoca_final": 0.2443539434467279,
+      "exactitud_epoca_final": 0.4403197151732446,
+      "f1_por_clase_epoca_final": {
+        "Neutral": 0.576931323242038,
+        "Anger": 0.07221717106117678,
+        "Disgust": 0.02347891946478162,
+        "Fear": 0.014444534610078715,
+        "Happiness": 0.41603223091254715,
+        "Sadness": 0.22384111521666106,
+        "Surprise": 0.13504699788989066,
+        "Other": 0.49283925517664934
+      },
+      "concordancia": 0.6646744045555123,
+      "control": null
+    },
+    {
+      "modelo": "EfficientFace (AffectNet-8)",
+      "seed": 45,
+      "run": "resultados/fp32_efficientface_affectnet8_s45",
+      "mejor_epoca": 8,
+      "f1_mejor_epoca": 0.23901017351675566,
+      "exactitud_mejor_epoca": 0.41828567751806084,
+      "f1_epoca_final": 0.23189236236941965,
+      "exactitud_epoca_final": 0.4163196293820532,
+      "f1_por_clase_epoca_final": {
+        "Neutral": 0.5531645123798119,
+        "Anger": 0.06417592280937956,
+        "Disgust": 0.003953089998682303,
+        "Fear": 0.0030575845082384916,
+        "Happiness": 0.4020257571860967,
+        "Sadness": 0.24642674550425678,
+        "Surprise": 0.1382220871737736,
+        "Other": 0.44411319939511773
+      },
+      "concordancia": 0.9119746630014763,
+      "control": null
+    },
+    {
+      "modelo": "EfficientFace (AffectNet-8)",
+      "seed": 46,
+      "run": "resultados/fp32_efficientface_affectnet8_s46",
+      "mejor_epoca": 5,
+      "f1_mejor_epoca": 0.2458944543781571,
+      "exactitud_mejor_epoca": 0.40122395433048913,
+      "f1_epoca_final": 0.23617417650925288,
+      "exactitud_epoca_final": 0.4218853329234421,
+      "f1_por_clase_epoca_final": {
+        "Neutral": 0.5655377014105633,
+        "Anger": 0.10586819943857773,
+        "Disgust": 0.006923719708726274,
+        "Fear": 0.05261200966722439,
+        "Happiness": 0.37507314218841425,
+        "Sadness": 0.22520971783418672,
+        "Surprise": 0.11554630953928835,
+        "Other": 0.4426226122870418
+      },
+      "concordancia": 0.7058255793586393,
+      "control": null
+    }
+  ]
+}

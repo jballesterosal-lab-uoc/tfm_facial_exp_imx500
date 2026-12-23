@@ -1,0 +1,54 @@
+{
+  "ejecuciones": {
+    "ptq_mse_s42": {
+      "variante": "ptq_mse",
+      "semilla_calib": 42,
+      "metodo": "ptq",
+      "act": "MSE",
+      "pesos": "MSE",
+      "mp": null,
+      "descripcion": "PTQ W8A8, umbrales MSE (por defecto)",
+      "config_cuantizacion": {
+        "act": "MSE",
+        "pesos": "MSE",
+        "z_threshold": 16.0
+      },
+      "segundos_cuantizacion": 88.1,
+      "mct": {
+        "mixed_precision_cfg": []
+      },
+      "onnx_bytes": 18360291,
+      "onnx_sha256": "1903572f2db210fe6bfa89c6e51ad6c6bee5a4e01be0c42f80196ad167952a80",
+      "lote_eval_cuantizado": 64,
+      "segundos_eval_val": 119.9,
+      "gpu_pico_mib_eval_val": 13059,
+      "f1_val": 0.3930210089400715,
+      "segundos_eval_test": 101.6,
+      "gpu_pico_mib_eval_test": 13058,
+      "f1_test": 0.3156853660104429,
+      "vs_fp32_test": {
+        "concordancia": 0.9095,
+        "n_discrepancias": 362,
+        "ref_bien_var_mal": 123,
+        "ref_mal_var_bien": 112
+      },
+      "estado": "ok",
+      "bytes_pesos_teoricos": 4059168.0
+    }
+  },
+  "checkpoint_sha256": "9010f21da5cf3ba95e7c61879df34b29ad7ccdc2b97ef142ee91bbcab1679569",
+  "tpc_via": "edgemdt_tpc",
+  "tpc_bits": {
+    "bits_pesos": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "bits_activaciones": [
+      8,
+      16
+    ]
+  }
+}

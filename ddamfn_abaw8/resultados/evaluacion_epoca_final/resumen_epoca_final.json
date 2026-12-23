@@ -1,0 +1,419 @@
+{
+  "resumen": {
+    "DDAMFN (AffectNet-8)": {
+      "semillas": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "f1_mejor_epoca": {
+        "media": 0.309696198665281,
+        "desv": 0.021020091919793624,
+        "min": 0.279698595580954,
+        "max": 0.3345704227554212,
+        "n": 5
+      },
+      "f1_epoca_final": {
+        "media": 0.3217170671336523,
+        "desv": 0.00896104865631252,
+        "min": 0.3079319097411245,
+        "max": 0.33184204444035703,
+        "n": 5
+      },
+      "exactitud_mejor_epoca": {
+        "media": 0.48880246220719287,
+        "desv": 0.03459331211748184,
+        "min": 0.43005694390328475,
+        "max": 0.5170670851370336,
+        "n": 5
+      },
+      "exactitud_epoca_final": {
+        "media": 0.5122577739330614,
+        "desv": 0.005673930480361336,
+        "min": 0.5058069912671717,
+        "max": 0.5176783473756832,
+        "n": 5
+      },
+      "f1_por_clase_epoca_final": {
+        "Neutral": {
+          "media": 0.5898315820998951,
+          "desv": 0.006828267173679245,
+          "min": 0.5839014787785674,
+          "max": 0.6006369955964217,
+          "n": 5
+        },
+        "Anger": {
+          "media": 0.236889817940042,
+          "desv": 0.05954255048369827,
+          "min": 0.143879173290938,
+          "max": 0.3062210017990721,
+          "n": 5
+        },
+        "Disgust": {
+          "media": 0.025620685776298297,
+          "desv": 0.012215410648846382,
+          "min": 0.01281864530225783,
+          "max": 0.043557168784029036,
+          "n": 5
+        },
+        "Fear": {
+          "media": 0.04906069426532338,
+          "desv": 0.039641871993700534,
+          "min": 0.011302575504910135,
+          "max": 0.1133861309638787,
+          "n": 5
+        },
+        "Happiness": {
+          "media": 0.49831880266993417,
+          "desv": 0.02108096695968333,
+          "min": 0.4668502878327046,
+          "max": 0.5203648978542978,
+          "n": 5
+        },
+        "Sadness": {
+          "media": 0.42974045742027167,
+          "desv": 0.008732855724374409,
+          "min": 0.41902053220088054,
+          "max": 0.4414207910806301,
+          "n": 5
+        },
+        "Surprise": {
+          "media": 0.17839058020584558,
+          "desv": 0.03787731229874787,
+          "min": 0.11833363260908601,
+          "max": 0.22355889724310776,
+          "n": 5
+        },
+        "Other": {
+          "media": 0.5658839166916076,
+          "desv": 0.01783194134477644,
+          "min": 0.5482397516181655,
+          "max": 0.5880911786323205,
+          "n": 5
+        }
+      }
+    },
+    "DDAMFN (desde cero)": {
+      "semillas": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "f1_mejor_epoca": {
+        "media": 0.19694321032523998,
+        "desv": 0.01597875594336426,
+        "min": 0.1794100042094084,
+        "max": 0.2202348001601102,
+        "n": 5
+      },
+      "f1_epoca_final": {
+        "media": 0.21548036641596732,
+        "desv": 0.009685066123180194,
+        "min": 0.1983558587915315,
+        "max": 0.22155059576498995,
+        "n": 5
+      },
+      "exactitud_mejor_epoca": {
+        "media": 0.351360684041766,
+        "desv": 0.019075952154472872,
+        "min": 0.3239368147875417,
+        "max": 0.37343118295329025,
+        "n": 5
+      },
+      "exactitud_epoca_final": {
+        "media": 0.36806208422550213,
+        "desv": 0.01691063314901803,
+        "min": 0.34033723087481993,
+        "max": 0.3810380019231525,
+        "n": 5
+      },
+      "f1_por_clase_epoca_final": {
+        "Neutral": {
+          "media": 0.5022945533033871,
+          "desv": 0.023453867328309976,
+          "min": 0.4653242666779296,
+          "max": 0.5305392336396014,
+          "n": 5
+        },
+        "Anger": {
+          "media": 0.07735196070590411,
+          "desv": 0.028657154087703834,
+          "min": 0.043183159551446,
+          "max": 0.10431897769859311,
+          "n": 5
+        },
+        "Disgust": {
+          "media": 0.0023137611824419614,
+          "desv": 0.0037186594183847275,
+          "min": 0.0,
+          "max": 0.008818043072748855,
+          "n": 5
+        },
+        "Fear": {
+          "media": 0.02234960742833127,
+          "desv": 0.025719224714235413,
+          "min": 0.0024984384759525295,
+          "max": 0.0668441289559302,
+          "n": 5
+        },
+        "Happiness": {
+          "media": 0.3568286356481002,
+          "desv": 0.029168213665842508,
+          "min": 0.33196932437817717,
+          "max": 0.4056978590123139,
+          "n": 5
+        },
+        "Sadness": {
+          "media": 0.22971667988119338,
+          "desv": 0.019372359964921454,
+          "min": 0.20576786978060863,
+          "max": 0.2581400796439447,
+          "n": 5
+        },
+        "Surprise": {
+          "media": 0.17495459078223924,
+          "desv": 0.022622736374621012,
+          "min": 0.14848087211062885,
+          "max": 0.20876250186595013,
+          "n": 5
+        },
+        "Other": {
+          "media": 0.35803314239614137,
+          "desv": 0.028067320193208196,
+          "min": 0.3236402209298072,
+          "max": 0.3950348665085338,
+          "n": 5
+        }
+      }
+    }
+  },
+  "por_ejecucion": [
+    {
+      "modelo": "DDAMFN (AffectNet-8)",
+      "seed": 42,
+      "run": "../ddamfn_abaw8/resultados/fp32_ddamfn_affectnet8_s42",
+      "mejor_epoca": 7,
+      "f1_mejor_epoca": 0.3345704227554212,
+      "exactitud_mejor_epoca": 0.5170670851370336,
+      "f1_epoca_final": 0.3228082315355294,
+      "exactitud_epoca_final": 0.517460294764235,
+      "f1_por_clase_epoca_final": {
+        "Neutral": 0.5921888055841343,
+        "Anger": 0.22839193433985205,
+        "Disgust": 0.043557168784029036,
+        "Fear": 0.05574572127139364,
+        "Happiness": 0.4668502878327046,
+        "Sadness": 0.43103024342267027,
+        "Surprise": 0.18498296700732653,
+        "Other": 0.5797187240421245
+      },
+      "concordancia": 0.9002820385416928,
+      "control": null
+    },
+    {
+      "modelo": "DDAMFN (AffectNet-8)",
+      "seed": 43,
+      "run": "../ddamfn_abaw8/resultados/fp32_ddamfn_affectnet8_s43",
+      "mejor_epoca": 7,
+      "f1_mejor_epoca": 0.3210143574674061,
+      "exactitud_mejor_epoca": 0.5103610736767602,
+      "f1_epoca_final": 0.3264775843068158,
+      "exactitud_epoca_final": 0.5134888775294997,
+      "f1_por_clase_epoca_final": {
+        "Neutral": 0.6006369955964217,
+        "Anger": 0.2611504980705376,
+        "Disgust": 0.017327048031596383,
+        "Fear": 0.040337872780555076,
+        "Happiness": 0.51488066005304,
+        "Sadness": 0.4335907420852309,
+        "Surprise": 0.1799046998731617,
+        "Other": 0.5639921579639828
+      },
+      "concordancia": 0.8957029337012822,
+      "control": null
+    },
+    {
+      "modelo": "DDAMFN (AffectNet-8)",
+      "seed": 44,
+      "run": "../ddamfn_abaw8/resultados/fp32_ddamfn_affectnet8_s44",
+      "mejor_epoca": 6,
+      "f1_mejor_epoca": 0.31372290432743155,
+      "exactitud_mejor_epoca": 0.4972814916228476,
+      "f1_epoca_final": 0.33184204444035703,
+      "exactitud_epoca_final": 0.5176783473756832,
+      "f1_por_clase_epoca_final": {
+        "Neutral": 0.5839014787785674,
+        "Anger": 0.3062210017990721,
+        "Disgust": 0.03152929493545184,
+        "Fear": 0.02453117080587937,
+        "Happiness": 0.49386873519438895,
+        "Sadness": 0.4414207910806301,
+        "Surprise": 0.18517270429654592,
+        "Other": 0.5880911786323205
+      },
+      "concordancia": 0.8316240629993316,
+      "control": null
+    },
+    {
+      "modelo": "DDAMFN (AffectNet-8)",
+      "seed": 45,
+      "run": "../ddamfn_abaw8/resultados/fp32_ddamfn_affectnet8_s45",
+      "mejor_epoca": 2,
+      "f1_mejor_epoca": 0.29947471319519203,
+      "exactitud_mejor_epoca": 0.4892457166960382,
+      "f1_epoca_final": 0.3195255656444345,
+      "exactitud_epoca_final": 0.5058069912671717,
+      "f1_por_clase_epoca_final": {
+        "Neutral": 0.5850181164508609,
+        "Anger": 0.24480648219981035,
+        "Disgust": 0.02287127182815639,
+        "Fear": 0.011302575504910135,
+        "Happiness": 0.49562943241523927,
+        "Sadness": 0.4236399783119465,
+        "Surprise": 0.22355889724310776,
+        "Other": 0.5493777712014449
+      },
+      "concordancia": 0.7081133444623573,
+      "control": null
+    },
+    {
+      "modelo": "DDAMFN (AffectNet-8)",
+      "seed": 46,
+      "run": "../ddamfn_abaw8/resultados/fp32_ddamfn_affectnet8_s46",
+      "mejor_epoca": 3,
+      "f1_mejor_epoca": 0.279698595580954,
+      "exactitud_mejor_epoca": 0.43005694390328475,
+      "f1_epoca_final": 0.3079319097411245,
+      "exactitud_epoca_final": 0.5068543587287175,
+      "f1_por_clase_epoca_final": {
+        "Neutral": 0.5874125140894912,
+        "Anger": 0.143879173290938,
+        "Disgust": 0.01281864530225783,
+        "Fear": 0.1133861309638787,
+        "Happiness": 0.5203648978542978,
+        "Sadness": 0.41902053220088054,
+        "Surprise": 0.11833363260908601,
+        "Other": 0.5482397516181655
+      },
+      "concordancia": 0.6842812664209702,
+      "control": null
+    },
+    {
+      "modelo": "DDAMFN (desde cero)",
+      "seed": 42,
+      "run": "../ddamfn_abaw8/resultados/fp32_ddamfn_scratch_s42",
+      "mejor_epoca": 5,
+      "f1_mejor_epoca": 0.20515270609386704,
+      "exactitud_mejor_epoca": 0.3640298982301992,
+      "f1_epoca_final": 0.21747770100036945,
+      "exactitud_epoca_final": 0.3810380019231525,
+      "f1_por_clase_epoca_final": {
+        "Neutral": 0.505708637802709,
+        "Anger": 0.08296322615029313,
+        "Disgust": 0.0008557980316645272,
+        "Fear": 0.008194820255121762,
+        "Happiness": 0.34267356773157237,
+        "Sadness": 0.23679249842911693,
+        "Surprise": 0.1675981930939438,
+        "Other": 0.3950348665085338
+      },
+      "concordancia": 0.7139256976789908,
+      "control": null
+    },
+    {
+      "modelo": "DDAMFN (desde cero)",
+      "seed": 43,
+      "run": "../ddamfn_abaw8/resultados/fp32_ddamfn_scratch_s43",
+      "mejor_epoca": 6,
+      "f1_mejor_epoca": 0.19175153769155673,
+      "exactitud_mejor_epoca": 0.34388684141855735,
+      "f1_epoca_final": 0.22155059576498995,
+      "exactitud_epoca_final": 0.3809379121998649,
+      "f1_por_clase_epoca_final": {
+        "Neutral": 0.5305392336396014,
+        "Anger": 0.10431897769859311,
+        "Disgust": 0.008818043072748855,
+        "Fear": 0.019996667222129644,
+        "Happiness": 0.34329808970264425,
+        "Sadness": 0.20576786978060863,
+        "Surprise": 0.18360291920959412,
+        "Other": 0.3760629657939996
+      },
+      "concordancia": 0.7306978755956233,
+      "control": null
+    },
+    {
+      "modelo": "DDAMFN (desde cero)",
+      "seed": 44,
+      "run": "../ddamfn_abaw8/resultados/fp32_ddamfn_scratch_s44",
+      "mejor_epoca": 5,
+      "f1_mejor_epoca": 0.1794100042094084,
+      "exactitud_mejor_epoca": 0.35151868281924153,
+      "f1_epoca_final": 0.21978287636283567,
+      "exactitud_epoca_final": 0.3645660931763831,
+      "f1_por_clase_epoca_final": {
+        "Neutral": 0.5027131949210707,
+        "Anger": 0.05209485194741369,
+        "Disgust": 0.0,
+        "Fear": 0.0668441289559302,
+        "Happiness": 0.3605043374157933,
+        "Sadness": 0.22515493984688298,
+        "Surprise": 0.20876250186595013,
+        "Other": 0.3421890559496441
+      },
+      "concordancia": 0.677071231711284,
+      "control": null
+    },
+    {
+      "modelo": "DDAMFN (desde cero)",
+      "seed": 45,
+      "run": "../ddamfn_abaw8/resultados/fp32_ddamfn_scratch_s45",
+      "mejor_epoca": 10,
+      "f1_mejor_epoca": 0.2202348001601102,
+      "exactitud_mejor_epoca": 0.37343118295329025,
+      "f1_epoca_final": 0.2202348001601102,
+      "exactitud_epoca_final": 0.37343118295329025,
+      "f1_por_clase_epoca_final": {
+        "Neutral": 0.5071874334756254,
+        "Anger": 0.10419958818177465,
+        "Disgust": 0.0,
+        "Fear": 0.0024984384759525295,
+        "Happiness": 0.4056978590123139,
+        "Sadness": 0.22272801170541376,
+        "Surprise": 0.1663284676310794,
+        "Other": 0.353238602798722
+      },
+      "concordancia": 1.0,
+      "control": {
+        "predicciones_identicas": true,
+        "max_dif_logits": 0.0
+      }
+    },
+    {
+      "modelo": "DDAMFN (desde cero)",
+      "seed": 46,
+      "run": "../ddamfn_abaw8/resultados/fp32_ddamfn_scratch_s46",
+      "mejor_epoca": 8,
+      "f1_mejor_epoca": 0.1881670034712575,
+      "exactitud_mejor_epoca": 0.3239368147875417,
+      "f1_epoca_final": 0.1983558587915315,
+      "exactitud_epoca_final": 0.34033723087481993,
+      "f1_por_clase_epoca_final": {
+        "Neutral": 0.4653242666779296,
+        "Anger": 0.043183159551446,
+        "Disgust": 0.0018949648077964266,
+        "Fear": 0.01421398223252221,
+        "Happiness": 0.33196932437817717,
+        "Sadness": 0.2581400796439447,
+        "Surprise": 0.14848087211062885,
+        "Other": 0.3236402209298072
+      },
+      "concordancia": 0.8420083717904264,
+      "control": null
+    }
+  ]
+}

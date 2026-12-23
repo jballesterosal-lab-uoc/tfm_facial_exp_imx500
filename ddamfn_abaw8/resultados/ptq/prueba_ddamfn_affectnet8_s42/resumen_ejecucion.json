@@ -1,0 +1,65 @@
+{
+  "ejecuciones": {
+    "ptq_mse_s42": {
+      "variante": "ptq_mse",
+      "semilla_calib": 42,
+      "metodo": "ptq",
+      "act": "MSE",
+      "pesos": "MSE",
+      "mp": null,
+      "descripcion": "PTQ W8A8, umbrales MSE (por defecto)",
+      "config_cuantizacion": {
+        "act": "MSE",
+        "pesos": "MSE",
+        "z_threshold": 16.0
+      },
+      "segundos_cuantizacion": 970.1,
+      "mct": {
+        "mixed_precision_cfg": []
+      },
+      "onnx_bytes": 18364905,
+      "onnx_sha256": "d28b8bcba909665aa5d3eb288675ab141c2411caead75ea3878d82886cb9a6e2",
+      "f1_val": 0.4008997745060839,
+      "f1_test": 0.31921076057268594,
+      "vs_fp32_test": {
+        "concordancia": 0.909,
+        "n_discrepancias": 182,
+        "ref_bien_var_mal": 53,
+        "ref_mal_var_bien": 62
+      },
+      "onnx_vs_torch": {
+        "n": 256,
+        "concordancia_pred": 0.98046875,
+        "max_abs_dif_logits": 1.25
+      },
+      "conversor": {
+        "comando": "imxconv-pt -i ../ddamfn_abaw8/resultados/ptq/prueba_ddamfn_affectnet8_s42/ptq_mse_s42/modelo.onnx -o ../ddamfn_abaw8/resultados/ptq/prueba_ddamfn_affectnet8_s42/ptq_mse_s42/conversor",
+        "codigo_salida": 0,
+        "segundos": 328.8,
+        "archivos": [
+          "conversor/dnnParams.xml",
+          "conversor/modelo.pbtxt",
+          "conversor/modelo_MemoryReport.json",
+          "conversor/packerOut.zip"
+        ]
+      },
+      "estado": "ok",
+      "bytes_pesos_teoricos": 4059168.0
+    }
+  },
+  "checkpoint_sha256": "9010f21da5cf3ba95e7c61879df34b29ad7ccdc2b97ef142ee91bbcab1679569",
+  "tpc_via": "edgemdt_tpc",
+  "tpc_bits": {
+    "bits_pesos": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "bits_activaciones": [
+      8,
+      16
+    ]
+  }
+}

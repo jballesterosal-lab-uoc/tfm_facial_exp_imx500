@@ -1,0 +1,124 @@
+{
+  "regla": "época 10 (fija)",
+  "modelo_a": "DDAMFN (desde cero)",
+  "modelo_b": "DDAMFN (AffectNet-8)",
+  "semillas": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "fotogramas_test": 279749,
+  "grupos_de_video_test": 66,
+  "bootstrap": {
+    "replicas": 10000,
+    "semilla": 42,
+    "unidad": "vídeo de origen (abaw.video_group)"
+  },
+  "por_semilla": [
+    {
+      "seed": 42,
+      "f1_a": 0.21747770100036945,
+      "exactitud_a": 0.3810380019231525,
+      "f1_b": 0.3228082315355294,
+      "exactitud_b": 0.517460294764235,
+      "dif_f1": 0.10533053053515995
+    },
+    {
+      "seed": 43,
+      "f1_a": 0.22155059576498995,
+      "exactitud_a": 0.3809379121998649,
+      "f1_b": 0.3264775843068158,
+      "exactitud_b": 0.5134888775294997,
+      "dif_f1": 0.10492698854182583
+    },
+    {
+      "seed": 44,
+      "f1_a": 0.21978287636283567,
+      "exactitud_a": 0.3645660931763831,
+      "f1_b": 0.33184204444035703,
+      "exactitud_b": 0.5176783473756832,
+      "dif_f1": 0.11205916807752136
+    },
+    {
+      "seed": 45,
+      "f1_a": 0.2202348001601102,
+      "exactitud_a": 0.37343118295329025,
+      "f1_b": 0.3195255656444345,
+      "exactitud_b": 0.5058069912671717,
+      "dif_f1": 0.0992907654843243
+    },
+    {
+      "seed": 46,
+      "f1_a": 0.1983558587915315,
+      "exactitud_a": 0.34033723087481993,
+      "f1_b": 0.3079319097411245,
+      "exactitud_b": 0.5068543587287175,
+      "dif_f1": 0.109576050949593
+    }
+  ],
+  "f1_a": {
+    "media": 0.21548036641596732,
+    "desv": 0.009685066123180194
+  },
+  "f1_b": {
+    "media": 0.3217170671336523,
+    "desv": 0.00896104865631252
+  },
+  "dif_f1_b_menos_a": {
+    "media": 0.1062367007176849,
+    "desv": 0.004894764876299897
+  },
+  "semillas_con_b_mejor": 5,
+  "prueba_t_emparejada": {
+    "t": 48.53195005550857,
+    "p_bilateral": 1.0784798594757653e-06
+  },
+  "ic95_modelos_fijos": {
+    "f1_a": [
+      0.16846110439919512,
+      0.25264042579901913
+    ],
+    "f1_b": [
+      0.26461247310086033,
+      0.36452831005264336
+    ],
+    "dif_f1": [
+      0.05037294871539011,
+      0.1621920371406594
+    ],
+    "prob_dif_positiva": 1.0
+  },
+  "ic95_videos_y_semillas": {
+    "f1_a": [
+      0.16670713051139813,
+      0.25364038820821344
+    ],
+    "f1_b": [
+      0.26366207218703797,
+      0.3655104417513153
+    ],
+    "dif_f1": [
+      0.04895467286320289,
+      0.16307959545614523
+    ],
+    "prob_dif_positiva": 0.9999
+  },
+  "ficheros": {
+    "a": {
+      "42": "../ddamfn_abaw8/resultados/evaluacion_epoca_final/fp32_ddamfn_scratch_s42/predicciones_test_epoca_final.npz",
+      "43": "../ddamfn_abaw8/resultados/evaluacion_epoca_final/fp32_ddamfn_scratch_s43/predicciones_test_epoca_final.npz",
+      "44": "../ddamfn_abaw8/resultados/evaluacion_epoca_final/fp32_ddamfn_scratch_s44/predicciones_test_epoca_final.npz",
+      "45": "../ddamfn_abaw8/resultados/evaluacion_epoca_final/fp32_ddamfn_scratch_s45/predicciones_test_epoca_final.npz",
+      "46": "../ddamfn_abaw8/resultados/evaluacion_epoca_final/fp32_ddamfn_scratch_s46/predicciones_test_epoca_final.npz"
+    },
+    "b": {
+      "42": "../ddamfn_abaw8/resultados/evaluacion_epoca_final/fp32_ddamfn_affectnet8_s42/predicciones_test_epoca_final.npz",
+      "43": "../ddamfn_abaw8/resultados/evaluacion_epoca_final/fp32_ddamfn_affectnet8_s43/predicciones_test_epoca_final.npz",
+      "44": "../ddamfn_abaw8/resultados/evaluacion_epoca_final/fp32_ddamfn_affectnet8_s44/predicciones_test_epoca_final.npz",
+      "45": "../ddamfn_abaw8/resultados/evaluacion_epoca_final/fp32_ddamfn_affectnet8_s45/predicciones_test_epoca_final.npz",
+      "46": "../ddamfn_abaw8/resultados/evaluacion_epoca_final/fp32_ddamfn_affectnet8_s46/predicciones_test_epoca_final.npz"
+    }
+  }
+}

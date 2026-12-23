@@ -1,0 +1,22 @@
+{
+  "Memory Report": {
+    "Name": "modelo",
+    "Runtime Memory Physical Size": "1.21MB",
+    "Model Memory Physical Size": "5.94MB",
+    "Reserved Memory": "1.00KB",
+    "Memory Usage": "7.15MB",
+    "Total Memory Available On Chip": "8.00MB",
+    "Memory Utilization": "90%",
+    "Fit In Chip": true,
+    "Input Persistent": true,
+    "Networks": [
+      {
+        "Hash": "modelo",
+        "Name": "modelo",
+        "Runtime Memory Physical Size": "1.21MB",
+        "Model Memory Physical Size": "5.94MB",
+        "Input Persistence Cost": "46.00KB"
+      }
+    ]
+  }
+}

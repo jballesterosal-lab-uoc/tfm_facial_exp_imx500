@@ -1,0 +1,11 @@
+{
+  "ejecucion": "../ddamfn_abaw8/resultados/fp32_ddamfn_scratch_s44",
+  "epoca": 10,
+  "ultimo_sha256": "6c6e34a96d5cad41b317665770bfd19b9e704464732148ce838ce2b99f7ee27a",
+  "checkpoint": "../ddamfn_abaw8/resultados/evaluacion_epoca_final/fp32_ddamfn_scratch_s44/fp32_epoca10.pt",
+  "checkpoint_sha256": "94b968ab281c71981b2150ac3bf298b476d0c7336f34aad119a002688a3a2cd9",
+  "arquitectura": "DDAMFN",
+  "semilla": 44,
+  "mejor_epoca_validacion": 5,
+  "control_igual_a_fp32_pt": null
+}

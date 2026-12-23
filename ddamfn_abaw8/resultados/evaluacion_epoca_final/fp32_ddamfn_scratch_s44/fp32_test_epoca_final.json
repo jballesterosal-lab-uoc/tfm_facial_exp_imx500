@@ -1,0 +1,158 @@
+{
+  "sample_count": 279749,
+  "accuracy": 0.3645660931763831,
+  "f1_macro": 0.21978287636283567,
+  "labels": [
+    "Neutral",
+    "Anger",
+    "Disgust",
+    "Fear",
+    "Happiness",
+    "Sadness",
+    "Surprise",
+    "Other"
+  ],
+  "confusion_expected_by_predicted": [
+    [
+      46877,
+      3029,
+      340,
+      139,
+      12786,
+      1463,
+      3191,
+      14394
+    ],
+    [
+      1691,
+      424,
+      952,
+      15,
+      2157,
+      153,
+      86,
+      648
+    ],
+    [
+      1849,
+      7,
+      0,
+      8,
+      2788,
+      86,
+      26,
+      135
+    ],
+    [
+      2641,
+      7,
+      21,
+      452,
+      1322,
+      2421,
+      368,
+      1176
+    ],
+    [
+      6452,
+      603,
+      191,
+      35,
+      18971,
+      2722,
+      1027,
+      4347
+    ],
+    [
+      8120,
+      38,
+      471,
+      3002,
+      3015,
+      4632,
+      270,
+      5543
+    ],
+    [
+      4345,
+      165,
+      22,
+      165,
+      2068,
+      491,
+      2797,
+      2161
+    ],
+    [
+      32302,
+      5879,
+      434,
+      1300,
+      27792,
+      4086,
+      6817,
+      27834
+    ]
+  ],
+  "per_class": {
+    "Neutral": {
+      "precision": 0.44954304400778694,
+      "recall": 0.5701480193142704,
+      "f1": 0.5027131949210707,
+      "support": 82219
+    },
+    "Anger": {
+      "precision": 0.04176516942474389,
+      "recall": 0.06921318968331701,
+      "f1": 0.05209485194741369,
+      "support": 6126
+    },
+    "Disgust": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 4899
+    },
+    "Fear": {
+      "precision": 0.08835027365129007,
+      "recall": 0.053758325404376785,
+      "f1": 0.0668441289559302,
+      "support": 8408
+    },
+    "Happiness": {
+      "precision": 0.26757782197210117,
+      "recall": 0.5523174566204728,
+      "f1": 0.3605043374157933,
+      "support": 34348
+    },
+    "Sadness": {
+      "precision": 0.28852622399402017,
+      "recall": 0.18460802678251165,
+      "f1": 0.22515493984688298,
+      "support": 25091
+    },
+    "Surprise": {
+      "precision": 0.191811822795227,
+      "recall": 0.22899950876043884,
+      "f1": 0.20876250186595013,
+      "support": 12214
+    },
+    "Other": {
+      "precision": 0.4949322522138056,
+      "recall": 0.2614896095599564,
+      "f1": 0.3421890559496441,
+      "support": 106444
+    }
+  },
+  "split": "test (validación oficial de ABAW 8th)",
+  "regla": "época fija (última)",
+  "epoch": 10,
+  "modelo": "DDAMFN (desde cero)",
+  "seed": 44,
+  "run": "../ddamfn_abaw8/resultados/fp32_ddamfn_scratch_s44",
+  "ultimo_sha256": "6c6e34a96d5cad41b317665770bfd19b9e704464732148ce838ce2b99f7ee27a",
+  "partitions_sha256": "78707d5d2527e3bb93554359f54c9fc3c10d2181594f38a1230cce1fdf4eb0cc",
+  "mejor_epoca_validacion": 5,
+  "concordancia_con_mejor_epoca": 0.677071231711284,
+  "control": null
+}

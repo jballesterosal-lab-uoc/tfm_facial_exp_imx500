@@ -1,0 +1,20 @@
+{"train_usable_frames": 474693, "val_eval_frames": 18262, "test_usable_frames": 279749, "train_counts": [149791, 13778, 5696, 7545, 75922, 53525, 26286, 142150], "class_weight_values": [0.7160856084226973, 2.3611018169304354, 3.6721703129252634, 3.19064277748548, 1.0058286121584374, 1.1979245563153242, 1.7094072982534063, 0.7350796055264041], "total_steps": 3714, "parameters": 4106512, "pretrained": null, "normalization": "none", "pretrained_modules": []}
+/home/jorgeba/venvs/imx/lib/python3.12/site-packages/torch/autograd/graph.py:823: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:92.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/home/jorgeba/venvs/imx/lib/python3.12/site-packages/torch/optim/lr_scheduler.py:227: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  warnings.warn(
+época 01 | pérdida 1.6226 | F1 macro val 0.1722 | exactitud val 0.2924 | 149 s | mejor
+época 02 | pérdida 0.8310 | F1 macro val 0.2099 | exactitud val 0.3585 | 144 s | mejor
+época 03 | pérdida 0.6515 | F1 macro val 0.2180 | exactitud val 0.3776 | 144 s | mejor
+época 04 | pérdida 0.5503 | F1 macro val 0.2007 | exactitud val 0.3690 | 145 s
+época 05 | pérdida 0.4922 | F1 macro val 0.2040 | exactitud val 0.3623 | 146 s
+época 06 | pérdida 0.4252 | F1 macro val 0.2368 | exactitud val 0.4032 | 147 s | mejor
+época 07 | pérdida 0.3817 | F1 macro val 0.2094 | exactitud val 0.3801 | 146 s
+época 08 | pérdida 0.3257 | F1 macro val 0.2226 | exactitud val 0.3963 | 148 s
+época 09 | pérdida 0.2824 | F1 macro val 0.2185 | exactitud val 0.3821 | 144 s
+época 10 | pérdida 0.2550 | F1 macro val 0.2249 | exactitud val 0.3989 | 145 s
+Test FP32 (DDAMFN, scratch): F1 macro=0.1918; exactitud=0.3439 (época 6, F1 macro val=0.2368)
+
+real	30m13.514s
+user	39m44.780s
+sys	8m55.669s
