@@ -1,0 +1,3 @@
+[OK] 1.ª, llena la caché: mismos fotogramas True; mismo reparto de bits True; diferencia máxima de logits con la prueba sin caché 0; MCT 202 s
+[OK] 2.ª, usa la caché: mismos fotogramas True; mismo reparto de bits True; diferencia máxima de logits con la prueba sin caché 0; MCT 106 s
+CACHÉ VALIDADA

@@ -579,6 +579,658 @@
       },
       "estado": "ok",
       "bytes_pesos_teoricos": 1097984.0
+    },
+    "ptq_w6_s42": {
+      "variante": "ptq_w6",
+      "semilla_calib": 42,
+      "metodo": "ptq",
+      "act": "MSE",
+      "pesos": "MSE",
+      "mp": null,
+      "bits_unica": 6,
+      "descripcion": "PTQ W6A8 de precisión única, umbrales MSE (perfil propio)",
+      "operadores_perfil_propio": [
+        "Conv",
+        "ConvTranspose",
+        "DepthwiseConv2D",
+        "FullyConnected"
+      ],
+      "config_cuantizacion": {
+        "act": "MSE",
+        "pesos": "MSE",
+        "z_threshold": 16.0
+      },
+      "segundos_cuantizacion": 110.7,
+      "mct": {
+        "mixed_precision_cfg": []
+      },
+      "onnx_bytes": 9032588,
+      "onnx_sha256": "c48872063529970cec0fe76bac0e4eec7b56b4c0f026cc6a74fec994372f545b",
+      "lote_eval_cuantizado": 256,
+      "segundos_eval_val": 11.4,
+      "gpu_pico_mib_eval_val": 7130,
+      "f1_val": 0.23289595913793223,
+      "segundos_eval_test": 148.5,
+      "gpu_pico_mib_eval_test": 7129,
+      "f1_test": 0.22425938962939795,
+      "vs_fp32_test": {
+        "concordancia": 0.8874991510246686,
+        "n_discrepancias": 31472,
+        "ref_bien_var_mal": 6460,
+        "ref_mal_var_bien": 11491
+      },
+      "onnx_vs_torch": {
+        "n": 256,
+        "concordancia_pred": 0.97265625,
+        "max_abs_dif_logits": 1.0,
+        "segundos": 138.3
+      },
+      "estado": "ok",
+      "bytes_pesos_teoricos": 1650000.0
+    },
+    "ptq_w4_s42": {
+      "variante": "ptq_w4",
+      "semilla_calib": 42,
+      "metodo": "ptq",
+      "act": "MSE",
+      "pesos": "MSE",
+      "mp": null,
+      "bits_unica": 4,
+      "descripcion": "PTQ W4A8 de precisión única, umbrales MSE (perfil propio)",
+      "operadores_perfil_propio": [
+        "Conv",
+        "ConvTranspose",
+        "DepthwiseConv2D",
+        "FullyConnected"
+      ],
+      "config_cuantizacion": {
+        "act": "MSE",
+        "pesos": "MSE",
+        "z_threshold": 16.0
+      },
+      "segundos_cuantizacion": 110.9,
+      "mct": {
+        "mixed_precision_cfg": []
+      },
+      "onnx_bytes": 9032588,
+      "onnx_sha256": "e45b9383d4219150b269248ee903c4dd00df65d615759690f8795008de33687e",
+      "lote_eval_cuantizado": 256,
+      "segundos_eval_val": 11.1,
+      "gpu_pico_mib_eval_val": 7130,
+      "f1_val": 0.23771785717337418,
+      "segundos_eval_test": 147.7,
+      "gpu_pico_mib_eval_test": 7129,
+      "f1_test": 0.2048530671343659,
+      "vs_fp32_test": {
+        "concordancia": 0.6880596534750795,
+        "n_discrepancias": 87265,
+        "ref_bien_var_mal": 23418,
+        "ref_mal_var_bien": 20960
+      },
+      "onnx_vs_torch": {
+        "n": 256,
+        "concordancia_pred": 0.98046875,
+        "max_abs_dif_logits": 1.0,
+        "segundos": 137.9
+      },
+      "conversor": {
+        "comando": "imxconv-pt -i resultados/ptq/mobilenetv2_s42_e10/ptq_w4_s42/modelo.onnx -o resultados/ptq/mobilenetv2_s42_e10/ptq_w4_s42/conversor",
+        "codigo_salida": 0,
+        "segundos": 66.1,
+        "archivos": [
+          "conversor/dnnParams.xml",
+          "conversor/modelo.pbtxt",
+          "conversor/modelo_MemoryReport.json",
+          "conversor/packerOut.zip"
+        ]
+      },
+      "estado": "ok",
+      "bytes_pesos_teoricos": 1100000.0
+    },
+    "ptq_w3_s42": {
+      "variante": "ptq_w3",
+      "semilla_calib": 42,
+      "metodo": "ptq",
+      "act": "MSE",
+      "pesos": "MSE",
+      "mp": null,
+      "bits_unica": 3,
+      "descripcion": "PTQ W3A8 de precisión única, umbrales MSE (perfil propio)",
+      "operadores_perfil_propio": [
+        "Conv",
+        "ConvTranspose",
+        "DepthwiseConv2D",
+        "FullyConnected"
+      ],
+      "config_cuantizacion": {
+        "act": "MSE",
+        "pesos": "MSE",
+        "z_threshold": 16.0
+      },
+      "segundos_cuantizacion": 111.2,
+      "mct": {
+        "mixed_precision_cfg": []
+      },
+      "onnx_bytes": 9032588,
+      "onnx_sha256": "e4a1c8bfd9c1c4c30125b547151946c386bc64198a7a39aafee9fb4e032d456c",
+      "lote_eval_cuantizado": 256,
+      "segundos_eval_val": 11.5,
+      "gpu_pico_mib_eval_val": 7130,
+      "f1_val": 0.122315537379134,
+      "segundos_eval_test": 148.3,
+      "gpu_pico_mib_eval_test": 7129,
+      "f1_test": 0.11644179521703704,
+      "vs_fp32_test": {
+        "concordancia": 0.38992811413088163,
+        "n_discrepancias": 170667,
+        "ref_bien_var_mal": 69802,
+        "ref_mal_var_bien": 22713
+      },
+      "onnx_vs_torch": {
+        "n": 256,
+        "concordancia_pred": 0.93359375,
+        "max_abs_dif_logits": 0.75,
+        "segundos": 136.6
+      },
+      "estado": "ok",
+      "bytes_pesos_teoricos": 825000.0
+    },
+    "mp_w375_s42": {
+      "variante": "mp_w375",
+      "semilla_calib": 42,
+      "metodo": "ptq",
+      "act": "MSE",
+      "pesos": "MSE",
+      "mp": 0.375,
+      "descripcion": "Precisión mixta de pesos, 37,5 % de W8",
+      "config_cuantizacion": {
+        "act": "MSE",
+        "pesos": "MSE",
+        "z_threshold": 16.0
+      },
+      "ru_max_bytes_pesos": 2200000.0,
+      "objetivo_bytes_pesos": 825000.0,
+      "segundos_cuantizacion": 249.8,
+      "mct": {
+        "final_resource_utilization": {
+          "weights_memory": 824440.0,
+          "activation_memory": Infinity,
+          "total_memory": Infinity,
+          "bops": Infinity
+        },
+        "mixed_precision_cfg": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          2,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          2,
+          1,
+          1,
+          2,
+          2,
+          1,
+          2,
+          1,
+          1,
+          2,
+          1,
+          1,
+          2,
+          2,
+          1,
+          2,
+          2
+        ]
+      },
+      "onnx_bytes": 9032588,
+      "onnx_sha256": "11686f5f607bae1c77f623a8a535d99f7f20ef5174c5a8b591d06345ee2df8c5",
+      "lote_eval_cuantizado": 256,
+      "segundos_eval_val": 11.8,
+      "gpu_pico_mib_eval_val": 7139,
+      "f1_val": 0.2462261350407143,
+      "segundos_eval_test": 148.6,
+      "gpu_pico_mib_eval_test": 7138,
+      "f1_test": 0.16004682148264363,
+      "vs_fp32_test": {
+        "concordancia": 0.576402417881744,
+        "n_discrepancias": 118501,
+        "ref_bien_var_mal": 37167,
+        "ref_mal_var_bien": 31486
+      },
+      "onnx_vs_torch": {
+        "n": 256,
+        "concordancia_pred": 0.9765625,
+        "max_abs_dif_logits": 0.5,
+        "segundos": 137.8
+      },
+      "conversor": {
+        "comando": "imxconv-pt -i resultados/ptq/mobilenetv2_s42_e10/mp_w375_s42/modelo.onnx -o resultados/ptq/mobilenetv2_s42_e10/mp_w375_s42/conversor",
+        "codigo_salida": 0,
+        "segundos": 63.9,
+        "archivos": [
+          "conversor/dnnParams.xml",
+          "conversor/modelo.pbtxt",
+          "conversor/modelo_MemoryReport.json",
+          "conversor/packerOut.zip"
+        ]
+      },
+      "estado": "ok",
+      "bytes_pesos_teoricos": 824440.0
+    },
+    "ptq_w7_s42": {
+      "variante": "ptq_w7",
+      "semilla_calib": 42,
+      "metodo": "ptq",
+      "act": "MSE",
+      "pesos": "MSE",
+      "mp": null,
+      "bits_unica": 7,
+      "descripcion": "PTQ W7A8 de precisión única, umbrales MSE (perfil propio)",
+      "operadores_perfil_propio": [
+        "Conv",
+        "ConvTranspose",
+        "DepthwiseConv2D",
+        "FullyConnected"
+      ],
+      "config_cuantizacion": {
+        "act": "MSE",
+        "pesos": "MSE",
+        "z_threshold": 16.0
+      },
+      "segundos_cuantizacion": 110.5,
+      "mct": {
+        "mixed_precision_cfg": []
+      },
+      "onnx_bytes": 9032588,
+      "onnx_sha256": "8b8ae70d406324e05a97fbb7f4fb811cf45926cdac6efb56cf3596fcfe6c190a",
+      "lote_eval_cuantizado": 256,
+      "segundos_eval_val": 11.1,
+      "gpu_pico_mib_eval_val": 7130,
+      "f1_val": 0.22866754209395596,
+      "segundos_eval_test": 148.5,
+      "gpu_pico_mib_eval_test": 7129,
+      "f1_test": 0.21572196404795002,
+      "vs_fp32_test": {
+        "concordancia": 0.9270739126860149,
+        "n_discrepancias": 20401,
+        "ref_bien_var_mal": 6124,
+        "ref_mal_var_bien": 4716
+      },
+      "onnx_vs_torch": {
+        "n": 256,
+        "concordancia_pred": 0.97265625,
+        "max_abs_dif_logits": 1.0,
+        "segundos": 138.0
+      },
+      "estado": "ok",
+      "bytes_pesos_teoricos": 1925000.0
+    },
+    "ptq_w5_s42": {
+      "variante": "ptq_w5",
+      "semilla_calib": 42,
+      "metodo": "ptq",
+      "act": "MSE",
+      "pesos": "MSE",
+      "mp": null,
+      "bits_unica": 5,
+      "descripcion": "PTQ W5A8 de precisión única, umbrales MSE (perfil propio)",
+      "operadores_perfil_propio": [
+        "Conv",
+        "ConvTranspose",
+        "DepthwiseConv2D",
+        "FullyConnected"
+      ],
+      "config_cuantizacion": {
+        "act": "MSE",
+        "pesos": "MSE",
+        "z_threshold": 16.0
+      },
+      "segundos_cuantizacion": 109.8,
+      "mct": {
+        "mixed_precision_cfg": []
+      },
+      "onnx_bytes": 9032588,
+      "onnx_sha256": "35d3f53c37b2be214125cadfe1eba40403ab7049f27341588395d94ef9f3245c",
+      "lote_eval_cuantizado": 256,
+      "segundos_eval_val": 11.1,
+      "gpu_pico_mib_eval_val": 7130,
+      "f1_val": 0.20272750983803867,
+      "segundos_eval_test": 147.8,
+      "gpu_pico_mib_eval_test": 7129,
+      "f1_test": 0.2137389387999351,
+      "vs_fp32_test": {
+        "concordancia": 0.7881636752946392,
+        "n_discrepancias": 59261,
+        "ref_bien_var_mal": 16065,
+        "ref_mal_var_bien": 15038
+      },
+      "onnx_vs_torch": {
+        "n": 256,
+        "concordancia_pred": 0.99609375,
+        "max_abs_dif_logits": 0.75,
+        "segundos": 138.8
+      },
+      "estado": "ok",
+      "bytes_pesos_teoricos": 1375000.0
+    },
+    "mp_w875_s42": {
+      "variante": "mp_w875",
+      "semilla_calib": 42,
+      "metodo": "ptq",
+      "act": "MSE",
+      "pesos": "MSE",
+      "mp": 0.875,
+      "descripcion": "Precisión mixta de pesos, 87,5 % de W8",
+      "config_cuantizacion": {
+        "act": "MSE",
+        "pesos": "MSE",
+        "z_threshold": 16.0
+      },
+      "ru_max_bytes_pesos": 2200000.0,
+      "objetivo_bytes_pesos": 1925000.0,
+      "segundos_cuantizacion": 247.8,
+      "mct": {
+        "final_resource_utilization": {
+          "weights_memory": 1918400.0,
+          "activation_memory": Infinity,
+          "total_memory": Infinity,
+          "bops": Infinity
+        },
+        "mixed_precision_cfg": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "onnx_bytes": 9032588,
+      "onnx_sha256": "793a0d1fe8ad4b12adab541b8a9d7da5b91bd7e266deb8a372ae84deaf34a860",
+      "lote_eval_cuantizado": 256,
+      "segundos_eval_val": 12.2,
+      "gpu_pico_mib_eval_val": 7130,
+      "f1_val": 0.2345046339893166,
+      "segundos_eval_test": 149.1,
+      "gpu_pico_mib_eval_test": 7129,
+      "f1_test": 0.2132920948920703,
+      "vs_fp32_test": {
+        "concordancia": 0.9187164207914952,
+        "n_discrepancias": 22739,
+        "ref_bien_var_mal": 6116,
+        "ref_mal_var_bien": 5799
+      },
+      "onnx_vs_torch": {
+        "n": 256,
+        "concordancia_pred": 0.99609375,
+        "max_abs_dif_logits": 1.25,
+        "segundos": 138.6
+      },
+      "conversor": {
+        "comando": "imxconv-pt -i resultados/ptq/mobilenetv2_s42_e10/mp_w875_s42/modelo.onnx -o resultados/ptq/mobilenetv2_s42_e10/mp_w875_s42/conversor",
+        "codigo_salida": 0,
+        "segundos": 65.5,
+        "archivos": [
+          "conversor/dnnParams.xml",
+          "conversor/modelo.pbtxt",
+          "conversor/modelo_MemoryReport.json",
+          "conversor/packerOut.zip"
+        ]
+      },
+      "estado": "ok",
+      "bytes_pesos_teoricos": 1918400.0
+    },
+    "mp_w625_s42": {
+      "variante": "mp_w625",
+      "semilla_calib": 42,
+      "metodo": "ptq",
+      "act": "MSE",
+      "pesos": "MSE",
+      "mp": 0.625,
+      "descripcion": "Precisión mixta de pesos, 62,5 % de W8",
+      "config_cuantizacion": {
+        "act": "MSE",
+        "pesos": "MSE",
+        "z_threshold": 16.0
+      },
+      "ru_max_bytes_pesos": 2200000.0,
+      "objetivo_bytes_pesos": 1375000.0,
+      "segundos_cuantizacion": 249.7,
+      "mct": {
+        "final_resource_utilization": {
+          "weights_memory": 1355200.0,
+          "activation_memory": Infinity,
+          "total_memory": Infinity,
+          "bops": Infinity
+        },
+        "mixed_precision_cfg": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          2,
+          0
+        ]
+      },
+      "onnx_bytes": 9032588,
+      "onnx_sha256": "5f1c1d6ad7aad44fe30b2296f0ce501b7e88e7e71b343bf20e8644f6a31c30f3",
+      "lote_eval_cuantizado": 256,
+      "segundos_eval_val": 11.8,
+      "gpu_pico_mib_eval_val": 7139,
+      "f1_val": 0.2253483549873356,
+      "segundos_eval_test": 147.8,
+      "gpu_pico_mib_eval_test": 7138,
+      "f1_test": 0.20307855791727444,
+      "vs_fp32_test": {
+        "concordancia": 0.8805536391550998,
+        "n_discrepancias": 33415,
+        "ref_bien_var_mal": 9603,
+        "ref_mal_var_bien": 7601
+      },
+      "onnx_vs_torch": {
+        "n": 256,
+        "concordancia_pred": 0.984375,
+        "max_abs_dif_logits": 0.75,
+        "segundos": 137.7
+      },
+      "conversor": {
+        "comando": "imxconv-pt -i resultados/ptq/mobilenetv2_s42_e10/mp_w625_s42/modelo.onnx -o resultados/ptq/mobilenetv2_s42_e10/mp_w625_s42/conversor",
+        "codigo_salida": 0,
+        "segundos": 65.9,
+        "archivos": [
+          "conversor/dnnParams.xml",
+          "conversor/modelo.pbtxt",
+          "conversor/modelo_MemoryReport.json",
+          "conversor/packerOut.zip"
+        ]
+      },
+      "estado": "ok",
+      "bytes_pesos_teoricos": 1355200.0
+    },
+    "ptq_w2_s42": {
+      "variante": "ptq_w2",
+      "semilla_calib": 42,
+      "metodo": "ptq",
+      "act": "MSE",
+      "pesos": "MSE",
+      "mp": null,
+      "bits_unica": 2,
+      "descripcion": "PTQ W2A8 de precisión única, umbrales MSE (perfil propio)",
+      "operadores_perfil_propio": [
+        "Conv",
+        "ConvTranspose",
+        "DepthwiseConv2D",
+        "FullyConnected"
+      ],
+      "config_cuantizacion": {
+        "act": "MSE",
+        "pesos": "MSE",
+        "z_threshold": 16.0
+      },
+      "segundos_cuantizacion": 112.2,
+      "mct": {
+        "mixed_precision_cfg": []
+      },
+      "onnx_bytes": 9032588,
+      "onnx_sha256": "9b8ae10014a4d7ff30a86f36fdb2ab9fb2dccc031e3f680452ad4196c759c5e4",
+      "lote_eval_cuantizado": 256,
+      "segundos_eval_val": 10.9,
+      "gpu_pico_mib_eval_val": 7130,
+      "f1_val": 0.05351609571354794,
+      "segundos_eval_test": 148.2,
+      "gpu_pico_mib_eval_test": 7129,
+      "f1_test": 0.056786097113557,
+      "vs_fp32_test": {
+        "concordancia": 0.43212308176258,
+        "n_discrepancias": 158863,
+        "ref_bien_var_mal": 59666,
+        "ref_mal_var_bien": 27081
+      },
+      "onnx_vs_torch": {
+        "n": 256,
+        "concordancia_pred": 1.0,
+        "max_abs_dif_logits": 0.25,
+        "segundos": 137.4
+      },
+      "conversor": {
+        "comando": "imxconv-pt -i resultados/ptq/mobilenetv2_s42_e10/ptq_w2_s42/modelo.onnx -o resultados/ptq/mobilenetv2_s42_e10/ptq_w2_s42/conversor",
+        "codigo_salida": 0,
+        "segundos": 63.1,
+        "archivos": [
+          "conversor/dnnParams.xml",
+          "conversor/modelo.pbtxt",
+          "conversor/modelo_MemoryReport.json",
+          "conversor/packerOut.zip"
+        ]
+      },
+      "estado": "ok",
+      "bytes_pesos_teoricos": 550000.0
     }
   },
   "checkpoint_sha256": "58f9672e38d3adda8f70fce4d8951a9a8313fa37319a1157672b923118af6a4b",

@@ -1,0 +1,64 @@
+
+=== Comprobación del perfil propio: resultados/ptq/mobilenetv2_s42_e10 ===
+
+ptq_w7_s42
+  [OK] pesos a 7 bits: {'7': 2200000}
+  [OK] como máximo 128 niveles por canal: máximo medido: 118
+  [OK] mismas activaciones que ptq_mse: {'8': 65}; control, {'8': 65}
+  [OK] mismas capas que ptq_mse: 53 capas; control, 53
+  [OK] logits distintos de ptq_mse: diferencia máxima 3; misma predicción en el 92.7 %
+  ONNX: exportado; concordancia con PyTorch 97.3 %
+  Conversor: no ejecutado
+  Pesos: 1,925,000 bytes teóricos · MCT 110 s · F1 val 0.2287 · test 0.2157
+
+ptq_w6_s42
+  [OK] pesos a 6 bits: {'6': 2200000}
+  [OK] como máximo 64 niveles por canal: máximo medido: 64
+  [OK] mismas activaciones que ptq_mse: {'8': 65}; control, {'8': 65}
+  [OK] mismas capas que ptq_mse: 53 capas; control, 53
+  [OK] logits distintos de ptq_mse: diferencia máxima 5.75; misma predicción en el 88.4 %
+  ONNX: exportado; concordancia con PyTorch 97.3 %
+  Conversor: no ejecutado
+  Pesos: 1,650,000 bytes teóricos · MCT 111 s · F1 val 0.2329 · test 0.2243
+
+ptq_w5_s42
+  [OK] pesos a 5 bits: {'5': 2200000}
+  [OK] como máximo 32 niveles por canal: máximo medido: 32
+  [OK] mismas activaciones que ptq_mse: {'8': 65}; control, {'8': 65}
+  [OK] mismas capas que ptq_mse: 53 capas; control, 53
+  [OK] logits distintos de ptq_mse: diferencia máxima 9.25; misma predicción en el 78.1 %
+  ONNX: exportado; concordancia con PyTorch 99.6 %
+  Conversor: no ejecutado
+  Pesos: 1,375,000 bytes teóricos · MCT 110 s · F1 val 0.2027 · test 0.2137
+
+ptq_w4_s42
+  [OK] pesos a 4 bits: {'4': 2200000}
+  [OK] como máximo 16 niveles por canal: máximo medido: 16
+  [OK] mismas activaciones que ptq_mse: {'8': 65}; control, {'8': 65}
+  [OK] mismas capas que ptq_mse: 53 capas; control, 53
+  [OK] logits distintos de ptq_mse: diferencia máxima 13; misma predicción en el 69.7 %
+  ONNX: exportado; concordancia con PyTorch 98.0 %
+  Conversor: código 0 (ver ptq_w4_s42/conversor.log)
+  Pesos: 1,100,000 bytes teóricos · MCT 111 s · F1 val 0.2377 · test 0.2049
+
+ptq_w3_s42
+  [OK] pesos a 3 bits: {'3': 2200000}
+  [OK] como máximo 8 niveles por canal: máximo medido: 8
+  [OK] mismas activaciones que ptq_mse: {'8': 65}; control, {'8': 65}
+  [OK] mismas capas que ptq_mse: 53 capas; control, 53
+  [OK] logits distintos de ptq_mse: diferencia máxima 16.2; misma predicción en el 39.5 %
+  ONNX: exportado; concordancia con PyTorch 93.4 %
+  Conversor: no ejecutado
+  Pesos: 825,000 bytes teóricos · MCT 111 s · F1 val 0.1223 · test 0.1164
+
+ptq_w2_s42
+  [OK] pesos a 2 bits: {'2': 2200000}
+  [OK] como máximo 4 niveles por canal: máximo medido: 4
+  [OK] mismas activaciones que ptq_mse: {'8': 65}; control, {'8': 65}
+  [OK] mismas capas que ptq_mse: 53 capas; control, 53
+  [OK] logits distintos de ptq_mse: diferencia máxima 18.5; misma predicción en el 44.8 %
+  ONNX: exportado; concordancia con PyTorch 100.0 %
+  Conversor: código 0 (ver ptq_w2_s42/conversor.log)
+  Pesos: 550,000 bytes teóricos · MCT 112 s · F1 val 0.0535 · test 0.0568
+
+TODO CORRECTO

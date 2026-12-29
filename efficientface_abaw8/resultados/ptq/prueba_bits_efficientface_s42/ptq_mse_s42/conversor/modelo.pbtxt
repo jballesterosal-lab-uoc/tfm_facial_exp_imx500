@@ -1,0 +1,8139 @@
+name: "Sony"
+layer {
+  name: "Placeholder: Placeholder.input.uid1"
+  type: "Placeholder"
+  
+  top: "Placeholder.input.uid1:0"
+    scale_param {
+    "InputShapes": ""
+    "OutputShape": "3x160x160"
+    "Quantize[mn,mx]": [0, 1.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "79.00KB"
+    "ScheduleId": "166"
+
+  }
+
+}
+layer {
+  name: "Pad: /conv1_0_bn/layer/Conv_pad_to1d_0"
+  type: "Pad"
+  bottom: "Placeholder.input.uid1:0"
+  top: "/conv1_0_bn/layer/Conv_pad_to1d_0:0"
+    scale_param {
+    "InputShapes": "3x160x160"
+    "OutputShape": "3x162x160"
+    "Quantize[mn,mx]": [0, 1.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "75.94KB"
+    "ScheduleId": "167"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-116-/conv1_0_bn/layer/Conv_pad_to1d_0"
+  type: "Transform"
+  bottom: "/conv1_0_bn/layer/Conv_pad_to1d_0:0"
+  top: "transform-116-/conv1_0_bn/layer/Conv_pad_to1d_0:0"
+    scale_param {
+    "InputShapes": "3x162x160"
+    "OutputShape": "3x162x160"
+    "Quantize[mn,mx]": [0, 1.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "90.00KB"
+    "ScheduleId": "168"
+
+  }
+
+}
+layer {
+  name: "Pad: /conv1_0_bn/layer/Conv_pad_to1d_1"
+  type: "Pad"
+  bottom: "transform-116-/conv1_0_bn/layer/Conv_pad_to1d_0:0"
+  top: "/conv1_0_bn/layer/Conv_pad_to1d_1:0"
+    scale_param {
+    "InputShapes": "3x162x160"
+    "OutputShape": "3x162x162"
+    "Quantize[mn,mx]": [0, 1.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "91.13KB"
+    "ScheduleId": "169"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /conv1_0_bn/layer/Conv_pf(1;1)_dim_2"
+  type: "StrideSlice"
+  bottom: "/conv1_0_bn/layer/Conv_pad_to1d_1:0"
+  top: "/conv1_0_bn/layer/Conv_pf(1;1)_dim_2:0"
+    scale_param {
+    "InputShapes": "3x162x162"
+    "OutputShape": "3x162x81"
+    "Quantize[mn,mx]": [0, 1.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "45.56KB"
+    "ScheduleId": "182"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /conv1_0_bn/layer/Conv_pf(1;0)_dim_2"
+  type: "StrideSlice"
+  bottom: "/conv1_0_bn/layer/Conv_pad_to1d_1:0"
+  top: "/conv1_0_bn/layer/Conv_pf(1;0)_dim_2:0"
+    scale_param {
+    "InputShapes": "3x162x162"
+    "OutputShape": "3x162x81"
+    "Quantize[mn,mx]": [0, 1.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "45.56KB"
+    "ScheduleId": "178"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /conv1_0_bn/layer/Conv_pf(0;1)_dim_2"
+  type: "StrideSlice"
+  bottom: "/conv1_0_bn/layer/Conv_pad_to1d_1:0"
+  top: "/conv1_0_bn/layer/Conv_pf(0;1)_dim_2:0"
+    scale_param {
+    "InputShapes": "3x162x162"
+    "OutputShape": "3x162x81"
+    "Quantize[mn,mx]": [0, 1.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "45.56KB"
+    "ScheduleId": "174"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /conv1_0_bn/layer/Conv_pf(0;0)_dim_2"
+  type: "StrideSlice"
+  bottom: "/conv1_0_bn/layer/Conv_pad_to1d_1:0"
+  top: "/conv1_0_bn/layer/Conv_pf(0;0)_dim_2:0"
+    scale_param {
+    "InputShapes": "3x162x162"
+    "OutputShape": "3x162x81"
+    "Quantize[mn,mx]": [0, 1.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "45.56KB"
+    "ScheduleId": "170"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-112-/conv1_0_bn/layer/Conv_pf(1;1)_dim_2"
+  type: "Transform"
+  bottom: "/conv1_0_bn/layer/Conv_pf(1;1)_dim_2:0"
+  top: "transform-112-/conv1_0_bn/layer/Conv_pf(1;1)_dim_2:0"
+    scale_param {
+    "InputShapes": "3x162x81"
+    "OutputShape": "3x162x81"
+    "Quantize[mn,mx]": [0, 1.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "45.56KB"
+    "ScheduleId": "183"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-113-/conv1_0_bn/layer/Conv_pf(1;0)_dim_2"
+  type: "Transform"
+  bottom: "/conv1_0_bn/layer/Conv_pf(1;0)_dim_2:0"
+  top: "transform-113-/conv1_0_bn/layer/Conv_pf(1;0)_dim_2:0"
+    scale_param {
+    "InputShapes": "3x162x81"
+    "OutputShape": "3x162x81"
+    "Quantize[mn,mx]": [0, 1.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "45.56KB"
+    "ScheduleId": "179"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-114-/conv1_0_bn/layer/Conv_pf(0;1)_dim_2"
+  type: "Transform"
+  bottom: "/conv1_0_bn/layer/Conv_pf(0;1)_dim_2:0"
+  top: "transform-114-/conv1_0_bn/layer/Conv_pf(0;1)_dim_2:0"
+    scale_param {
+    "InputShapes": "3x162x81"
+    "OutputShape": "3x162x81"
+    "Quantize[mn,mx]": [0, 1.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "45.56KB"
+    "ScheduleId": "175"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-115-/conv1_0_bn/layer/Conv_pf(0;0)_dim_2"
+  type: "Transform"
+  bottom: "/conv1_0_bn/layer/Conv_pf(0;0)_dim_2:0"
+  top: "transform-115-/conv1_0_bn/layer/Conv_pf(0;0)_dim_2:0"
+    scale_param {
+    "InputShapes": "3x162x81"
+    "OutputShape": "3x162x81"
+    "Quantize[mn,mx]": [0, 1.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "45.56KB"
+    "ScheduleId": "171"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /conv1_0_bn/layer/Conv_pf(1;1)"
+  type: "StrideSlice"
+  bottom: "transform-112-/conv1_0_bn/layer/Conv_pf(1;1)_dim_2:0"
+  top: "/conv1_0_bn/layer/Conv_pf(1;1):0"
+    scale_param {
+    "InputShapes": "3x162x81"
+    "OutputShape": "3x81x81"
+    "Quantize[mn,mx]": [0, 1.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "22.78KB"
+    "ScheduleId": "184"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /conv1_0_bn/layer/Conv_pf(1;0)"
+  type: "StrideSlice"
+  bottom: "transform-113-/conv1_0_bn/layer/Conv_pf(1;0)_dim_2:0"
+  top: "/conv1_0_bn/layer/Conv_pf(1;0):0"
+    scale_param {
+    "InputShapes": "3x162x81"
+    "OutputShape": "3x81x81"
+    "Quantize[mn,mx]": [0, 1.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "22.78KB"
+    "ScheduleId": "180"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /conv1_0_bn/layer/Conv_pf(0;1)"
+  type: "StrideSlice"
+  bottom: "transform-114-/conv1_0_bn/layer/Conv_pf(0;1)_dim_2:0"
+  top: "/conv1_0_bn/layer/Conv_pf(0;1):0"
+    scale_param {
+    "InputShapes": "3x162x81"
+    "OutputShape": "3x81x81"
+    "Quantize[mn,mx]": [0, 1.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "22.78KB"
+    "ScheduleId": "176"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /conv1_0_bn/layer/Conv_pf(0;0)"
+  type: "StrideSlice"
+  bottom: "transform-115-/conv1_0_bn/layer/Conv_pf(0;0)_dim_2:0"
+  top: "/conv1_0_bn/layer/Conv_pf(0;0):0"
+    scale_param {
+    "InputShapes": "3x162x81"
+    "OutputShape": "3x81x81"
+    "Quantize[mn,mx]": [0, 1.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "22.78KB"
+    "ScheduleId": "172"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-111-/conv1_0_bn/layer/Conv_pf(1;1)"
+  type: "Transform"
+  bottom: "/conv1_0_bn/layer/Conv_pf(1;1):0"
+  top: "transform-111-/conv1_0_bn/layer/Conv_pf(1;1):0"
+    scale_param {
+    "InputShapes": "3x81x81"
+    "OutputShape": "3x81x81"
+    "Quantize[mn,mx]": [0, 1.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "22.78KB"
+    "ScheduleId": "185"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-110-/conv1_0_bn/layer/Conv_pf(1;0)"
+  type: "Transform"
+  bottom: "/conv1_0_bn/layer/Conv_pf(1;0):0"
+  top: "transform-110-/conv1_0_bn/layer/Conv_pf(1;0):0"
+    scale_param {
+    "InputShapes": "3x81x81"
+    "OutputShape": "3x81x81"
+    "Quantize[mn,mx]": [0, 1.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "22.78KB"
+    "ScheduleId": "181"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-109-/conv1_0_bn/layer/Conv_pf(0;1)"
+  type: "Transform"
+  bottom: "/conv1_0_bn/layer/Conv_pf(0;1):0"
+  top: "transform-109-/conv1_0_bn/layer/Conv_pf(0;1):0"
+    scale_param {
+    "InputShapes": "3x81x81"
+    "OutputShape": "3x81x81"
+    "Quantize[mn,mx]": [0, 1.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "22.78KB"
+    "ScheduleId": "177"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-108-/conv1_0_bn/layer/Conv_pf(0;0)"
+  type: "Transform"
+  bottom: "/conv1_0_bn/layer/Conv_pf(0;0):0"
+  top: "transform-108-/conv1_0_bn/layer/Conv_pf(0;0):0"
+    scale_param {
+    "InputShapes": "3x81x81"
+    "OutputShape": "3x81x81"
+    "Quantize[mn,mx]": [0, 1.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "22.78KB"
+    "ScheduleId": "173"
+
+  }
+
+}
+layer {
+  name: "Concat: /conv1_0_bn/layer/Conv_concat"
+  type: "Concat"
+  bottom: "transform-108-/conv1_0_bn/layer/Conv_pf(0;0):0"
+  bottom: "transform-109-/conv1_0_bn/layer/Conv_pf(0;1):0"
+  bottom: "transform-110-/conv1_0_bn/layer/Conv_pf(1;0):0"
+  bottom: "transform-111-/conv1_0_bn/layer/Conv_pf(1;1):0"
+  top: "/conv1_0_bn/layer/Conv_concat:0"
+    scale_param {
+    "InputShapes": "3x81x81, 3x81x81, 3x81x81, 3x81x81"
+    "OutputShape": "12x81x81"
+    "Quantize[mn,mx]": [0, 1.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "91.13KB"
+    "ScheduleId": "186"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-107-/conv1_0_bn/layer/Conv_concat"
+  type: "Transform"
+  bottom: "/conv1_0_bn/layer/Conv_concat:0"
+  top: "transform-107-/conv1_0_bn/layer/Conv_concat:0"
+    scale_param {
+    "InputShapes": "12x81x81"
+    "OutputShape": "12x81x81"
+    "Quantize[mn,mx]": [0, 1.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "91.13KB"
+    "ScheduleId": "187"
+
+  }
+
+}
+layer {
+  name: "Conv2D: /conv1_0_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "transform-107-/conv1_0_bn/layer/Conv_concat:0"
+  top: "/conv1_2/Relu:0"
+    scale_param {
+    "InputShapes": "12x81x81, 29x12x2x2, 29"
+    "OutputShape": "29x80x80"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/conv1_0_bn/WeightsSymmetricQuantizer_pf:0"
+    "ConstInputs": "Variable.conv1_0_bn.layer.bias.uid2:0"
+    "RuntimeMemory": "200.00KB"
+    "ScheduleId": "188"
+
+  }
+  blobs {
+    shape {
+      dim: 29
+      dim: 12
+      dim: 2
+      dim: 2
+    }
+  }
+  blobs {
+    shape {
+      dim: 29
+    }
+  }
+}
+layer {
+  name: "Relu: /conv1_2/Relu"
+  type: "Relu"
+  bottom: "/conv1_2/Relu:0"
+  top: "/conv1_2/Relu:0"
+    scale_param {
+    "InputShapes": "29x80x80"
+    "OutputShape": "29x80x80"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/conv1_0_bn/WeightsSymmetricQuantizer_pf:0"
+    "ConstInputs": "Variable.conv1_0_bn.layer.bias.uid2:0"
+    "RuntimeMemory": "200.00KB"
+    
+  }
+
+}
+layer {
+  name: "MaxPool: /maxpool/MaxPool"
+  type: "MaxPool"
+  bottom: "/conv1_2/Relu:0"
+  top: "/maxpool/MaxPool:0"
+    scale_param {
+    "InputShapes": "29x80x80"
+    "OutputShape": "29x40x40"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "50.00KB"
+    "ScheduleId": "189"
+
+  }
+
+}
+layer {
+  name: "Conv2D: /stage2_0_branch1_0_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/maxpool/MaxPool:0"
+  top: "/stage2_0_branch1_0_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "29x40x40, 29x1x3x3, 29"
+    "OutputShape": "29x20x20"
+    "Quantize[mn,mx]": [-8.0, 8.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage2_0_branch1_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage2_0_branch1_0_bn.layer.bias.uid3:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "233"
+
+  }
+  blobs {
+    shape {
+      dim: 29
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 29
+    }
+  }
+}
+layer {
+  name: "Conv2D: /stage2_0_branch2_0_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/maxpool/MaxPool:0"
+  top: "/stage2_0_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "29x40x40, 58x29x1x1, 58"
+    "OutputShape": "58x40x40"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage2_0_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage2_0_branch2_0_bn.layer.bias.uid4:0"
+    "RuntimeMemory": "100.00KB"
+    "ScheduleId": "190"
+
+  }
+  blobs {
+    shape {
+      dim: 58
+      dim: 29
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 58
+    }
+  }
+}
+layer {
+  name: "Relu: /stage2_0_branch2_2/Relu"
+  type: "Relu"
+  bottom: "/stage2_0_branch2_2/Relu:0"
+  top: "/stage2_0_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "58x40x40"
+    "OutputShape": "58x40x40"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage2_0_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage2_0_branch2_0_bn.layer.bias.uid4:0"
+    "RuntimeMemory": "100.00KB"
+    
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_1"
+  type: "StrideSlice"
+  bottom: "/maxpool/MaxPool:0"
+  top: "/Slice_1:0"
+    scale_param {
+    "InputShapes": "29x40x40"
+    "OutputShape": "29x20x40"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "192"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice"
+  type: "StrideSlice"
+  bottom: "/maxpool/MaxPool:0"
+  top: "/Slice:0"
+    scale_param {
+    "InputShapes": "29x40x40"
+    "OutputShape": "29x20x40"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "191"
+
+  }
+
+}
+layer {
+  name: "Conv2D: /stage2_0_branch1_2_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage2_0_branch1_0_bn/layer/Conv:0"
+  top: "/stage2_0_branch1_4/Relu:0"
+    scale_param {
+    "InputShapes": "29x20x20, 58x29x1x1, 58"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage2_0_branch1_2_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage2_0_branch1_2_bn.layer.bias.uid5:0"
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "234"
+
+  }
+  blobs {
+    shape {
+      dim: 58
+      dim: 29
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 58
+    }
+  }
+}
+layer {
+  name: "Relu: /stage2_0_branch1_4/Relu"
+  type: "Relu"
+  bottom: "/stage2_0_branch1_4/Relu:0"
+  top: "/stage2_0_branch1_4/Relu:0"
+    scale_param {
+    "InputShapes": "58x20x20"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage2_0_branch1_2_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage2_0_branch1_2_bn.layer.bias.uid5:0"
+    "RuntimeMemory": "25.00KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /stage2_0_branch2_3_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage2_0_branch2_2/Relu:0"
+  top: "/stage2_0_branch2_3_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "58x40x40, 58x1x3x3, 58"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [-8.0, 8.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage2_0_branch2_3_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage2_0_branch2_3_bn.layer.bias.uid6:0"
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "235"
+
+  }
+  blobs {
+    shape {
+      dim: 58
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 58
+    }
+  }
+}
+layer {
+  name: "StrideSlice: /Slice_5"
+  type: "StrideSlice"
+  bottom: "/Slice_1:0"
+  top: "/Slice_5:0"
+    scale_param {
+    "InputShapes": "29x20x40"
+    "OutputShape": "29x20x20"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "220"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_4"
+  type: "StrideSlice"
+  bottom: "/Slice_1:0"
+  top: "/Slice_4:0"
+    scale_param {
+    "InputShapes": "29x20x40"
+    "OutputShape": "29x20x20"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "211"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_3"
+  type: "StrideSlice"
+  bottom: "/Slice:0"
+  top: "/Slice_3:0"
+    scale_param {
+    "InputShapes": "29x20x40"
+    "OutputShape": "29x20x20"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "202"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_2"
+  type: "StrideSlice"
+  bottom: "/Slice:0"
+  top: "/Slice_2:0"
+    scale_param {
+    "InputShapes": "29x20x40"
+    "OutputShape": "29x20x20"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "193"
+
+  }
+
+}
+layer {
+  name: "Conv2D: /stage2_0_branch2_5_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage2_0_branch2_3_bn/layer/Conv:0"
+  top: "/stage2_0_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "58x20x20, 58x58x1x1, 58"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage2_0_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage2_0_branch2_5_bn.layer.bias.uid7:0"
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "236"
+
+  }
+  blobs {
+    shape {
+      dim: 58
+      dim: 58
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 58
+    }
+  }
+}
+layer {
+  name: "Relu: /stage2_0_branch2_7/Relu"
+  type: "Relu"
+  bottom: "/stage2_0_branch2_7/Relu:0"
+  top: "/stage2_0_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "58x20x20"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage2_0_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage2_0_branch2_5_bn.layer.bias.uid7:0"
+    "RuntimeMemory": "25.00KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /local_conv4_1_bn/layer/Conv_dm3"
+  type: "Convolution"
+  bottom: "/Slice_5:0"
+  top: "/local_relu_6/Relu_dm3:0"
+    scale_param {
+    "InputShapes": "29x20x20, 29x1x3x3, 29"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/local_conv4_1_bn/WeightsSymmetricQuantizer_dm3:0"
+    "ConstInputs": "Variable.local_conv4_1_bn.layer.bias.uid11_dm3:0"
+    "RuntimeMemory": "3.13KB"
+    "ScheduleId": "227"
+
+  }
+  blobs {
+    shape {
+      dim: 29
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 29
+    }
+  }
+}
+layer {
+  name: "Relu: /local_relu_6/Relu_dm3"
+  type: "Relu"
+  bottom: "/local_relu_6/Relu_dm3:0"
+  top: "/local_relu_6/Relu_dm3:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/local_conv4_1_bn/WeightsSymmetricQuantizer_dm3:0"
+    "ConstInputs": "Variable.local_conv4_1_bn.layer.bias.uid11_dm3:0"
+    "RuntimeMemory": "3.13KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /local_conv4_1_bn/layer/Conv_dm2"
+  type: "Convolution"
+  bottom: "/Slice_5:0"
+  top: "/local_relu_6/Relu_dm2:0"
+    scale_param {
+    "InputShapes": "29x20x20, 29x1x3x3, 29"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/local_conv4_1_bn/WeightsSymmetricQuantizer_dm2:0"
+    "ConstInputs": "Variable.local_conv4_1_bn.layer.bias.uid11_dm2:0"
+    "RuntimeMemory": "3.13KB"
+    "ScheduleId": "225"
+
+  }
+  blobs {
+    shape {
+      dim: 29
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 29
+    }
+  }
+}
+layer {
+  name: "Relu: /local_relu_6/Relu_dm2"
+  type: "Relu"
+  bottom: "/local_relu_6/Relu_dm2:0"
+  top: "/local_relu_6/Relu_dm2:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/local_conv4_1_bn/WeightsSymmetricQuantizer_dm2:0"
+    "ConstInputs": "Variable.local_conv4_1_bn.layer.bias.uid11_dm2:0"
+    "RuntimeMemory": "3.13KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /local_conv4_1_bn/layer/Conv_dm1"
+  type: "Convolution"
+  bottom: "/Slice_5:0"
+  top: "/local_relu_6/Relu_dm1:0"
+    scale_param {
+    "InputShapes": "29x20x20, 29x1x3x3, 29"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/local_conv4_1_bn/WeightsSymmetricQuantizer_dm1:0"
+    "ConstInputs": "Variable.local_conv4_1_bn.layer.bias.uid11_dm1:0"
+    "RuntimeMemory": "3.13KB"
+    "ScheduleId": "223"
+
+  }
+  blobs {
+    shape {
+      dim: 29
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 29
+    }
+  }
+}
+layer {
+  name: "Relu: /local_relu_6/Relu_dm1"
+  type: "Relu"
+  bottom: "/local_relu_6/Relu_dm1:0"
+  top: "/local_relu_6/Relu_dm1:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/local_conv4_1_bn/WeightsSymmetricQuantizer_dm1:0"
+    "ConstInputs": "Variable.local_conv4_1_bn.layer.bias.uid11_dm1:0"
+    "RuntimeMemory": "3.13KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /local_conv4_1_bn/layer/Conv_dm0"
+  type: "Convolution"
+  bottom: "/Slice_5:0"
+  top: "/local_relu_6/Relu_dm0:0"
+    scale_param {
+    "InputShapes": "29x20x20, 29x1x3x3, 29"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/local_conv4_1_bn/WeightsSymmetricQuantizer_dm0_adapted:0"
+    "ConstInputs": "Variable.local_conv4_1_bn.layer.bias.uid11_dm0_adapted:0"
+    "RuntimeMemory": "3.13KB"
+    "ScheduleId": "221"
+
+  }
+  blobs {
+    shape {
+      dim: 29
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 29
+    }
+  }
+}
+layer {
+  name: "Relu: /local_relu_6/Relu_dm0"
+  type: "Relu"
+  bottom: "/local_relu_6/Relu_dm0:0"
+  top: "/local_relu_6/Relu_dm0:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/local_conv4_1_bn/WeightsSymmetricQuantizer_dm0_adapted:0"
+    "ConstInputs": "Variable.local_conv4_1_bn.layer.bias.uid11_dm0_adapted:0"
+    "RuntimeMemory": "3.13KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /local_conv2_1_bn/layer/Conv_dm3"
+  type: "Convolution"
+  bottom: "/Slice_4:0"
+  top: "/local_relu_2/Relu_dm3:0"
+    scale_param {
+    "InputShapes": "29x20x20, 29x1x3x3, 29"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/local_conv2_1_bn/WeightsSymmetricQuantizer_dm3:0"
+    "ConstInputs": "Variable.local_conv2_1_bn.layer.bias.uid10_dm3:0"
+    "RuntimeMemory": "3.13KB"
+    "ScheduleId": "218"
+
+  }
+  blobs {
+    shape {
+      dim: 29
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 29
+    }
+  }
+}
+layer {
+  name: "Relu: /local_relu_2/Relu_dm3"
+  type: "Relu"
+  bottom: "/local_relu_2/Relu_dm3:0"
+  top: "/local_relu_2/Relu_dm3:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/local_conv2_1_bn/WeightsSymmetricQuantizer_dm3:0"
+    "ConstInputs": "Variable.local_conv2_1_bn.layer.bias.uid10_dm3:0"
+    "RuntimeMemory": "3.13KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /local_conv2_1_bn/layer/Conv_dm2"
+  type: "Convolution"
+  bottom: "/Slice_4:0"
+  top: "/local_relu_2/Relu_dm2:0"
+    scale_param {
+    "InputShapes": "29x20x20, 29x1x3x3, 29"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/local_conv2_1_bn/WeightsSymmetricQuantizer_dm2:0"
+    "ConstInputs": "Variable.local_conv2_1_bn.layer.bias.uid10_dm2:0"
+    "RuntimeMemory": "3.13KB"
+    "ScheduleId": "216"
+
+  }
+  blobs {
+    shape {
+      dim: 29
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 29
+    }
+  }
+}
+layer {
+  name: "Relu: /local_relu_2/Relu_dm2"
+  type: "Relu"
+  bottom: "/local_relu_2/Relu_dm2:0"
+  top: "/local_relu_2/Relu_dm2:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/local_conv2_1_bn/WeightsSymmetricQuantizer_dm2:0"
+    "ConstInputs": "Variable.local_conv2_1_bn.layer.bias.uid10_dm2:0"
+    "RuntimeMemory": "3.13KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /local_conv2_1_bn/layer/Conv_dm1"
+  type: "Convolution"
+  bottom: "/Slice_4:0"
+  top: "/local_relu_2/Relu_dm1:0"
+    scale_param {
+    "InputShapes": "29x20x20, 29x1x3x3, 29"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/local_conv2_1_bn/WeightsSymmetricQuantizer_dm1:0"
+    "ConstInputs": "Variable.local_conv2_1_bn.layer.bias.uid10_dm1:0"
+    "RuntimeMemory": "3.13KB"
+    "ScheduleId": "214"
+
+  }
+  blobs {
+    shape {
+      dim: 29
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 29
+    }
+  }
+}
+layer {
+  name: "Relu: /local_relu_2/Relu_dm1"
+  type: "Relu"
+  bottom: "/local_relu_2/Relu_dm1:0"
+  top: "/local_relu_2/Relu_dm1:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/local_conv2_1_bn/WeightsSymmetricQuantizer_dm1:0"
+    "ConstInputs": "Variable.local_conv2_1_bn.layer.bias.uid10_dm1:0"
+    "RuntimeMemory": "3.13KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /local_conv2_1_bn/layer/Conv_dm0"
+  type: "Convolution"
+  bottom: "/Slice_4:0"
+  top: "/local_relu_2/Relu_dm0:0"
+    scale_param {
+    "InputShapes": "29x20x20, 29x1x3x3, 29"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/local_conv2_1_bn/WeightsSymmetricQuantizer_dm0_adapted:0"
+    "ConstInputs": "Variable.local_conv2_1_bn.layer.bias.uid10_dm0_adapted:0"
+    "RuntimeMemory": "3.13KB"
+    "ScheduleId": "212"
+
+  }
+  blobs {
+    shape {
+      dim: 29
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 29
+    }
+  }
+}
+layer {
+  name: "Relu: /local_relu_2/Relu_dm0"
+  type: "Relu"
+  bottom: "/local_relu_2/Relu_dm0:0"
+  top: "/local_relu_2/Relu_dm0:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/local_conv2_1_bn/WeightsSymmetricQuantizer_dm0_adapted:0"
+    "ConstInputs": "Variable.local_conv2_1_bn.layer.bias.uid10_dm0_adapted:0"
+    "RuntimeMemory": "3.13KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /local_conv3_1_bn/layer/Conv_dm3"
+  type: "Convolution"
+  bottom: "/Slice_3:0"
+  top: "/local_relu_4/Relu_dm3:0"
+    scale_param {
+    "InputShapes": "29x20x20, 29x1x3x3, 29"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/local_conv3_1_bn/WeightsSymmetricQuantizer_dm3:0"
+    "ConstInputs": "Variable.local_conv3_1_bn.layer.bias.uid9_dm3:0"
+    "RuntimeMemory": "3.13KB"
+    "ScheduleId": "209"
+
+  }
+  blobs {
+    shape {
+      dim: 29
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 29
+    }
+  }
+}
+layer {
+  name: "Relu: /local_relu_4/Relu_dm3"
+  type: "Relu"
+  bottom: "/local_relu_4/Relu_dm3:0"
+  top: "/local_relu_4/Relu_dm3:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/local_conv3_1_bn/WeightsSymmetricQuantizer_dm3:0"
+    "ConstInputs": "Variable.local_conv3_1_bn.layer.bias.uid9_dm3:0"
+    "RuntimeMemory": "3.13KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /local_conv3_1_bn/layer/Conv_dm2"
+  type: "Convolution"
+  bottom: "/Slice_3:0"
+  top: "/local_relu_4/Relu_dm2:0"
+    scale_param {
+    "InputShapes": "29x20x20, 29x1x3x3, 29"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/local_conv3_1_bn/WeightsSymmetricQuantizer_dm2:0"
+    "ConstInputs": "Variable.local_conv3_1_bn.layer.bias.uid9_dm2:0"
+    "RuntimeMemory": "3.13KB"
+    "ScheduleId": "207"
+
+  }
+  blobs {
+    shape {
+      dim: 29
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 29
+    }
+  }
+}
+layer {
+  name: "Relu: /local_relu_4/Relu_dm2"
+  type: "Relu"
+  bottom: "/local_relu_4/Relu_dm2:0"
+  top: "/local_relu_4/Relu_dm2:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/local_conv3_1_bn/WeightsSymmetricQuantizer_dm2:0"
+    "ConstInputs": "Variable.local_conv3_1_bn.layer.bias.uid9_dm2:0"
+    "RuntimeMemory": "3.13KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /local_conv3_1_bn/layer/Conv_dm1"
+  type: "Convolution"
+  bottom: "/Slice_3:0"
+  top: "/local_relu_4/Relu_dm1:0"
+    scale_param {
+    "InputShapes": "29x20x20, 29x1x3x3, 29"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/local_conv3_1_bn/WeightsSymmetricQuantizer_dm1:0"
+    "ConstInputs": "Variable.local_conv3_1_bn.layer.bias.uid9_dm1:0"
+    "RuntimeMemory": "3.13KB"
+    "ScheduleId": "205"
+
+  }
+  blobs {
+    shape {
+      dim: 29
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 29
+    }
+  }
+}
+layer {
+  name: "Relu: /local_relu_4/Relu_dm1"
+  type: "Relu"
+  bottom: "/local_relu_4/Relu_dm1:0"
+  top: "/local_relu_4/Relu_dm1:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/local_conv3_1_bn/WeightsSymmetricQuantizer_dm1:0"
+    "ConstInputs": "Variable.local_conv3_1_bn.layer.bias.uid9_dm1:0"
+    "RuntimeMemory": "3.13KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /local_conv3_1_bn/layer/Conv_dm0"
+  type: "Convolution"
+  bottom: "/Slice_3:0"
+  top: "/local_relu_4/Relu_dm0:0"
+    scale_param {
+    "InputShapes": "29x20x20, 29x1x3x3, 29"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/local_conv3_1_bn/WeightsSymmetricQuantizer_dm0_adapted:0"
+    "ConstInputs": "Variable.local_conv3_1_bn.layer.bias.uid9_dm0_adapted:0"
+    "RuntimeMemory": "3.13KB"
+    "ScheduleId": "203"
+
+  }
+  blobs {
+    shape {
+      dim: 29
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 29
+    }
+  }
+}
+layer {
+  name: "Relu: /local_relu_4/Relu_dm0"
+  type: "Relu"
+  bottom: "/local_relu_4/Relu_dm0:0"
+  top: "/local_relu_4/Relu_dm0:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/local_conv3_1_bn/WeightsSymmetricQuantizer_dm0_adapted:0"
+    "ConstInputs": "Variable.local_conv3_1_bn.layer.bias.uid9_dm0_adapted:0"
+    "RuntimeMemory": "3.13KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /local_conv1_1_bn/layer/Conv_dm3"
+  type: "Convolution"
+  bottom: "/Slice_2:0"
+  top: "/local_relu/Relu_dm3:0"
+    scale_param {
+    "InputShapes": "29x20x20, 29x1x3x3, 29"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/local_conv1_1_bn/WeightsSymmetricQuantizer_dm3:0"
+    "ConstInputs": "Variable.local_conv1_1_bn.layer.bias.uid8_dm3:0"
+    "RuntimeMemory": "3.13KB"
+    "ScheduleId": "200"
+
+  }
+  blobs {
+    shape {
+      dim: 29
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 29
+    }
+  }
+}
+layer {
+  name: "Relu: /local_relu/Relu_dm3"
+  type: "Relu"
+  bottom: "/local_relu/Relu_dm3:0"
+  top: "/local_relu/Relu_dm3:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/local_conv1_1_bn/WeightsSymmetricQuantizer_dm3:0"
+    "ConstInputs": "Variable.local_conv1_1_bn.layer.bias.uid8_dm3:0"
+    "RuntimeMemory": "3.13KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /local_conv1_1_bn/layer/Conv_dm2"
+  type: "Convolution"
+  bottom: "/Slice_2:0"
+  top: "/local_relu/Relu_dm2:0"
+    scale_param {
+    "InputShapes": "29x20x20, 29x1x3x3, 29"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/local_conv1_1_bn/WeightsSymmetricQuantizer_dm2:0"
+    "ConstInputs": "Variable.local_conv1_1_bn.layer.bias.uid8_dm2:0"
+    "RuntimeMemory": "3.13KB"
+    "ScheduleId": "198"
+
+  }
+  blobs {
+    shape {
+      dim: 29
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 29
+    }
+  }
+}
+layer {
+  name: "Relu: /local_relu/Relu_dm2"
+  type: "Relu"
+  bottom: "/local_relu/Relu_dm2:0"
+  top: "/local_relu/Relu_dm2:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/local_conv1_1_bn/WeightsSymmetricQuantizer_dm2:0"
+    "ConstInputs": "Variable.local_conv1_1_bn.layer.bias.uid8_dm2:0"
+    "RuntimeMemory": "3.13KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /local_conv1_1_bn/layer/Conv_dm1"
+  type: "Convolution"
+  bottom: "/Slice_2:0"
+  top: "/local_relu/Relu_dm1:0"
+    scale_param {
+    "InputShapes": "29x20x20, 29x1x3x3, 29"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/local_conv1_1_bn/WeightsSymmetricQuantizer_dm1:0"
+    "ConstInputs": "Variable.local_conv1_1_bn.layer.bias.uid8_dm1:0"
+    "RuntimeMemory": "3.13KB"
+    "ScheduleId": "196"
+
+  }
+  blobs {
+    shape {
+      dim: 29
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 29
+    }
+  }
+}
+layer {
+  name: "Relu: /local_relu/Relu_dm1"
+  type: "Relu"
+  bottom: "/local_relu/Relu_dm1:0"
+  top: "/local_relu/Relu_dm1:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/local_conv1_1_bn/WeightsSymmetricQuantizer_dm1:0"
+    "ConstInputs": "Variable.local_conv1_1_bn.layer.bias.uid8_dm1:0"
+    "RuntimeMemory": "3.13KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /local_conv1_1_bn/layer/Conv_dm0"
+  type: "Convolution"
+  bottom: "/Slice_2:0"
+  top: "/local_relu/Relu_dm0:0"
+    scale_param {
+    "InputShapes": "29x20x20, 29x1x3x3, 29"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/local_conv1_1_bn/WeightsSymmetricQuantizer_dm0_adapted:0"
+    "ConstInputs": "Variable.local_conv1_1_bn.layer.bias.uid8_dm0_adapted:0"
+    "RuntimeMemory": "3.13KB"
+    "ScheduleId": "194"
+
+  }
+  blobs {
+    shape {
+      dim: 29
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 29
+    }
+  }
+}
+layer {
+  name: "Relu: /local_relu/Relu_dm0"
+  type: "Relu"
+  bottom: "/local_relu/Relu_dm0:0"
+  top: "/local_relu/Relu_dm0:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/local_conv1_1_bn/WeightsSymmetricQuantizer_dm0_adapted:0"
+    "ConstInputs": "Variable.local_conv1_1_bn.layer.bias.uid8_dm0_adapted:0"
+    "RuntimeMemory": "3.13KB"
+    
+  }
+
+}
+layer {
+  name: "Concat: /Concat"
+  type: "Concat"
+  bottom: "/stage2_0_branch1_4/Relu:0"
+  bottom: "/stage2_0_branch2_7/Relu:0"
+  top: "/Concat:0"
+    scale_param {
+    "InputShapes": "58x20x20, 58x20x20"
+    "OutputShape": "116x20x20"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "50.00KB"
+    "ScheduleId": "237"
+
+  }
+
+}
+layer {
+  name: "Reshape: /local_conv4_1_bn/layer/Conv_dm3_ex"
+  type: "Reshape"
+  bottom: "/local_relu_6/Relu_dm3:0"
+  top: "/local_conv4_1_bn/layer/Conv_dm3_ex:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x1x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "4.00KB"
+    "ScheduleId": "228"
+
+  }
+
+}
+layer {
+  name: "Reshape: /local_conv4_1_bn/layer/Conv_dm2_ex"
+  type: "Reshape"
+  bottom: "/local_relu_6/Relu_dm2:0"
+  top: "/local_conv4_1_bn/layer/Conv_dm2_ex:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x1x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "4.00KB"
+    "ScheduleId": "226"
+
+  }
+
+}
+layer {
+  name: "Reshape: /local_conv4_1_bn/layer/Conv_dm1_ex"
+  type: "Reshape"
+  bottom: "/local_relu_6/Relu_dm1:0"
+  top: "/local_conv4_1_bn/layer/Conv_dm1_ex:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x1x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "4.00KB"
+    "ScheduleId": "224"
+
+  }
+
+}
+layer {
+  name: "Reshape: /local_conv4_1_bn/layer/Conv_dm0_ex"
+  type: "Reshape"
+  bottom: "/local_relu_6/Relu_dm0:0"
+  top: "/local_conv4_1_bn/layer/Conv_dm0_ex:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x1x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "4.00KB"
+    "ScheduleId": "222"
+
+  }
+
+}
+layer {
+  name: "Reshape: /local_conv2_1_bn/layer/Conv_dm3_ex"
+  type: "Reshape"
+  bottom: "/local_relu_2/Relu_dm3:0"
+  top: "/local_conv2_1_bn/layer/Conv_dm3_ex:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x1x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "4.00KB"
+    "ScheduleId": "219"
+
+  }
+
+}
+layer {
+  name: "Reshape: /local_conv2_1_bn/layer/Conv_dm2_ex"
+  type: "Reshape"
+  bottom: "/local_relu_2/Relu_dm2:0"
+  top: "/local_conv2_1_bn/layer/Conv_dm2_ex:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x1x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "4.00KB"
+    "ScheduleId": "217"
+
+  }
+
+}
+layer {
+  name: "Reshape: /local_conv2_1_bn/layer/Conv_dm1_ex"
+  type: "Reshape"
+  bottom: "/local_relu_2/Relu_dm1:0"
+  top: "/local_conv2_1_bn/layer/Conv_dm1_ex:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x1x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "4.00KB"
+    "ScheduleId": "215"
+
+  }
+
+}
+layer {
+  name: "Reshape: /local_conv2_1_bn/layer/Conv_dm0_ex"
+  type: "Reshape"
+  bottom: "/local_relu_2/Relu_dm0:0"
+  top: "/local_conv2_1_bn/layer/Conv_dm0_ex:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x1x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "4.00KB"
+    "ScheduleId": "213"
+
+  }
+
+}
+layer {
+  name: "Reshape: /local_conv3_1_bn/layer/Conv_dm3_ex"
+  type: "Reshape"
+  bottom: "/local_relu_4/Relu_dm3:0"
+  top: "/local_conv3_1_bn/layer/Conv_dm3_ex:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x1x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "4.00KB"
+    "ScheduleId": "210"
+
+  }
+
+}
+layer {
+  name: "Reshape: /local_conv3_1_bn/layer/Conv_dm2_ex"
+  type: "Reshape"
+  bottom: "/local_relu_4/Relu_dm2:0"
+  top: "/local_conv3_1_bn/layer/Conv_dm2_ex:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x1x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "4.00KB"
+    "ScheduleId": "208"
+
+  }
+
+}
+layer {
+  name: "Reshape: /local_conv3_1_bn/layer/Conv_dm1_ex"
+  type: "Reshape"
+  bottom: "/local_relu_4/Relu_dm1:0"
+  top: "/local_conv3_1_bn/layer/Conv_dm1_ex:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x1x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "4.00KB"
+    "ScheduleId": "206"
+
+  }
+
+}
+layer {
+  name: "Reshape: /local_conv3_1_bn/layer/Conv_dm0_ex"
+  type: "Reshape"
+  bottom: "/local_relu_4/Relu_dm0:0"
+  top: "/local_conv3_1_bn/layer/Conv_dm0_ex:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x1x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "4.00KB"
+    "ScheduleId": "204"
+
+  }
+
+}
+layer {
+  name: "Reshape: /local_conv1_1_bn/layer/Conv_dm3_ex"
+  type: "Reshape"
+  bottom: "/local_relu/Relu_dm3:0"
+  top: "/local_conv1_1_bn/layer/Conv_dm3_ex:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x1x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "4.00KB"
+    "ScheduleId": "201"
+
+  }
+
+}
+layer {
+  name: "Reshape: /local_conv1_1_bn/layer/Conv_dm2_ex"
+  type: "Reshape"
+  bottom: "/local_relu/Relu_dm2:0"
+  top: "/local_conv1_1_bn/layer/Conv_dm2_ex:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x1x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "4.00KB"
+    "ScheduleId": "199"
+
+  }
+
+}
+layer {
+  name: "Reshape: /local_conv1_1_bn/layer/Conv_dm1_ex"
+  type: "Reshape"
+  bottom: "/local_relu/Relu_dm1:0"
+  top: "/local_conv1_1_bn/layer/Conv_dm1_ex:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x1x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "4.00KB"
+    "ScheduleId": "197"
+
+  }
+
+}
+layer {
+  name: "Reshape: /local_conv1_1_bn/layer/Conv_dm0_ex"
+  type: "Reshape"
+  bottom: "/local_relu/Relu_dm0:0"
+  top: "/local_conv1_1_bn/layer/Conv_dm0_ex:0"
+    scale_param {
+    "InputShapes": "29x10x10"
+    "OutputShape": "29x1x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "4.00KB"
+    "ScheduleId": "195"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-106-/Concat"
+  type: "Transform"
+  bottom: "/Concat:0"
+  top: "transform-106-/Concat:0"
+    scale_param {
+    "InputShapes": "116x20x20"
+    "OutputShape": "116x20x20"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "238"
+
+  }
+
+}
+layer {
+  name: "Concat: /local_conv4_1_bn/layer/Conv_dmc"
+  type: "Concat"
+  bottom: "/local_conv4_1_bn/layer/Conv_dm0_ex:0"
+  bottom: "/local_conv4_1_bn/layer/Conv_dm1_ex:0"
+  bottom: "/local_conv4_1_bn/layer/Conv_dm2_ex:0"
+  bottom: "/local_conv4_1_bn/layer/Conv_dm3_ex:0"
+  top: "/local_conv4_1_bn/layer/Conv_dmc:0"
+    scale_param {
+    "InputShapes": "29x1x10x10, 29x1x10x10, 29x1x10x10, 29x1x10x10"
+    "OutputShape": "29x4x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "232"
+
+  }
+
+}
+layer {
+  name: "Concat: /local_conv2_1_bn/layer/Conv_dmc"
+  type: "Concat"
+  bottom: "/local_conv2_1_bn/layer/Conv_dm0_ex:0"
+  bottom: "/local_conv2_1_bn/layer/Conv_dm1_ex:0"
+  bottom: "/local_conv2_1_bn/layer/Conv_dm2_ex:0"
+  bottom: "/local_conv2_1_bn/layer/Conv_dm3_ex:0"
+  top: "/local_conv2_1_bn/layer/Conv_dmc:0"
+    scale_param {
+    "InputShapes": "29x1x10x10, 29x1x10x10, 29x1x10x10, 29x1x10x10"
+    "OutputShape": "29x4x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "230"
+
+  }
+
+}
+layer {
+  name: "Concat: /local_conv3_1_bn/layer/Conv_dmc"
+  type: "Concat"
+  bottom: "/local_conv3_1_bn/layer/Conv_dm0_ex:0"
+  bottom: "/local_conv3_1_bn/layer/Conv_dm1_ex:0"
+  bottom: "/local_conv3_1_bn/layer/Conv_dm2_ex:0"
+  bottom: "/local_conv3_1_bn/layer/Conv_dm3_ex:0"
+  top: "/local_conv3_1_bn/layer/Conv_dmc:0"
+    scale_param {
+    "InputShapes": "29x1x10x10, 29x1x10x10, 29x1x10x10, 29x1x10x10"
+    "OutputShape": "29x4x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "231"
+
+  }
+
+}
+layer {
+  name: "Concat: /local_conv1_1_bn/layer/Conv_dmc"
+  type: "Concat"
+  bottom: "/local_conv1_1_bn/layer/Conv_dm0_ex:0"
+  bottom: "/local_conv1_1_bn/layer/Conv_dm1_ex:0"
+  bottom: "/local_conv1_1_bn/layer/Conv_dm2_ex:0"
+  bottom: "/local_conv1_1_bn/layer/Conv_dm3_ex:0"
+  top: "/local_conv1_1_bn/layer/Conv_dmc:0"
+    scale_param {
+    "InputShapes": "29x1x10x10, 29x1x10x10, 29x1x10x10, 29x1x10x10"
+    "OutputShape": "29x4x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "229"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape"
+  type: "Reshape"
+  bottom: "transform-106-/Concat:0"
+  top: "/Reshape:0"
+    scale_param {
+    "InputShapes": "116x20x20"
+    "OutputShape": "2x58x20x20"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "239"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-81-/local_conv4_1_bn/layer/Conv_dmc"
+  type: "Transform"
+  bottom: "/local_conv4_1_bn/layer/Conv_dmc:0"
+  top: "transform-81-/local_conv4_1_bn/layer/Conv_dmc:0"
+    scale_param {
+    "InputShapes": "29x4x10x10"
+    "OutputShape": "29x4x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "256"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-83-/local_conv2_1_bn/layer/Conv_dmc"
+  type: "Transform"
+  bottom: "/local_conv2_1_bn/layer/Conv_dmc:0"
+  top: "transform-83-/local_conv2_1_bn/layer/Conv_dmc:0"
+    scale_param {
+    "InputShapes": "29x4x10x10"
+    "OutputShape": "29x4x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "265"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-82-/local_conv3_1_bn/layer/Conv_dmc"
+  type: "Transform"
+  bottom: "/local_conv3_1_bn/layer/Conv_dmc:0"
+  top: "transform-82-/local_conv3_1_bn/layer/Conv_dmc:0"
+    scale_param {
+    "InputShapes": "29x4x10x10"
+    "OutputShape": "29x4x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "260"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-84-/local_conv1_1_bn/layer/Conv_dmc"
+  type: "Transform"
+  bottom: "/local_conv1_1_bn/layer/Conv_dmc:0"
+  top: "transform-84-/local_conv1_1_bn/layer/Conv_dmc:0"
+    scale_param {
+    "InputShapes": "29x4x10x10"
+    "OutputShape": "29x4x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "269"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-105-/Reshape"
+  type: "Transform"
+  bottom: "/Reshape:0"
+  top: "transform-105-/Reshape:0"
+    scale_param {
+    "InputShapes": "2x58x20x20"
+    "OutputShape": "2x58x20x20"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "240"
+
+  }
+
+}
+layer {
+  name: "Reshape: /local_conv4_1_bn/layer/Conv_dmr"
+  type: "Reshape"
+  bottom: "transform-81-/local_conv4_1_bn/layer/Conv_dmc:0"
+  top: "/local_conv4_1_bn/layer/Conv_dmr:0"
+    scale_param {
+    "InputShapes": "29x4x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "37.00KB"
+    "ScheduleId": "257"
+
+  }
+
+}
+layer {
+  name: "Reshape: /local_conv2_1_bn/layer/Conv_dmr"
+  type: "Reshape"
+  bottom: "transform-83-/local_conv2_1_bn/layer/Conv_dmc:0"
+  top: "/local_conv2_1_bn/layer/Conv_dmr:0"
+    scale_param {
+    "InputShapes": "29x4x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "37.00KB"
+    "ScheduleId": "266"
+
+  }
+
+}
+layer {
+  name: "Reshape: /local_conv3_1_bn/layer/Conv_dmr"
+  type: "Reshape"
+  bottom: "transform-82-/local_conv3_1_bn/layer/Conv_dmc:0"
+  top: "/local_conv3_1_bn/layer/Conv_dmr:0"
+    scale_param {
+    "InputShapes": "29x4x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "37.00KB"
+    "ScheduleId": "261"
+
+  }
+
+}
+layer {
+  name: "Reshape: /local_conv1_1_bn/layer/Conv_dmr"
+  type: "Reshape"
+  bottom: "transform-84-/local_conv1_1_bn/layer/Conv_dmc:0"
+  top: "/local_conv1_1_bn/layer/Conv_dmr:0"
+    scale_param {
+    "InputShapes": "29x4x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "37.00KB"
+    "ScheduleId": "270"
+
+  }
+
+}
+layer {
+  name: "Transpose: /Transpose"
+  type: "Transpose"
+  bottom: "transform-105-/Reshape:0"
+  top: "/Transpose:0"
+    scale_param {
+    "InputShapes": "2x58x20x20"
+    "OutputShape": "58x2x20x20"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "241"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-73-/local_conv4_1_bn/layer/Conv_dmr"
+  type: "Transform"
+  bottom: "/local_conv4_1_bn/layer/Conv_dmr:0"
+  top: "transform-73-/local_conv4_1_bn/layer/Conv_dmr:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "258"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-75-/local_conv2_1_bn/layer/Conv_dmr"
+  type: "Transform"
+  bottom: "/local_conv2_1_bn/layer/Conv_dmr:0"
+  top: "transform-75-/local_conv2_1_bn/layer/Conv_dmr:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "267"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-74-/local_conv3_1_bn/layer/Conv_dmr"
+  type: "Transform"
+  bottom: "/local_conv3_1_bn/layer/Conv_dmr:0"
+  top: "transform-74-/local_conv3_1_bn/layer/Conv_dmr:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "262"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-76-/local_conv1_1_bn/layer/Conv_dmr"
+  type: "Transform"
+  bottom: "/local_conv1_1_bn/layer/Conv_dmr:0"
+  top: "transform-76-/local_conv1_1_bn/layer/Conv_dmr:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "271"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-104-/Transpose"
+  type: "Transform"
+  bottom: "/Transpose:0"
+  top: "transform-104-/Transpose:0"
+    scale_param {
+    "InputShapes": "58x2x20x20"
+    "OutputShape": "58x2x20x20"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "242"
+
+  }
+
+}
+layer {
+  name: "Conv2D: /local_conv4_2_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "transform-73-/local_conv4_1_bn/layer/Conv_dmr:0"
+  top: "/local_relu_7/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x1x3x3, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/local_conv4_2_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.local_conv4_2_bn.layer.bias.uid15:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "259"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Relu: /local_relu_7/Relu"
+  type: "Relu"
+  bottom: "/local_relu_7/Relu:0"
+  top: "/local_relu_7/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/local_conv4_2_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.local_conv4_2_bn.layer.bias.uid15:0"
+    "RuntimeMemory": "12.50KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /local_conv2_2_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "transform-75-/local_conv2_1_bn/layer/Conv_dmr:0"
+  top: "/local_relu_3/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x1x3x3, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/local_conv2_2_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.local_conv2_2_bn.layer.bias.uid14:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "268"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Relu: /local_relu_3/Relu"
+  type: "Relu"
+  bottom: "/local_relu_3/Relu:0"
+  top: "/local_relu_3/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/local_conv2_2_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.local_conv2_2_bn.layer.bias.uid14:0"
+    "RuntimeMemory": "12.50KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /local_conv3_2_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "transform-74-/local_conv3_1_bn/layer/Conv_dmr:0"
+  top: "/local_relu_5/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x1x3x3, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/local_conv3_2_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.local_conv3_2_bn.layer.bias.uid13:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "263"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Relu: /local_relu_5/Relu"
+  type: "Relu"
+  bottom: "/local_relu_5/Relu:0"
+  top: "/local_relu_5/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/local_conv3_2_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.local_conv3_2_bn.layer.bias.uid13:0"
+    "RuntimeMemory": "12.50KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /local_conv1_2_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "transform-76-/local_conv1_1_bn/layer/Conv_dmr:0"
+  top: "/local_relu_1/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x1x3x3, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/local_conv1_2_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.local_conv1_2_bn.layer.bias.uid12:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "272"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Relu: /local_relu_1/Relu"
+  type: "Relu"
+  bottom: "/local_relu_1/Relu:0"
+  top: "/local_relu_1/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/local_conv1_2_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.local_conv1_2_bn.layer.bias.uid12:0"
+    "RuntimeMemory": "12.50KB"
+    
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_1"
+  type: "Reshape"
+  bottom: "transform-104-/Transpose:0"
+  top: "/Reshape_1:0"
+    scale_param {
+    "InputShapes": "58x2x20x20"
+    "OutputShape": "116x20x20"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "243"
+
+  }
+
+}
+layer {
+  name: "Concat: /Concat_2"
+  type: "Concat"
+  bottom: "/local_relu_5/Relu:0"
+  bottom: "/local_relu_7/Relu:0"
+  top: "/Concat_2:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x10x10"
+    "OutputShape": "116x20x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "264"
+
+  }
+
+}
+layer {
+  name: "Concat: /Concat_1"
+  type: "Concat"
+  bottom: "/local_relu_1/Relu:0"
+  bottom: "/local_relu_3/Relu:0"
+  top: "/Concat_1:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x10x10"
+    "OutputShape": "116x20x10"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "273"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_6"
+  type: "StrideSlice"
+  bottom: "/Reshape_1:0"
+  top: "/Slice_6:0"
+    scale_param {
+    "InputShapes": "116x20x20"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "244"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_7"
+  type: "StrideSlice"
+  bottom: "/Reshape_1:0"
+  top: "/Slice_7:0"
+    scale_param {
+    "InputShapes": "116x20x20"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "245"
+
+  }
+
+}
+layer {
+  name: "Concat: /Concat_3"
+  type: "Concat"
+  bottom: "/Concat_1:0"
+  bottom: "/Concat_2:0"
+  top: "/Concat_3:0"
+    scale_param {
+    "InputShapes": "116x20x10, 116x20x10"
+    "OutputShape": "116x20x20"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "50.00KB"
+    "ScheduleId": "274"
+
+  }
+
+}
+layer {
+  name: "Cast: Cast_to_/Concat_4_0"
+  type: "Cast"
+  bottom: "/Slice_6:0"
+  top: "Cast_to_/Concat_4_0:0"
+    scale_param {
+    "InputShapes": "58x20x20"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "246"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-103-/Slice_7"
+  type: "Transform"
+  bottom: "/Slice_7:0"
+  top: "transform-103-/Slice_7:0"
+    scale_param {
+    "InputShapes": "58x20x20"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "248"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-72-/Concat_3"
+  type: "Transform"
+  bottom: "/Concat_3:0"
+  top: "transform-72-/Concat_3:0"
+    scale_param {
+    "InputShapes": "116x20x20"
+    "OutputShape": "116x20x20"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "50.00KB"
+    "ScheduleId": "275"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-101-Cast_to_/Concat_4_0"
+  type: "Transform"
+  bottom: "Cast_to_/Concat_4_0:0"
+  top: "transform-101-Cast_to_/Concat_4_0:0"
+    scale_param {
+    "InputShapes": "58x20x20"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "247"
+
+  }
+
+}
+layer {
+  name: "Conv2D: /stage2_1_branch2_0_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "transform-103-/Slice_7:0"
+  top: "/stage2_1_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "58x20x20, 58x58x1x1, 58"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage2_1_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage2_1_branch2_0_bn.layer.bias.uid16:0"
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "249"
+
+  }
+  blobs {
+    shape {
+      dim: 58
+      dim: 58
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 58
+    }
+  }
+}
+layer {
+  name: "Relu: /stage2_1_branch2_2/Relu"
+  type: "Relu"
+  bottom: "/stage2_1_branch2_2/Relu:0"
+  top: "/stage2_1_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "58x20x20"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage2_1_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage2_1_branch2_0_bn.layer.bias.uid16:0"
+    "RuntimeMemory": "25.00KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /stage2_1_branch2_3_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage2_1_branch2_2/Relu:0"
+  top: "/stage2_1_branch2_3_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "58x20x20, 58x1x3x3, 58"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [-4.0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage2_1_branch2_3_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage2_1_branch2_3_bn.layer.bias.uid17:0"
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "250"
+
+  }
+  blobs {
+    shape {
+      dim: 58
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 58
+    }
+  }
+}
+layer {
+  name: "Conv2D: /stage2_1_branch2_5_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage2_1_branch2_3_bn/layer/Conv:0"
+  top: "/stage2_1_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "58x20x20, 58x58x1x1, 58"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage2_1_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage2_1_branch2_5_bn.layer.bias.uid18:0"
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "251"
+
+  }
+  blobs {
+    shape {
+      dim: 58
+      dim: 58
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 58
+    }
+  }
+}
+layer {
+  name: "Relu: /stage2_1_branch2_7/Relu"
+  type: "Relu"
+  bottom: "/stage2_1_branch2_7/Relu:0"
+  top: "/stage2_1_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "58x20x20"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage2_1_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage2_1_branch2_5_bn.layer.bias.uid18:0"
+    "RuntimeMemory": "25.00KB"
+    
+  }
+
+}
+layer {
+  name: "Transform: transform-102-(F)/stage2_1_branch2_5_bn/layer/Conv"
+  type: "Transform"
+  bottom: "/stage2_1_branch2_7/Relu:0"
+  top: "transform-102-(F)/stage2_1_branch2_5_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "58x20x20"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "252"
+
+  }
+
+}
+layer {
+  name: "Concat: /Concat_4"
+  type: "Concat"
+  bottom: "transform-101-Cast_to_/Concat_4_0:0"
+  bottom: "transform-102-(F)/stage2_1_branch2_5_bn/layer/Conv:0"
+  top: "/Concat_4:0"
+    scale_param {
+    "InputShapes": "58x20x20, 58x20x20"
+    "OutputShape": "116x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "50.00KB"
+    "ScheduleId": "253"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-100-/Concat_4"
+  type: "Transform"
+  bottom: "/Concat_4:0"
+  top: "transform-100-/Concat_4:0"
+    scale_param {
+    "InputShapes": "116x20x20"
+    "OutputShape": "116x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "254"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_2"
+  type: "Reshape"
+  bottom: "transform-100-/Concat_4:0"
+  top: "/Reshape_2:0"
+    scale_param {
+    "InputShapes": "116x20x20"
+    "OutputShape": "2x58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "255"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-99-/Reshape_2"
+  type: "Transform"
+  bottom: "/Reshape_2:0"
+  top: "transform-99-/Reshape_2:0"
+    scale_param {
+    "InputShapes": "2x58x20x20"
+    "OutputShape": "2x58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "276"
+
+  }
+
+}
+layer {
+  name: "Transpose: /Transpose_1"
+  type: "Transpose"
+  bottom: "transform-99-/Reshape_2:0"
+  top: "/Transpose_1:0"
+    scale_param {
+    "InputShapes": "2x58x20x20"
+    "OutputShape": "58x2x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "277"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-98-/Transpose_1"
+  type: "Transform"
+  bottom: "/Transpose_1:0"
+  top: "transform-98-/Transpose_1:0"
+    scale_param {
+    "InputShapes": "58x2x20x20"
+    "OutputShape": "58x2x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "278"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_3"
+  type: "Reshape"
+  bottom: "transform-98-/Transpose_1:0"
+  top: "/Reshape_3:0"
+    scale_param {
+    "InputShapes": "58x2x20x20"
+    "OutputShape": "116x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "279"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_8"
+  type: "StrideSlice"
+  bottom: "/Reshape_3:0"
+  top: "/Slice_8:0"
+    scale_param {
+    "InputShapes": "116x20x20"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "280"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_9"
+  type: "StrideSlice"
+  bottom: "/Reshape_3:0"
+  top: "/Slice_9:0"
+    scale_param {
+    "InputShapes": "116x20x20"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "281"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-95-/Slice_8"
+  type: "Transform"
+  bottom: "/Slice_8:0"
+  top: "transform-95-/Slice_8:0"
+    scale_param {
+    "InputShapes": "58x20x20"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "282"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-97-/Slice_9"
+  type: "Transform"
+  bottom: "/Slice_9:0"
+  top: "transform-97-/Slice_9:0"
+    scale_param {
+    "InputShapes": "58x20x20"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "283"
+
+  }
+
+}
+layer {
+  name: "Conv2D: /stage2_2_branch2_0_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "transform-97-/Slice_9:0"
+  top: "/stage2_2_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "58x20x20, 58x58x1x1, 58"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage2_2_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage2_2_branch2_0_bn.layer.bias.uid19:0"
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "284"
+
+  }
+  blobs {
+    shape {
+      dim: 58
+      dim: 58
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 58
+    }
+  }
+}
+layer {
+  name: "Relu: /stage2_2_branch2_2/Relu"
+  type: "Relu"
+  bottom: "/stage2_2_branch2_2/Relu:0"
+  top: "/stage2_2_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "58x20x20"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage2_2_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage2_2_branch2_0_bn.layer.bias.uid19:0"
+    "RuntimeMemory": "25.00KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /stage2_2_branch2_3_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage2_2_branch2_2/Relu:0"
+  top: "/stage2_2_branch2_3_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "58x20x20, 58x1x3x3, 58"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [-4.0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage2_2_branch2_3_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage2_2_branch2_3_bn.layer.bias.uid20:0"
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "285"
+
+  }
+  blobs {
+    shape {
+      dim: 58
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 58
+    }
+  }
+}
+layer {
+  name: "Conv2D: /stage2_2_branch2_5_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage2_2_branch2_3_bn/layer/Conv:0"
+  top: "/stage2_2_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "58x20x20, 58x58x1x1, 58"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage2_2_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage2_2_branch2_5_bn.layer.bias.uid21:0"
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "286"
+
+  }
+  blobs {
+    shape {
+      dim: 58
+      dim: 58
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 58
+    }
+  }
+}
+layer {
+  name: "Relu: /stage2_2_branch2_7/Relu"
+  type: "Relu"
+  bottom: "/stage2_2_branch2_7/Relu:0"
+  top: "/stage2_2_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "58x20x20"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage2_2_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage2_2_branch2_5_bn.layer.bias.uid21:0"
+    "RuntimeMemory": "25.00KB"
+    
+  }
+
+}
+layer {
+  name: "Transform: transform-96-(F)/stage2_2_branch2_5_bn/layer/Conv"
+  type: "Transform"
+  bottom: "/stage2_2_branch2_7/Relu:0"
+  top: "transform-96-(F)/stage2_2_branch2_5_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "58x20x20"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "287"
+
+  }
+
+}
+layer {
+  name: "Concat: /Concat_5"
+  type: "Concat"
+  bottom: "transform-95-/Slice_8:0"
+  bottom: "transform-96-(F)/stage2_2_branch2_5_bn/layer/Conv:0"
+  top: "/Concat_5:0"
+    scale_param {
+    "InputShapes": "58x20x20, 58x20x20"
+    "OutputShape": "116x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "50.00KB"
+    "ScheduleId": "288"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-94-/Concat_5"
+  type: "Transform"
+  bottom: "/Concat_5:0"
+  top: "transform-94-/Concat_5:0"
+    scale_param {
+    "InputShapes": "116x20x20"
+    "OutputShape": "116x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "289"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_4"
+  type: "Reshape"
+  bottom: "transform-94-/Concat_5:0"
+  top: "/Reshape_4:0"
+    scale_param {
+    "InputShapes": "116x20x20"
+    "OutputShape": "2x58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "290"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-93-/Reshape_4"
+  type: "Transform"
+  bottom: "/Reshape_4:0"
+  top: "transform-93-/Reshape_4:0"
+    scale_param {
+    "InputShapes": "2x58x20x20"
+    "OutputShape": "2x58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "291"
+
+  }
+
+}
+layer {
+  name: "Transpose: /Transpose_2"
+  type: "Transpose"
+  bottom: "transform-93-/Reshape_4:0"
+  top: "/Transpose_2:0"
+    scale_param {
+    "InputShapes": "2x58x20x20"
+    "OutputShape": "58x2x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "292"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-92-/Transpose_2"
+  type: "Transform"
+  bottom: "/Transpose_2:0"
+  top: "transform-92-/Transpose_2:0"
+    scale_param {
+    "InputShapes": "58x2x20x20"
+    "OutputShape": "58x2x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "293"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_5"
+  type: "Reshape"
+  bottom: "transform-92-/Transpose_2:0"
+  top: "/Reshape_5:0"
+    scale_param {
+    "InputShapes": "58x2x20x20"
+    "OutputShape": "116x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "294"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_10"
+  type: "StrideSlice"
+  bottom: "/Reshape_5:0"
+  top: "/Slice_10:0"
+    scale_param {
+    "InputShapes": "116x20x20"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "295"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_11"
+  type: "StrideSlice"
+  bottom: "/Reshape_5:0"
+  top: "/Slice_11:0"
+    scale_param {
+    "InputShapes": "116x20x20"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "296"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-89-/Slice_10"
+  type: "Transform"
+  bottom: "/Slice_10:0"
+  top: "transform-89-/Slice_10:0"
+    scale_param {
+    "InputShapes": "58x20x20"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "297"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-91-/Slice_11"
+  type: "Transform"
+  bottom: "/Slice_11:0"
+  top: "transform-91-/Slice_11:0"
+    scale_param {
+    "InputShapes": "58x20x20"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "298"
+
+  }
+
+}
+layer {
+  name: "Conv2D: /stage2_3_branch2_0_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "transform-91-/Slice_11:0"
+  top: "/stage2_3_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "58x20x20, 58x58x1x1, 58"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage2_3_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage2_3_branch2_0_bn.layer.bias.uid22:0"
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "299"
+
+  }
+  blobs {
+    shape {
+      dim: 58
+      dim: 58
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 58
+    }
+  }
+}
+layer {
+  name: "Relu: /stage2_3_branch2_2/Relu"
+  type: "Relu"
+  bottom: "/stage2_3_branch2_2/Relu:0"
+  top: "/stage2_3_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "58x20x20"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage2_3_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage2_3_branch2_0_bn.layer.bias.uid22:0"
+    "RuntimeMemory": "25.00KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /stage2_3_branch2_3_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage2_3_branch2_2/Relu:0"
+  top: "/stage2_3_branch2_3_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "58x20x20, 58x1x3x3, 58"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [-4.0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage2_3_branch2_3_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage2_3_branch2_3_bn.layer.bias.uid23:0"
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "300"
+
+  }
+  blobs {
+    shape {
+      dim: 58
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 58
+    }
+  }
+}
+layer {
+  name: "Conv2D: /stage2_3_branch2_5_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage2_3_branch2_3_bn/layer/Conv:0"
+  top: "/stage2_3_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "58x20x20, 58x58x1x1, 58"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage2_3_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage2_3_branch2_5_bn.layer.bias.uid24:0"
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "301"
+
+  }
+  blobs {
+    shape {
+      dim: 58
+      dim: 58
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 58
+    }
+  }
+}
+layer {
+  name: "Relu: /stage2_3_branch2_7/Relu"
+  type: "Relu"
+  bottom: "/stage2_3_branch2_7/Relu:0"
+  top: "/stage2_3_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "58x20x20"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage2_3_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage2_3_branch2_5_bn.layer.bias.uid24:0"
+    "RuntimeMemory": "25.00KB"
+    
+  }
+
+}
+layer {
+  name: "Transform: transform-90-(F)/stage2_3_branch2_5_bn/layer/Conv"
+  type: "Transform"
+  bottom: "/stage2_3_branch2_7/Relu:0"
+  top: "transform-90-(F)/stage2_3_branch2_5_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "58x20x20"
+    "OutputShape": "58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "302"
+
+  }
+
+}
+layer {
+  name: "Concat: /Concat_6"
+  type: "Concat"
+  bottom: "transform-89-/Slice_10:0"
+  bottom: "transform-90-(F)/stage2_3_branch2_5_bn/layer/Conv:0"
+  top: "/Concat_6:0"
+    scale_param {
+    "InputShapes": "58x20x20, 58x20x20"
+    "OutputShape": "116x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "50.00KB"
+    "ScheduleId": "303"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-88-/Concat_6"
+  type: "Transform"
+  bottom: "/Concat_6:0"
+  top: "transform-88-/Concat_6:0"
+    scale_param {
+    "InputShapes": "116x20x20"
+    "OutputShape": "116x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "304"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_6"
+  type: "Reshape"
+  bottom: "transform-88-/Concat_6:0"
+  top: "/Reshape_6:0"
+    scale_param {
+    "InputShapes": "116x20x20"
+    "OutputShape": "2x58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "305"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-87-/Reshape_6"
+  type: "Transform"
+  bottom: "/Reshape_6:0"
+  top: "transform-87-/Reshape_6:0"
+    scale_param {
+    "InputShapes": "2x58x20x20"
+    "OutputShape": "2x58x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "306"
+
+  }
+
+}
+layer {
+  name: "Transpose: /Transpose_3"
+  type: "Transpose"
+  bottom: "transform-87-/Reshape_6:0"
+  top: "/Transpose_3:0"
+    scale_param {
+    "InputShapes": "2x58x20x20"
+    "OutputShape": "58x2x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "307"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-86-/Transpose_3"
+  type: "Transform"
+  bottom: "/Transpose_3:0"
+  top: "transform-86-/Transpose_3:0"
+    scale_param {
+    "InputShapes": "58x2x20x20"
+    "OutputShape": "58x2x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "308"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_7"
+  type: "Reshape"
+  bottom: "transform-86-/Transpose_3:0"
+  top: "/Reshape_7:0"
+    scale_param {
+    "InputShapes": "58x2x20x20"
+    "OutputShape": "116x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "309"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-77-/Reshape_7"
+  type: "Transform"
+  bottom: "/Reshape_7:0"
+  top: "transform-77-/Reshape_7:0"
+    scale_param {
+    "InputShapes": "116x20x20"
+    "OutputShape": "116x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "50.00KB"
+    "ScheduleId": "310"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-80-/Reshape_7"
+  type: "Transform"
+  bottom: "/Reshape_7:0"
+  top: "transform-80-/Reshape_7:0"
+    scale_param {
+    "InputShapes": "116x20x20"
+    "OutputShape": "116x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "50.00KB"
+    "ScheduleId": "311"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-85-/Reshape_7"
+  type: "Transform"
+  bottom: "/Reshape_7:0"
+  top: "transform-85-/Reshape_7:0"
+    scale_param {
+    "InputShapes": "116x20x20"
+    "OutputShape": "116x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "50.00KB"
+    "ScheduleId": "318"
+
+  }
+
+}
+layer {
+  name: "Conv2D: /modulator_spatial_att_gate_s_gate_s_conv_reduce0_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "transform-80-/Reshape_7:0"
+  top: "/modulator_spatial_att_gate_s_gate_s_relu_reduce0/Relu:0"
+    scale_param {
+    "InputShapes": "116x20x20, 7x116x1x1, 7"
+    "OutputShape": "7x20x20"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/modulator_spatial_att_gate_s_gate_s_conv_reduce0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.modulator_spatial_att_gate_s_gate_s_conv_reduce0_bn.layer.bias.uid25:0"
+    "RuntimeMemory": "4.38KB"
+    "ScheduleId": "312"
+
+  }
+  blobs {
+    shape {
+      dim: 7
+      dim: 116
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 7
+    }
+  }
+}
+layer {
+  name: "Relu: /modulator_spatial_att_gate_s_gate_s_relu_reduce0/Relu"
+  type: "Relu"
+  bottom: "/modulator_spatial_att_gate_s_gate_s_relu_reduce0/Relu:0"
+  top: "/modulator_spatial_att_gate_s_gate_s_relu_reduce0/Relu:0"
+    scale_param {
+    "InputShapes": "7x20x20"
+    "OutputShape": "7x20x20"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/modulator_spatial_att_gate_s_gate_s_conv_reduce0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.modulator_spatial_att_gate_s_gate_s_conv_reduce0_bn.layer.bias.uid25:0"
+    "RuntimeMemory": "4.38KB"
+    
+  }
+
+}
+layer {
+  name: "ReduceMean: /modulator_channel_att_pool/GlobalAveragePool"
+  type: "ReduceMean"
+  bottom: "transform-85-/Reshape_7:0"
+  top: "/modulator_channel_att_pool/GlobalAveragePool:0"
+    scale_param {
+    "InputShapes": "116x20x20"
+    "OutputShape": "116x1x1"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "128B"
+    "ScheduleId": "319"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-79-(F)/modulator_spatial_att_gate_s_gate_s_conv_reduce0_bn/layer/Conv"
+  type: "Transform"
+  bottom: "/modulator_spatial_att_gate_s_gate_s_relu_reduce0/Relu:0"
+  top: "transform-79-(F)/modulator_spatial_att_gate_s_gate_s_conv_reduce0_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "7x20x20"
+    "OutputShape": "7x20x20"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "313"
+
+  }
+
+}
+layer {
+  name: "Reshape: /modulator_channel_att_gate_c_gate_c_fc_0_bn/layer/Conv_reshaped"
+  type: "Reshape"
+  bottom: "/modulator_channel_att_pool/GlobalAveragePool:0"
+  top: "/modulator_channel_att_gate_c_gate_c_fc_0_bn/layer/Conv_reshaped:0"
+    scale_param {
+    "InputShapes": "116x1x1"
+    "OutputShape": "116"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "128B"
+    "ScheduleId": "320"
+
+  }
+
+}
+layer {
+  name: "Conv2D: /modulator_spatial_att_gate_s_gate_s_conv_di_0_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "transform-79-(F)/modulator_spatial_att_gate_s_gate_s_conv_reduce0_bn/layer/Conv:0"
+  top: "/modulator_spatial_att_gate_s_gate_s_relu_di_0/Relu:0"
+    scale_param {
+    "InputShapes": "7x20x20, 7x7x3x3, 7"
+    "OutputShape": "7x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/modulator_spatial_att_gate_s_gate_s_conv_di_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.modulator_spatial_att_gate_s_gate_s_conv_di_0_bn.layer.bias.uid27:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "314"
+
+  }
+  blobs {
+    shape {
+      dim: 7
+      dim: 7
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 7
+    }
+  }
+}
+layer {
+  name: "Relu: /modulator_spatial_att_gate_s_gate_s_relu_di_0/Relu"
+  type: "Relu"
+  bottom: "/modulator_spatial_att_gate_s_gate_s_relu_di_0/Relu:0"
+  top: "/modulator_spatial_att_gate_s_gate_s_relu_di_0/Relu:0"
+    scale_param {
+    "InputShapes": "7x20x20"
+    "OutputShape": "7x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/modulator_spatial_att_gate_s_gate_s_conv_di_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.modulator_spatial_att_gate_s_gate_s_conv_di_0_bn.layer.bias.uid27:0"
+    "RuntimeMemory": "12.50KB"
+    
+  }
+
+}
+layer {
+  name: "MatMulBias: /modulator_channel_att_gate_c_gate_c_fc_0_bn/layer/Conv_fc"
+  type: "MatMulBias"
+  bottom: "/modulator_channel_att_gate_c_gate_c_fc_0_bn/layer/Conv_reshaped:0"
+  top: "/modulator_channel_att_gate_c_gate_c_relu_1/Relu:0"
+    scale_param {
+    "InputShapes": "116, 116x7, 7"
+    "OutputShape": "7"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/modulator_channel_att_gate_c_gate_c_fc_0_bn/WeightsSymmetricQuantizer_reshaped:0"
+    "ConstInputs": "Variable.modulator_channel_att_gate_c_gate_c_fc_0_bn.layer.bias.uid26:0"
+    "RuntimeMemory": "32B"
+    "ScheduleId": "321"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 7
+    }
+  }
+  blobs {
+    shape {
+      dim: 7
+    }
+  }
+}
+layer {
+  name: "Relu: /modulator_channel_att_gate_c_gate_c_relu_1/Relu"
+  type: "Relu"
+  bottom: "/modulator_channel_att_gate_c_gate_c_relu_1/Relu:0"
+  top: "/modulator_channel_att_gate_c_gate_c_relu_1/Relu:0"
+    scale_param {
+    "InputShapes": "7"
+    "OutputShape": "7"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/modulator_channel_att_gate_c_gate_c_fc_0_bn/WeightsSymmetricQuantizer_reshaped:0"
+    "ConstInputs": "Variable.modulator_channel_att_gate_c_gate_c_fc_0_bn.layer.bias.uid26:0"
+    "RuntimeMemory": "32B"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /modulator_spatial_att_gate_s_gate_s_conv_di_1_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/modulator_spatial_att_gate_s_gate_s_relu_di_0/Relu:0"
+  top: "/modulator_spatial_att_gate_s_gate_s_relu_di_1/Relu:0"
+    scale_param {
+    "InputShapes": "7x20x20, 7x7x3x3, 7"
+    "OutputShape": "7x20x20"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/modulator_spatial_att_gate_s_gate_s_conv_di_1_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.modulator_spatial_att_gate_s_gate_s_conv_di_1_bn.layer.bias.uid29:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "315"
+
+  }
+  blobs {
+    shape {
+      dim: 7
+      dim: 7
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 7
+    }
+  }
+}
+layer {
+  name: "Relu: /modulator_spatial_att_gate_s_gate_s_relu_di_1/Relu"
+  type: "Relu"
+  bottom: "/modulator_spatial_att_gate_s_gate_s_relu_di_1/Relu:0"
+  top: "/modulator_spatial_att_gate_s_gate_s_relu_di_1/Relu:0"
+    scale_param {
+    "InputShapes": "7x20x20"
+    "OutputShape": "7x20x20"
+    "Quantize[mn,mx]": [0, 8.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/modulator_spatial_att_gate_s_gate_s_conv_di_1_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.modulator_spatial_att_gate_s_gate_s_conv_di_1_bn.layer.bias.uid29:0"
+    "RuntimeMemory": "12.50KB"
+    
+  }
+
+}
+layer {
+  name: "MatMulBias: /modulator_channel_att_gate_c_gate_c_fc_final/layer/Conv_fc"
+  type: "MatMulBias"
+  bottom: "/modulator_channel_att_gate_c_gate_c_relu_1/Relu:0"
+  top: "/modulator_channel_att_gate_c_gate_c_fc_final/layer/Conv_fc:0"
+    scale_param {
+    "InputShapes": "7, 7x116, 116"
+    "OutputShape": "116"
+    "Quantize[mn,mx]": [-4.0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/modulator_channel_att_gate_c_gate_c_fc_final/WeightsSymmetricQuantizer_reshaped:0"
+    "ConstInputs": "Variable.modulator_channel_att_gate_c_gate_c_fc_final.layer.bias.uid28:0"
+    "RuntimeMemory": "128B"
+    "ScheduleId": "322"
+
+  }
+  blobs {
+    shape {
+      dim: 7
+      dim: 116
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Conv2D: /modulator_spatial_att_gate_s_gate_s_conv_final/layer/Conv"
+  type: "Convolution"
+  bottom: "/modulator_spatial_att_gate_s_gate_s_relu_di_1/Relu:0"
+  top: "/modulator_spatial_att_gate_s_gate_s_conv_final/layer/Conv:0"
+    scale_param {
+    "InputShapes": "7x20x20, 1x7x1x1, 1"
+    "OutputShape": "1x20x20"
+    "Quantize[mn,mx]": [-16.0, 16.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/modulator_spatial_att_gate_s_gate_s_conv_final/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.modulator_spatial_att_gate_s_gate_s_conv_final.layer.bias.uid30:0"
+    "RuntimeMemory": "640B"
+    "ScheduleId": "316"
+
+  }
+  blobs {
+    shape {
+      dim: 1
+      dim: 7
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 1
+    }
+  }
+}
+layer {
+  name: "Reshape: /modulator_channel_att_gate_c_gate_c_fc_final/layer/Conv"
+  type: "Reshape"
+  bottom: "/modulator_channel_att_gate_c_gate_c_fc_final/layer/Conv_fc:0"
+  top: "/modulator_channel_att_gate_c_gate_c_fc_final/layer/Conv:0"
+    scale_param {
+    "InputShapes": "116"
+    "OutputShape": "116x1x1"
+    "Quantize[mn,mx]": [-4.0, 4.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "128B"
+    "ScheduleId": "323"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-78-/modulator_spatial_att_gate_s_gate_s_conv_final/layer/Conv"
+  type: "Transform"
+  bottom: "/modulator_spatial_att_gate_s_gate_s_conv_final/layer/Conv:0"
+  top: "transform-78-/modulator_spatial_att_gate_s_gate_s_conv_final/layer/Conv:0"
+    scale_param {
+    "InputShapes": "1x20x20"
+    "OutputShape": "1x20x20"
+    "Quantize[mn,mx]": [-16.0, 16.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "317"
+
+  }
+
+}
+layer {
+  name: "Mul: /Mul_12"
+  type: "Mul"
+  bottom: "/modulator_channel_att_gate_c_gate_c_fc_final/layer/Conv:0"
+  bottom: "transform-78-/modulator_spatial_att_gate_s_gate_s_conv_final/layer/Conv:0"
+  top: "/Mul_12:0"
+    scale_param {
+    "InputShapes": "116x1x1, 1x20x20"
+    "OutputShape": "116x20x20"
+    "Quantize[mn,mx]": [-32.0, 32.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "50.00KB"
+    "ScheduleId": "324"
+
+  }
+
+}
+layer {
+  name: "Sigmoid: /Sigmoid"
+  type: "Sigmoid"
+  bottom: "/Mul_12:0"
+  top: "/Sigmoid:0"
+    scale_param {
+    "InputShapes": "116x20x20"
+    "OutputShape": "116x20x20"
+    "Quantize[mn,mx]": [0, 1.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "50.00KB"
+    "ScheduleId": "325"
+
+  }
+
+}
+layer {
+  name: "Mul: /Mul_13"
+  type: "Mul"
+  bottom: "/Sigmoid:0"
+  bottom: "transform-77-/Reshape_7:0"
+  top: "/Mul_13:0"
+    scale_param {
+    "InputShapes": "116x20x20, 116x20x20"
+    "OutputShape": "116x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "50.00KB"
+    "ScheduleId": "326"
+
+  }
+
+}
+layer {
+  name: "Add: /Add_6"
+  type: "Add"
+  bottom: "/Mul_13:0"
+  bottom: "transform-72-/Concat_3:0"
+  top: "/Add_6:0"
+    scale_param {
+    "InputShapes": "116x20x20, 116x20x20"
+    "OutputShape": "116x20x20"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "50.00KB"
+    "ScheduleId": "327"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-70-/Add_6"
+  type: "Transform"
+  bottom: "/Add_6:0"
+  top: "transform-70-/Add_6:0"
+    scale_param {
+    "InputShapes": "116x20x20"
+    "OutputShape": "116x20x20"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "50.00KB"
+    "ScheduleId": "328"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-71-/Add_6"
+  type: "Transform"
+  bottom: "/Add_6:0"
+  top: "transform-71-/Add_6:0"
+    scale_param {
+    "InputShapes": "116x20x20"
+    "OutputShape": "116x20x20"
+    "Quantize[mn,mx]": [0, 16.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "50.00KB"
+    "ScheduleId": "331"
+
+  }
+
+}
+layer {
+  name: "Conv2D: /stage3_0_branch1_0_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "transform-70-/Add_6:0"
+  top: "/stage3_0_branch1_0_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "116x20x20, 116x1x3x3, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [-8.0, 8.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage3_0_branch1_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_0_branch1_0_bn.layer.bias.uid31:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "329"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Conv2D: /stage3_0_branch2_0_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "transform-71-/Add_6:0"
+  top: "/stage3_0_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "116x20x20, 116x116x1x1, 116"
+    "OutputShape": "116x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage3_0_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_0_branch2_0_bn.layer.bias.uid32:0"
+    "RuntimeMemory": "50.00KB"
+    "ScheduleId": "332"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 116
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Relu: /stage3_0_branch2_2/Relu"
+  type: "Relu"
+  bottom: "/stage3_0_branch2_2/Relu:0"
+  top: "/stage3_0_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "116x20x20"
+    "OutputShape": "116x20x20"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage3_0_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_0_branch2_0_bn.layer.bias.uid32:0"
+    "RuntimeMemory": "50.00KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /stage3_0_branch1_2_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage3_0_branch1_0_bn/layer/Conv:0"
+  top: "/stage3_0_branch1_4/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x116x1x1, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage3_0_branch1_2_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_0_branch1_2_bn.layer.bias.uid33:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "330"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 116
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Relu: /stage3_0_branch1_4/Relu"
+  type: "Relu"
+  bottom: "/stage3_0_branch1_4/Relu:0"
+  top: "/stage3_0_branch1_4/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage3_0_branch1_2_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_0_branch1_2_bn.layer.bias.uid33:0"
+    "RuntimeMemory": "12.50KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /stage3_0_branch2_3_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage3_0_branch2_2/Relu:0"
+  top: "/stage3_0_branch2_3_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "116x20x20, 116x1x3x3, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [-8.0, 8.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage3_0_branch2_3_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_0_branch2_3_bn.layer.bias.uid34:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "333"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Conv2D: /stage3_0_branch2_5_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage3_0_branch2_3_bn/layer/Conv:0"
+  top: "/stage3_0_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x116x1x1, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage3_0_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_0_branch2_5_bn.layer.bias.uid35:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "334"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 116
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Relu: /stage3_0_branch2_7/Relu"
+  type: "Relu"
+  bottom: "/stage3_0_branch2_7/Relu:0"
+  top: "/stage3_0_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage3_0_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_0_branch2_5_bn.layer.bias.uid35:0"
+    "RuntimeMemory": "12.50KB"
+    
+  }
+
+}
+layer {
+  name: "Concat: /Concat_7"
+  type: "Concat"
+  bottom: "/stage3_0_branch1_4/Relu:0"
+  bottom: "/stage3_0_branch2_7/Relu:0"
+  top: "/Concat_7:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x10x10"
+    "OutputShape": "232x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "335"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-69-/Concat_7"
+  type: "Transform"
+  bottom: "/Concat_7:0"
+  top: "transform-69-/Concat_7:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "232x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "336"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_8"
+  type: "Reshape"
+  bottom: "transform-69-/Concat_7:0"
+  top: "/Reshape_8:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "2x116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "337"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-68-/Reshape_8"
+  type: "Transform"
+  bottom: "/Reshape_8:0"
+  top: "transform-68-/Reshape_8:0"
+    scale_param {
+    "InputShapes": "2x116x10x10"
+    "OutputShape": "2x116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "338"
+
+  }
+
+}
+layer {
+  name: "Transpose: /Transpose_4"
+  type: "Transpose"
+  bottom: "transform-68-/Reshape_8:0"
+  top: "/Transpose_4:0"
+    scale_param {
+    "InputShapes": "2x116x10x10"
+    "OutputShape": "116x2x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "339"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-67-/Transpose_4"
+  type: "Transform"
+  bottom: "/Transpose_4:0"
+  top: "transform-67-/Transpose_4:0"
+    scale_param {
+    "InputShapes": "116x2x10x10"
+    "OutputShape": "116x2x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "340"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_9"
+  type: "Reshape"
+  bottom: "transform-67-/Transpose_4:0"
+  top: "/Reshape_9:0"
+    scale_param {
+    "InputShapes": "116x2x10x10"
+    "OutputShape": "232x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "341"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_12"
+  type: "StrideSlice"
+  bottom: "/Reshape_9:0"
+  top: "/Slice_12:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "342"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_13"
+  type: "StrideSlice"
+  bottom: "/Reshape_9:0"
+  top: "/Slice_13:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "343"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-64-/Slice_12"
+  type: "Transform"
+  bottom: "/Slice_12:0"
+  top: "transform-64-/Slice_12:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "344"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-66-/Slice_13"
+  type: "Transform"
+  bottom: "/Slice_13:0"
+  top: "transform-66-/Slice_13:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "345"
+
+  }
+
+}
+layer {
+  name: "Conv2D: /stage3_1_branch2_0_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "transform-66-/Slice_13:0"
+  top: "/stage3_1_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x116x1x1, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage3_1_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_1_branch2_0_bn.layer.bias.uid36:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "346"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 116
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Relu: /stage3_1_branch2_2/Relu"
+  type: "Relu"
+  bottom: "/stage3_1_branch2_2/Relu:0"
+  top: "/stage3_1_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage3_1_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_1_branch2_0_bn.layer.bias.uid36:0"
+    "RuntimeMemory": "12.50KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /stage3_1_branch2_3_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage3_1_branch2_2/Relu:0"
+  top: "/stage3_1_branch2_3_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x1x3x3, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [-4.0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage3_1_branch2_3_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_1_branch2_3_bn.layer.bias.uid37:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "347"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Conv2D: /stage3_1_branch2_5_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage3_1_branch2_3_bn/layer/Conv:0"
+  top: "/stage3_1_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x116x1x1, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage3_1_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_1_branch2_5_bn.layer.bias.uid38:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "348"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 116
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Relu: /stage3_1_branch2_7/Relu"
+  type: "Relu"
+  bottom: "/stage3_1_branch2_7/Relu:0"
+  top: "/stage3_1_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage3_1_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_1_branch2_5_bn.layer.bias.uid38:0"
+    "RuntimeMemory": "12.50KB"
+    
+  }
+
+}
+layer {
+  name: "Transform: transform-65-(F)/stage3_1_branch2_5_bn/layer/Conv"
+  type: "Transform"
+  bottom: "/stage3_1_branch2_7/Relu:0"
+  top: "transform-65-(F)/stage3_1_branch2_5_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "349"
+
+  }
+
+}
+layer {
+  name: "Concat: /Concat_8"
+  type: "Concat"
+  bottom: "transform-64-/Slice_12:0"
+  bottom: "transform-65-(F)/stage3_1_branch2_5_bn/layer/Conv:0"
+  top: "/Concat_8:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x10x10"
+    "OutputShape": "232x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "350"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-63-/Concat_8"
+  type: "Transform"
+  bottom: "/Concat_8:0"
+  top: "transform-63-/Concat_8:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "232x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "351"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_10"
+  type: "Reshape"
+  bottom: "transform-63-/Concat_8:0"
+  top: "/Reshape_10:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "2x116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "352"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-62-/Reshape_10"
+  type: "Transform"
+  bottom: "/Reshape_10:0"
+  top: "transform-62-/Reshape_10:0"
+    scale_param {
+    "InputShapes": "2x116x10x10"
+    "OutputShape": "2x116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "353"
+
+  }
+
+}
+layer {
+  name: "Transpose: /Transpose_5"
+  type: "Transpose"
+  bottom: "transform-62-/Reshape_10:0"
+  top: "/Transpose_5:0"
+    scale_param {
+    "InputShapes": "2x116x10x10"
+    "OutputShape": "116x2x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "354"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-61-/Transpose_5"
+  type: "Transform"
+  bottom: "/Transpose_5:0"
+  top: "transform-61-/Transpose_5:0"
+    scale_param {
+    "InputShapes": "116x2x10x10"
+    "OutputShape": "116x2x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "355"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_11"
+  type: "Reshape"
+  bottom: "transform-61-/Transpose_5:0"
+  top: "/Reshape_11:0"
+    scale_param {
+    "InputShapes": "116x2x10x10"
+    "OutputShape": "232x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "356"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_14"
+  type: "StrideSlice"
+  bottom: "/Reshape_11:0"
+  top: "/Slice_14:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "357"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_15"
+  type: "StrideSlice"
+  bottom: "/Reshape_11:0"
+  top: "/Slice_15:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "358"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-58-/Slice_14"
+  type: "Transform"
+  bottom: "/Slice_14:0"
+  top: "transform-58-/Slice_14:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "359"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-60-/Slice_15"
+  type: "Transform"
+  bottom: "/Slice_15:0"
+  top: "transform-60-/Slice_15:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "360"
+
+  }
+
+}
+layer {
+  name: "Conv2D: /stage3_2_branch2_0_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "transform-60-/Slice_15:0"
+  top: "/stage3_2_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x116x1x1, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage3_2_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_2_branch2_0_bn.layer.bias.uid39:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "361"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 116
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Relu: /stage3_2_branch2_2/Relu"
+  type: "Relu"
+  bottom: "/stage3_2_branch2_2/Relu:0"
+  top: "/stage3_2_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage3_2_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_2_branch2_0_bn.layer.bias.uid39:0"
+    "RuntimeMemory": "12.50KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /stage3_2_branch2_3_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage3_2_branch2_2/Relu:0"
+  top: "/stage3_2_branch2_3_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x1x3x3, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [-4.0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage3_2_branch2_3_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_2_branch2_3_bn.layer.bias.uid40:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "362"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Conv2D: /stage3_2_branch2_5_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage3_2_branch2_3_bn/layer/Conv:0"
+  top: "/stage3_2_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x116x1x1, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage3_2_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_2_branch2_5_bn.layer.bias.uid41:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "363"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 116
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Relu: /stage3_2_branch2_7/Relu"
+  type: "Relu"
+  bottom: "/stage3_2_branch2_7/Relu:0"
+  top: "/stage3_2_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage3_2_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_2_branch2_5_bn.layer.bias.uid41:0"
+    "RuntimeMemory": "12.50KB"
+    
+  }
+
+}
+layer {
+  name: "Transform: transform-59-(F)/stage3_2_branch2_5_bn/layer/Conv"
+  type: "Transform"
+  bottom: "/stage3_2_branch2_7/Relu:0"
+  top: "transform-59-(F)/stage3_2_branch2_5_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "364"
+
+  }
+
+}
+layer {
+  name: "Concat: /Concat_9"
+  type: "Concat"
+  bottom: "transform-58-/Slice_14:0"
+  bottom: "transform-59-(F)/stage3_2_branch2_5_bn/layer/Conv:0"
+  top: "/Concat_9:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x10x10"
+    "OutputShape": "232x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "365"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-57-/Concat_9"
+  type: "Transform"
+  bottom: "/Concat_9:0"
+  top: "transform-57-/Concat_9:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "232x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "366"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_12"
+  type: "Reshape"
+  bottom: "transform-57-/Concat_9:0"
+  top: "/Reshape_12:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "2x116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "367"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-56-/Reshape_12"
+  type: "Transform"
+  bottom: "/Reshape_12:0"
+  top: "transform-56-/Reshape_12:0"
+    scale_param {
+    "InputShapes": "2x116x10x10"
+    "OutputShape": "2x116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "368"
+
+  }
+
+}
+layer {
+  name: "Transpose: /Transpose_6"
+  type: "Transpose"
+  bottom: "transform-56-/Reshape_12:0"
+  top: "/Transpose_6:0"
+    scale_param {
+    "InputShapes": "2x116x10x10"
+    "OutputShape": "116x2x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "369"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-55-/Transpose_6"
+  type: "Transform"
+  bottom: "/Transpose_6:0"
+  top: "transform-55-/Transpose_6:0"
+    scale_param {
+    "InputShapes": "116x2x10x10"
+    "OutputShape": "116x2x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "370"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_13"
+  type: "Reshape"
+  bottom: "transform-55-/Transpose_6:0"
+  top: "/Reshape_13:0"
+    scale_param {
+    "InputShapes": "116x2x10x10"
+    "OutputShape": "232x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "371"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_16"
+  type: "StrideSlice"
+  bottom: "/Reshape_13:0"
+  top: "/Slice_16:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "372"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_17"
+  type: "StrideSlice"
+  bottom: "/Reshape_13:0"
+  top: "/Slice_17:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "373"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-52-/Slice_16"
+  type: "Transform"
+  bottom: "/Slice_16:0"
+  top: "transform-52-/Slice_16:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "374"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-54-/Slice_17"
+  type: "Transform"
+  bottom: "/Slice_17:0"
+  top: "transform-54-/Slice_17:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "375"
+
+  }
+
+}
+layer {
+  name: "Conv2D: /stage3_3_branch2_0_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "transform-54-/Slice_17:0"
+  top: "/stage3_3_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x116x1x1, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage3_3_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_3_branch2_0_bn.layer.bias.uid42:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "376"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 116
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Relu: /stage3_3_branch2_2/Relu"
+  type: "Relu"
+  bottom: "/stage3_3_branch2_2/Relu:0"
+  top: "/stage3_3_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage3_3_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_3_branch2_0_bn.layer.bias.uid42:0"
+    "RuntimeMemory": "12.50KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /stage3_3_branch2_3_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage3_3_branch2_2/Relu:0"
+  top: "/stage3_3_branch2_3_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x1x3x3, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [-4.0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage3_3_branch2_3_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_3_branch2_3_bn.layer.bias.uid43:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "377"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Conv2D: /stage3_3_branch2_5_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage3_3_branch2_3_bn/layer/Conv:0"
+  top: "/stage3_3_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x116x1x1, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage3_3_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_3_branch2_5_bn.layer.bias.uid44:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "378"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 116
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Relu: /stage3_3_branch2_7/Relu"
+  type: "Relu"
+  bottom: "/stage3_3_branch2_7/Relu:0"
+  top: "/stage3_3_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage3_3_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_3_branch2_5_bn.layer.bias.uid44:0"
+    "RuntimeMemory": "12.50KB"
+    
+  }
+
+}
+layer {
+  name: "Transform: transform-53-(F)/stage3_3_branch2_5_bn/layer/Conv"
+  type: "Transform"
+  bottom: "/stage3_3_branch2_7/Relu:0"
+  top: "transform-53-(F)/stage3_3_branch2_5_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "379"
+
+  }
+
+}
+layer {
+  name: "Concat: /Concat_10"
+  type: "Concat"
+  bottom: "transform-52-/Slice_16:0"
+  bottom: "transform-53-(F)/stage3_3_branch2_5_bn/layer/Conv:0"
+  top: "/Concat_10:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x10x10"
+    "OutputShape": "232x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "380"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-51-/Concat_10"
+  type: "Transform"
+  bottom: "/Concat_10:0"
+  top: "transform-51-/Concat_10:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "232x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "381"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_14"
+  type: "Reshape"
+  bottom: "transform-51-/Concat_10:0"
+  top: "/Reshape_14:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "2x116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "382"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-50-/Reshape_14"
+  type: "Transform"
+  bottom: "/Reshape_14:0"
+  top: "transform-50-/Reshape_14:0"
+    scale_param {
+    "InputShapes": "2x116x10x10"
+    "OutputShape": "2x116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "383"
+
+  }
+
+}
+layer {
+  name: "Transpose: /Transpose_7"
+  type: "Transpose"
+  bottom: "transform-50-/Reshape_14:0"
+  top: "/Transpose_7:0"
+    scale_param {
+    "InputShapes": "2x116x10x10"
+    "OutputShape": "116x2x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "384"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-49-/Transpose_7"
+  type: "Transform"
+  bottom: "/Transpose_7:0"
+  top: "transform-49-/Transpose_7:0"
+    scale_param {
+    "InputShapes": "116x2x10x10"
+    "OutputShape": "116x2x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "385"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_15"
+  type: "Reshape"
+  bottom: "transform-49-/Transpose_7:0"
+  top: "/Reshape_15:0"
+    scale_param {
+    "InputShapes": "116x2x10x10"
+    "OutputShape": "232x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "386"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_18"
+  type: "StrideSlice"
+  bottom: "/Reshape_15:0"
+  top: "/Slice_18:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "387"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_19"
+  type: "StrideSlice"
+  bottom: "/Reshape_15:0"
+  top: "/Slice_19:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "388"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-46-/Slice_18"
+  type: "Transform"
+  bottom: "/Slice_18:0"
+  top: "transform-46-/Slice_18:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "389"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-48-/Slice_19"
+  type: "Transform"
+  bottom: "/Slice_19:0"
+  top: "transform-48-/Slice_19:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "390"
+
+  }
+
+}
+layer {
+  name: "Conv2D: /stage3_4_branch2_0_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "transform-48-/Slice_19:0"
+  top: "/stage3_4_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x116x1x1, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage3_4_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_4_branch2_0_bn.layer.bias.uid45:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "391"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 116
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Relu: /stage3_4_branch2_2/Relu"
+  type: "Relu"
+  bottom: "/stage3_4_branch2_2/Relu:0"
+  top: "/stage3_4_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage3_4_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_4_branch2_0_bn.layer.bias.uid45:0"
+    "RuntimeMemory": "12.50KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /stage3_4_branch2_3_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage3_4_branch2_2/Relu:0"
+  top: "/stage3_4_branch2_3_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x1x3x3, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [-4.0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage3_4_branch2_3_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_4_branch2_3_bn.layer.bias.uid46:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "392"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Conv2D: /stage3_4_branch2_5_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage3_4_branch2_3_bn/layer/Conv:0"
+  top: "/stage3_4_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x116x1x1, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage3_4_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_4_branch2_5_bn.layer.bias.uid47:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "393"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 116
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Relu: /stage3_4_branch2_7/Relu"
+  type: "Relu"
+  bottom: "/stage3_4_branch2_7/Relu:0"
+  top: "/stage3_4_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage3_4_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_4_branch2_5_bn.layer.bias.uid47:0"
+    "RuntimeMemory": "12.50KB"
+    
+  }
+
+}
+layer {
+  name: "Transform: transform-47-(F)/stage3_4_branch2_5_bn/layer/Conv"
+  type: "Transform"
+  bottom: "/stage3_4_branch2_7/Relu:0"
+  top: "transform-47-(F)/stage3_4_branch2_5_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "394"
+
+  }
+
+}
+layer {
+  name: "Concat: /Concat_11"
+  type: "Concat"
+  bottom: "transform-46-/Slice_18:0"
+  bottom: "transform-47-(F)/stage3_4_branch2_5_bn/layer/Conv:0"
+  top: "/Concat_11:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x10x10"
+    "OutputShape": "232x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "395"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-45-/Concat_11"
+  type: "Transform"
+  bottom: "/Concat_11:0"
+  top: "transform-45-/Concat_11:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "232x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "396"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_16"
+  type: "Reshape"
+  bottom: "transform-45-/Concat_11:0"
+  top: "/Reshape_16:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "2x116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "397"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-44-/Reshape_16"
+  type: "Transform"
+  bottom: "/Reshape_16:0"
+  top: "transform-44-/Reshape_16:0"
+    scale_param {
+    "InputShapes": "2x116x10x10"
+    "OutputShape": "2x116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "398"
+
+  }
+
+}
+layer {
+  name: "Transpose: /Transpose_8"
+  type: "Transpose"
+  bottom: "transform-44-/Reshape_16:0"
+  top: "/Transpose_8:0"
+    scale_param {
+    "InputShapes": "2x116x10x10"
+    "OutputShape": "116x2x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "399"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-43-/Transpose_8"
+  type: "Transform"
+  bottom: "/Transpose_8:0"
+  top: "transform-43-/Transpose_8:0"
+    scale_param {
+    "InputShapes": "116x2x10x10"
+    "OutputShape": "116x2x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "400"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_17"
+  type: "Reshape"
+  bottom: "transform-43-/Transpose_8:0"
+  top: "/Reshape_17:0"
+    scale_param {
+    "InputShapes": "116x2x10x10"
+    "OutputShape": "232x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "401"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_20"
+  type: "StrideSlice"
+  bottom: "/Reshape_17:0"
+  top: "/Slice_20:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "402"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_21"
+  type: "StrideSlice"
+  bottom: "/Reshape_17:0"
+  top: "/Slice_21:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "403"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-40-/Slice_20"
+  type: "Transform"
+  bottom: "/Slice_20:0"
+  top: "transform-40-/Slice_20:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "404"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-42-/Slice_21"
+  type: "Transform"
+  bottom: "/Slice_21:0"
+  top: "transform-42-/Slice_21:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "405"
+
+  }
+
+}
+layer {
+  name: "Conv2D: /stage3_5_branch2_0_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "transform-42-/Slice_21:0"
+  top: "/stage3_5_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x116x1x1, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage3_5_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_5_branch2_0_bn.layer.bias.uid48:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "406"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 116
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Relu: /stage3_5_branch2_2/Relu"
+  type: "Relu"
+  bottom: "/stage3_5_branch2_2/Relu:0"
+  top: "/stage3_5_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage3_5_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_5_branch2_0_bn.layer.bias.uid48:0"
+    "RuntimeMemory": "12.50KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /stage3_5_branch2_3_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage3_5_branch2_2/Relu:0"
+  top: "/stage3_5_branch2_3_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x1x3x3, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [-4.0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage3_5_branch2_3_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_5_branch2_3_bn.layer.bias.uid49:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "407"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Conv2D: /stage3_5_branch2_5_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage3_5_branch2_3_bn/layer/Conv:0"
+  top: "/stage3_5_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x116x1x1, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage3_5_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_5_branch2_5_bn.layer.bias.uid50:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "408"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 116
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Relu: /stage3_5_branch2_7/Relu"
+  type: "Relu"
+  bottom: "/stage3_5_branch2_7/Relu:0"
+  top: "/stage3_5_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage3_5_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_5_branch2_5_bn.layer.bias.uid50:0"
+    "RuntimeMemory": "12.50KB"
+    
+  }
+
+}
+layer {
+  name: "Transform: transform-41-(F)/stage3_5_branch2_5_bn/layer/Conv"
+  type: "Transform"
+  bottom: "/stage3_5_branch2_7/Relu:0"
+  top: "transform-41-(F)/stage3_5_branch2_5_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "409"
+
+  }
+
+}
+layer {
+  name: "Concat: /Concat_12"
+  type: "Concat"
+  bottom: "transform-40-/Slice_20:0"
+  bottom: "transform-41-(F)/stage3_5_branch2_5_bn/layer/Conv:0"
+  top: "/Concat_12:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x10x10"
+    "OutputShape": "232x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "410"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-39-/Concat_12"
+  type: "Transform"
+  bottom: "/Concat_12:0"
+  top: "transform-39-/Concat_12:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "232x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "411"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_18"
+  type: "Reshape"
+  bottom: "transform-39-/Concat_12:0"
+  top: "/Reshape_18:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "2x116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "412"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-38-/Reshape_18"
+  type: "Transform"
+  bottom: "/Reshape_18:0"
+  top: "transform-38-/Reshape_18:0"
+    scale_param {
+    "InputShapes": "2x116x10x10"
+    "OutputShape": "2x116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "413"
+
+  }
+
+}
+layer {
+  name: "Transpose: /Transpose_9"
+  type: "Transpose"
+  bottom: "transform-38-/Reshape_18:0"
+  top: "/Transpose_9:0"
+    scale_param {
+    "InputShapes": "2x116x10x10"
+    "OutputShape": "116x2x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "414"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-37-/Transpose_9"
+  type: "Transform"
+  bottom: "/Transpose_9:0"
+  top: "transform-37-/Transpose_9:0"
+    scale_param {
+    "InputShapes": "116x2x10x10"
+    "OutputShape": "116x2x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "415"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_19"
+  type: "Reshape"
+  bottom: "transform-37-/Transpose_9:0"
+  top: "/Reshape_19:0"
+    scale_param {
+    "InputShapes": "116x2x10x10"
+    "OutputShape": "232x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "416"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_22"
+  type: "StrideSlice"
+  bottom: "/Reshape_19:0"
+  top: "/Slice_22:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "417"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_23"
+  type: "StrideSlice"
+  bottom: "/Reshape_19:0"
+  top: "/Slice_23:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "418"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-34-/Slice_22"
+  type: "Transform"
+  bottom: "/Slice_22:0"
+  top: "transform-34-/Slice_22:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "419"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-36-/Slice_23"
+  type: "Transform"
+  bottom: "/Slice_23:0"
+  top: "transform-36-/Slice_23:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "420"
+
+  }
+
+}
+layer {
+  name: "Conv2D: /stage3_6_branch2_0_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "transform-36-/Slice_23:0"
+  top: "/stage3_6_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x116x1x1, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage3_6_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_6_branch2_0_bn.layer.bias.uid51:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "421"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 116
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Relu: /stage3_6_branch2_2/Relu"
+  type: "Relu"
+  bottom: "/stage3_6_branch2_2/Relu:0"
+  top: "/stage3_6_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage3_6_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_6_branch2_0_bn.layer.bias.uid51:0"
+    "RuntimeMemory": "12.50KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /stage3_6_branch2_3_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage3_6_branch2_2/Relu:0"
+  top: "/stage3_6_branch2_3_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x1x3x3, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [-4.0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage3_6_branch2_3_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_6_branch2_3_bn.layer.bias.uid52:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "422"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Conv2D: /stage3_6_branch2_5_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage3_6_branch2_3_bn/layer/Conv:0"
+  top: "/stage3_6_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x116x1x1, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage3_6_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_6_branch2_5_bn.layer.bias.uid53:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "423"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 116
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Relu: /stage3_6_branch2_7/Relu"
+  type: "Relu"
+  bottom: "/stage3_6_branch2_7/Relu:0"
+  top: "/stage3_6_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage3_6_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_6_branch2_5_bn.layer.bias.uid53:0"
+    "RuntimeMemory": "12.50KB"
+    
+  }
+
+}
+layer {
+  name: "Transform: transform-35-(F)/stage3_6_branch2_5_bn/layer/Conv"
+  type: "Transform"
+  bottom: "/stage3_6_branch2_7/Relu:0"
+  top: "transform-35-(F)/stage3_6_branch2_5_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "424"
+
+  }
+
+}
+layer {
+  name: "Concat: /Concat_13"
+  type: "Concat"
+  bottom: "transform-34-/Slice_22:0"
+  bottom: "transform-35-(F)/stage3_6_branch2_5_bn/layer/Conv:0"
+  top: "/Concat_13:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x10x10"
+    "OutputShape": "232x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "425"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-33-/Concat_13"
+  type: "Transform"
+  bottom: "/Concat_13:0"
+  top: "transform-33-/Concat_13:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "232x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "426"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_20"
+  type: "Reshape"
+  bottom: "transform-33-/Concat_13:0"
+  top: "/Reshape_20:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "2x116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "427"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-32-/Reshape_20"
+  type: "Transform"
+  bottom: "/Reshape_20:0"
+  top: "transform-32-/Reshape_20:0"
+    scale_param {
+    "InputShapes": "2x116x10x10"
+    "OutputShape": "2x116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "428"
+
+  }
+
+}
+layer {
+  name: "Transpose: /Transpose_10"
+  type: "Transpose"
+  bottom: "transform-32-/Reshape_20:0"
+  top: "/Transpose_10:0"
+    scale_param {
+    "InputShapes": "2x116x10x10"
+    "OutputShape": "116x2x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "429"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-31-/Transpose_10"
+  type: "Transform"
+  bottom: "/Transpose_10:0"
+  top: "transform-31-/Transpose_10:0"
+    scale_param {
+    "InputShapes": "116x2x10x10"
+    "OutputShape": "116x2x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "430"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_21"
+  type: "Reshape"
+  bottom: "transform-31-/Transpose_10:0"
+  top: "/Reshape_21:0"
+    scale_param {
+    "InputShapes": "116x2x10x10"
+    "OutputShape": "232x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "431"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_24"
+  type: "StrideSlice"
+  bottom: "/Reshape_21:0"
+  top: "/Slice_24:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "432"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_25"
+  type: "StrideSlice"
+  bottom: "/Reshape_21:0"
+  top: "/Slice_25:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "433"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-28-/Slice_24"
+  type: "Transform"
+  bottom: "/Slice_24:0"
+  top: "transform-28-/Slice_24:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "434"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-30-/Slice_25"
+  type: "Transform"
+  bottom: "/Slice_25:0"
+  top: "transform-30-/Slice_25:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "435"
+
+  }
+
+}
+layer {
+  name: "Conv2D: /stage3_7_branch2_0_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "transform-30-/Slice_25:0"
+  top: "/stage3_7_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x116x1x1, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage3_7_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_7_branch2_0_bn.layer.bias.uid54:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "436"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 116
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Relu: /stage3_7_branch2_2/Relu"
+  type: "Relu"
+  bottom: "/stage3_7_branch2_2/Relu:0"
+  top: "/stage3_7_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage3_7_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_7_branch2_0_bn.layer.bias.uid54:0"
+    "RuntimeMemory": "12.50KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /stage3_7_branch2_3_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage3_7_branch2_2/Relu:0"
+  top: "/stage3_7_branch2_3_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x1x3x3, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [-4.0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage3_7_branch2_3_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_7_branch2_3_bn.layer.bias.uid55:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "437"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Conv2D: /stage3_7_branch2_5_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage3_7_branch2_3_bn/layer/Conv:0"
+  top: "/stage3_7_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x116x1x1, 116"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage3_7_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_7_branch2_5_bn.layer.bias.uid56:0"
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "438"
+
+  }
+  blobs {
+    shape {
+      dim: 116
+      dim: 116
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 116
+    }
+  }
+}
+layer {
+  name: "Relu: /stage3_7_branch2_7/Relu"
+  type: "Relu"
+  bottom: "/stage3_7_branch2_7/Relu:0"
+  top: "/stage3_7_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage3_7_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage3_7_branch2_5_bn.layer.bias.uid56:0"
+    "RuntimeMemory": "12.50KB"
+    
+  }
+
+}
+layer {
+  name: "Transform: transform-29-(F)/stage3_7_branch2_5_bn/layer/Conv"
+  type: "Transform"
+  bottom: "/stage3_7_branch2_7/Relu:0"
+  top: "transform-29-(F)/stage3_7_branch2_5_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "116x10x10"
+    "OutputShape": "116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "12.50KB"
+    "ScheduleId": "439"
+
+  }
+
+}
+layer {
+  name: "Concat: /Concat_14"
+  type: "Concat"
+  bottom: "transform-28-/Slice_24:0"
+  bottom: "transform-29-(F)/stage3_7_branch2_5_bn/layer/Conv:0"
+  top: "/Concat_14:0"
+    scale_param {
+    "InputShapes": "116x10x10, 116x10x10"
+    "OutputShape": "232x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "440"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-27-/Concat_14"
+  type: "Transform"
+  bottom: "/Concat_14:0"
+  top: "transform-27-/Concat_14:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "232x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "441"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_22"
+  type: "Reshape"
+  bottom: "transform-27-/Concat_14:0"
+  top: "/Reshape_22:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "2x116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "442"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-26-/Reshape_22"
+  type: "Transform"
+  bottom: "/Reshape_22:0"
+  top: "transform-26-/Reshape_22:0"
+    scale_param {
+    "InputShapes": "2x116x10x10"
+    "OutputShape": "2x116x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "443"
+
+  }
+
+}
+layer {
+  name: "Transpose: /Transpose_11"
+  type: "Transpose"
+  bottom: "transform-26-/Reshape_22:0"
+  top: "/Transpose_11:0"
+    scale_param {
+    "InputShapes": "2x116x10x10"
+    "OutputShape": "116x2x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "444"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-25-/Transpose_11"
+  type: "Transform"
+  bottom: "/Transpose_11:0"
+  top: "transform-25-/Transpose_11:0"
+    scale_param {
+    "InputShapes": "116x2x10x10"
+    "OutputShape": "116x2x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "445"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_23"
+  type: "Reshape"
+  bottom: "transform-25-/Transpose_11:0"
+  top: "/Reshape_23:0"
+    scale_param {
+    "InputShapes": "116x2x10x10"
+    "OutputShape": "232x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "446"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-23-/Reshape_23"
+  type: "Transform"
+  bottom: "/Reshape_23:0"
+  top: "transform-23-/Reshape_23:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "232x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "447"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-24-/Reshape_23"
+  type: "Transform"
+  bottom: "/Reshape_23:0"
+  top: "transform-24-/Reshape_23:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "232x10x10"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "450"
+
+  }
+
+}
+layer {
+  name: "Conv2D: /stage4_0_branch1_0_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "transform-23-/Reshape_23:0"
+  top: "/stage4_0_branch1_0_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "232x10x10, 232x1x3x3, 232"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [-4.0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage4_0_branch1_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage4_0_branch1_0_bn.layer.bias.uid57:0"
+    "RuntimeMemory": "6.25KB"
+    "ScheduleId": "448"
+
+  }
+  blobs {
+    shape {
+      dim: 232
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 232
+    }
+  }
+}
+layer {
+  name: "Conv2D: /stage4_0_branch2_0_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "transform-24-/Reshape_23:0"
+  top: "/stage4_0_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "232x10x10, 232x232x1x1, 232"
+    "OutputShape": "232x10x10"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage4_0_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage4_0_branch2_0_bn.layer.bias.uid58:0"
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "451"
+
+  }
+  blobs {
+    shape {
+      dim: 232
+      dim: 232
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 232
+    }
+  }
+}
+layer {
+  name: "Relu: /stage4_0_branch2_2/Relu"
+  type: "Relu"
+  bottom: "/stage4_0_branch2_2/Relu:0"
+  top: "/stage4_0_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "232x10x10"
+    "OutputShape": "232x10x10"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage4_0_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage4_0_branch2_0_bn.layer.bias.uid58:0"
+    "RuntimeMemory": "25.00KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /stage4_0_branch1_2_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage4_0_branch1_0_bn/layer/Conv:0"
+  top: "/stage4_0_branch1_4/Relu:0"
+    scale_param {
+    "InputShapes": "232x5x5, 232x232x1x1, 232"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage4_0_branch1_2_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage4_0_branch1_2_bn.layer.bias.uid59:0"
+    "RuntimeMemory": "6.25KB"
+    "ScheduleId": "449"
+
+  }
+  blobs {
+    shape {
+      dim: 232
+      dim: 232
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 232
+    }
+  }
+}
+layer {
+  name: "Relu: /stage4_0_branch1_4/Relu"
+  type: "Relu"
+  bottom: "/stage4_0_branch1_4/Relu:0"
+  top: "/stage4_0_branch1_4/Relu:0"
+    scale_param {
+    "InputShapes": "232x5x5"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage4_0_branch1_2_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage4_0_branch1_2_bn.layer.bias.uid59:0"
+    "RuntimeMemory": "6.25KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /stage4_0_branch2_3_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage4_0_branch2_2/Relu:0"
+  top: "/stage4_0_branch2_3_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "232x10x10, 232x1x3x3, 232"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [-4.0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage4_0_branch2_3_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage4_0_branch2_3_bn.layer.bias.uid60:0"
+    "RuntimeMemory": "6.25KB"
+    "ScheduleId": "452"
+
+  }
+  blobs {
+    shape {
+      dim: 232
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 232
+    }
+  }
+}
+layer {
+  name: "Conv2D: /stage4_0_branch2_5_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage4_0_branch2_3_bn/layer/Conv:0"
+  top: "/stage4_0_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "232x5x5, 232x232x1x1, 232"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage4_0_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage4_0_branch2_5_bn.layer.bias.uid61:0"
+    "RuntimeMemory": "6.25KB"
+    "ScheduleId": "453"
+
+  }
+  blobs {
+    shape {
+      dim: 232
+      dim: 232
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 232
+    }
+  }
+}
+layer {
+  name: "Relu: /stage4_0_branch2_7/Relu"
+  type: "Relu"
+  bottom: "/stage4_0_branch2_7/Relu:0"
+  top: "/stage4_0_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "232x5x5"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage4_0_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage4_0_branch2_5_bn.layer.bias.uid61:0"
+    "RuntimeMemory": "6.25KB"
+    
+  }
+
+}
+layer {
+  name: "Concat: /Concat_15"
+  type: "Concat"
+  bottom: "/stage4_0_branch1_4/Relu:0"
+  bottom: "/stage4_0_branch2_7/Relu:0"
+  top: "/Concat_15:0"
+    scale_param {
+    "InputShapes": "232x5x5, 232x5x5"
+    "OutputShape": "464x5x5"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "11.72KB"
+    "ScheduleId": "454"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-22-/Concat_15"
+  type: "Transform"
+  bottom: "/Concat_15:0"
+  top: "transform-22-/Concat_15:0"
+    scale_param {
+    "InputShapes": "464x5x5"
+    "OutputShape": "464x5x5"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "455"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_24"
+  type: "Reshape"
+  bottom: "transform-22-/Concat_15:0"
+  top: "/Reshape_24:0"
+    scale_param {
+    "InputShapes": "464x5x5"
+    "OutputShape": "2x232x5x5"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "456"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-21-/Reshape_24"
+  type: "Transform"
+  bottom: "/Reshape_24:0"
+  top: "transform-21-/Reshape_24:0"
+    scale_param {
+    "InputShapes": "2x232x5x5"
+    "OutputShape": "2x232x5x5"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "457"
+
+  }
+
+}
+layer {
+  name: "Transpose: /Transpose_12"
+  type: "Transpose"
+  bottom: "transform-21-/Reshape_24:0"
+  top: "/Transpose_12:0"
+    scale_param {
+    "InputShapes": "2x232x5x5"
+    "OutputShape": "232x2x5x5"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "458"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-20-/Transpose_12"
+  type: "Transform"
+  bottom: "/Transpose_12:0"
+  top: "transform-20-/Transpose_12:0"
+    scale_param {
+    "InputShapes": "232x2x5x5"
+    "OutputShape": "232x2x5x5"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "459"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_25"
+  type: "Reshape"
+  bottom: "transform-20-/Transpose_12:0"
+  top: "/Reshape_25:0"
+    scale_param {
+    "InputShapes": "232x2x5x5"
+    "OutputShape": "464x5x5"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "460"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_26"
+  type: "StrideSlice"
+  bottom: "/Reshape_25:0"
+  top: "/Slice_26:0"
+    scale_param {
+    "InputShapes": "464x5x5"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "461"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_27"
+  type: "StrideSlice"
+  bottom: "/Reshape_25:0"
+  top: "/Slice_27:0"
+    scale_param {
+    "InputShapes": "464x5x5"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "462"
+
+  }
+
+}
+layer {
+  name: "Cast: Cast_to_/Concat_16_0"
+  type: "Cast"
+  bottom: "/Slice_26:0"
+  top: "Cast_to_/Concat_16_0:0"
+    scale_param {
+    "InputShapes": "232x5x5"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "463"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-19-/Slice_27"
+  type: "Transform"
+  bottom: "/Slice_27:0"
+  top: "transform-19-/Slice_27:0"
+    scale_param {
+    "InputShapes": "232x5x5"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "6.25KB"
+    "ScheduleId": "465"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-17-Cast_to_/Concat_16_0"
+  type: "Transform"
+  bottom: "Cast_to_/Concat_16_0:0"
+  top: "transform-17-Cast_to_/Concat_16_0:0"
+    scale_param {
+    "InputShapes": "232x5x5"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "6.25KB"
+    "ScheduleId": "464"
+
+  }
+
+}
+layer {
+  name: "Conv2D: /stage4_1_branch2_0_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "transform-19-/Slice_27:0"
+  top: "/stage4_1_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "232x5x5, 232x232x1x1, 232"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage4_1_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage4_1_branch2_0_bn.layer.bias.uid62:0"
+    "RuntimeMemory": "6.25KB"
+    "ScheduleId": "466"
+
+  }
+  blobs {
+    shape {
+      dim: 232
+      dim: 232
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 232
+    }
+  }
+}
+layer {
+  name: "Relu: /stage4_1_branch2_2/Relu"
+  type: "Relu"
+  bottom: "/stage4_1_branch2_2/Relu:0"
+  top: "/stage4_1_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "232x5x5"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage4_1_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage4_1_branch2_0_bn.layer.bias.uid62:0"
+    "RuntimeMemory": "6.25KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /stage4_1_branch2_3_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage4_1_branch2_2/Relu:0"
+  top: "/stage4_1_branch2_3_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "232x5x5, 232x1x3x3, 232"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [-4.0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage4_1_branch2_3_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage4_1_branch2_3_bn.layer.bias.uid63:0"
+    "RuntimeMemory": "6.25KB"
+    "ScheduleId": "467"
+
+  }
+  blobs {
+    shape {
+      dim: 232
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 232
+    }
+  }
+}
+layer {
+  name: "Conv2D: /stage4_1_branch2_5_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage4_1_branch2_3_bn/layer/Conv:0"
+  top: "/stage4_1_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "232x5x5, 232x232x1x1, 232"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage4_1_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage4_1_branch2_5_bn.layer.bias.uid64:0"
+    "RuntimeMemory": "6.25KB"
+    "ScheduleId": "468"
+
+  }
+  blobs {
+    shape {
+      dim: 232
+      dim: 232
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 232
+    }
+  }
+}
+layer {
+  name: "Relu: /stage4_1_branch2_7/Relu"
+  type: "Relu"
+  bottom: "/stage4_1_branch2_7/Relu:0"
+  top: "/stage4_1_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "232x5x5"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage4_1_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage4_1_branch2_5_bn.layer.bias.uid64:0"
+    "RuntimeMemory": "6.25KB"
+    
+  }
+
+}
+layer {
+  name: "Transform: transform-18-(F)/stage4_1_branch2_5_bn/layer/Conv"
+  type: "Transform"
+  bottom: "/stage4_1_branch2_7/Relu:0"
+  top: "transform-18-(F)/stage4_1_branch2_5_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "232x5x5"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "6.25KB"
+    "ScheduleId": "469"
+
+  }
+
+}
+layer {
+  name: "Concat: /Concat_16"
+  type: "Concat"
+  bottom: "transform-17-Cast_to_/Concat_16_0:0"
+  bottom: "transform-18-(F)/stage4_1_branch2_5_bn/layer/Conv:0"
+  top: "/Concat_16:0"
+    scale_param {
+    "InputShapes": "232x5x5, 232x5x5"
+    "OutputShape": "464x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "11.72KB"
+    "ScheduleId": "470"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-16-/Concat_16"
+  type: "Transform"
+  bottom: "/Concat_16:0"
+  top: "transform-16-/Concat_16:0"
+    scale_param {
+    "InputShapes": "464x5x5"
+    "OutputShape": "464x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "471"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_26"
+  type: "Reshape"
+  bottom: "transform-16-/Concat_16:0"
+  top: "/Reshape_26:0"
+    scale_param {
+    "InputShapes": "464x5x5"
+    "OutputShape": "2x232x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "472"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-15-/Reshape_26"
+  type: "Transform"
+  bottom: "/Reshape_26:0"
+  top: "transform-15-/Reshape_26:0"
+    scale_param {
+    "InputShapes": "2x232x5x5"
+    "OutputShape": "2x232x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "473"
+
+  }
+
+}
+layer {
+  name: "Transpose: /Transpose_13"
+  type: "Transpose"
+  bottom: "transform-15-/Reshape_26:0"
+  top: "/Transpose_13:0"
+    scale_param {
+    "InputShapes": "2x232x5x5"
+    "OutputShape": "232x2x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "474"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-14-/Transpose_13"
+  type: "Transform"
+  bottom: "/Transpose_13:0"
+  top: "transform-14-/Transpose_13:0"
+    scale_param {
+    "InputShapes": "232x2x5x5"
+    "OutputShape": "232x2x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "475"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_27"
+  type: "Reshape"
+  bottom: "transform-14-/Transpose_13:0"
+  top: "/Reshape_27:0"
+    scale_param {
+    "InputShapes": "232x2x5x5"
+    "OutputShape": "464x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "476"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_28"
+  type: "StrideSlice"
+  bottom: "/Reshape_27:0"
+  top: "/Slice_28:0"
+    scale_param {
+    "InputShapes": "464x5x5"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "477"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_29"
+  type: "StrideSlice"
+  bottom: "/Reshape_27:0"
+  top: "/Slice_29:0"
+    scale_param {
+    "InputShapes": "464x5x5"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "478"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-11-/Slice_28"
+  type: "Transform"
+  bottom: "/Slice_28:0"
+  top: "transform-11-/Slice_28:0"
+    scale_param {
+    "InputShapes": "232x5x5"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "6.25KB"
+    "ScheduleId": "479"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-13-/Slice_29"
+  type: "Transform"
+  bottom: "/Slice_29:0"
+  top: "transform-13-/Slice_29:0"
+    scale_param {
+    "InputShapes": "232x5x5"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "6.25KB"
+    "ScheduleId": "480"
+
+  }
+
+}
+layer {
+  name: "Conv2D: /stage4_2_branch2_0_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "transform-13-/Slice_29:0"
+  top: "/stage4_2_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "232x5x5, 232x232x1x1, 232"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage4_2_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage4_2_branch2_0_bn.layer.bias.uid65:0"
+    "RuntimeMemory": "6.25KB"
+    "ScheduleId": "481"
+
+  }
+  blobs {
+    shape {
+      dim: 232
+      dim: 232
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 232
+    }
+  }
+}
+layer {
+  name: "Relu: /stage4_2_branch2_2/Relu"
+  type: "Relu"
+  bottom: "/stage4_2_branch2_2/Relu:0"
+  top: "/stage4_2_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "232x5x5"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage4_2_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage4_2_branch2_0_bn.layer.bias.uid65:0"
+    "RuntimeMemory": "6.25KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /stage4_2_branch2_3_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage4_2_branch2_2/Relu:0"
+  top: "/stage4_2_branch2_3_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "232x5x5, 232x1x3x3, 232"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [-4.0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage4_2_branch2_3_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage4_2_branch2_3_bn.layer.bias.uid66:0"
+    "RuntimeMemory": "6.25KB"
+    "ScheduleId": "482"
+
+  }
+  blobs {
+    shape {
+      dim: 232
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 232
+    }
+  }
+}
+layer {
+  name: "Conv2D: /stage4_2_branch2_5_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage4_2_branch2_3_bn/layer/Conv:0"
+  top: "/stage4_2_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "232x5x5, 232x232x1x1, 232"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage4_2_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage4_2_branch2_5_bn.layer.bias.uid67:0"
+    "RuntimeMemory": "6.25KB"
+    "ScheduleId": "483"
+
+  }
+  blobs {
+    shape {
+      dim: 232
+      dim: 232
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 232
+    }
+  }
+}
+layer {
+  name: "Relu: /stage4_2_branch2_7/Relu"
+  type: "Relu"
+  bottom: "/stage4_2_branch2_7/Relu:0"
+  top: "/stage4_2_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "232x5x5"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage4_2_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage4_2_branch2_5_bn.layer.bias.uid67:0"
+    "RuntimeMemory": "6.25KB"
+    
+  }
+
+}
+layer {
+  name: "Transform: transform-12-(F)/stage4_2_branch2_5_bn/layer/Conv"
+  type: "Transform"
+  bottom: "/stage4_2_branch2_7/Relu:0"
+  top: "transform-12-(F)/stage4_2_branch2_5_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "232x5x5"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "6.25KB"
+    "ScheduleId": "484"
+
+  }
+
+}
+layer {
+  name: "Concat: /Concat_17"
+  type: "Concat"
+  bottom: "transform-11-/Slice_28:0"
+  bottom: "transform-12-(F)/stage4_2_branch2_5_bn/layer/Conv:0"
+  top: "/Concat_17:0"
+    scale_param {
+    "InputShapes": "232x5x5, 232x5x5"
+    "OutputShape": "464x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "11.72KB"
+    "ScheduleId": "485"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-10-/Concat_17"
+  type: "Transform"
+  bottom: "/Concat_17:0"
+  top: "transform-10-/Concat_17:0"
+    scale_param {
+    "InputShapes": "464x5x5"
+    "OutputShape": "464x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "486"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_28"
+  type: "Reshape"
+  bottom: "transform-10-/Concat_17:0"
+  top: "/Reshape_28:0"
+    scale_param {
+    "InputShapes": "464x5x5"
+    "OutputShape": "2x232x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "487"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-9-/Reshape_28"
+  type: "Transform"
+  bottom: "/Reshape_28:0"
+  top: "transform-9-/Reshape_28:0"
+    scale_param {
+    "InputShapes": "2x232x5x5"
+    "OutputShape": "2x232x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "488"
+
+  }
+
+}
+layer {
+  name: "Transpose: /Transpose_14"
+  type: "Transpose"
+  bottom: "transform-9-/Reshape_28:0"
+  top: "/Transpose_14:0"
+    scale_param {
+    "InputShapes": "2x232x5x5"
+    "OutputShape": "232x2x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "489"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-8-/Transpose_14"
+  type: "Transform"
+  bottom: "/Transpose_14:0"
+  top: "transform-8-/Transpose_14:0"
+    scale_param {
+    "InputShapes": "232x2x5x5"
+    "OutputShape": "232x2x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "490"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_29"
+  type: "Reshape"
+  bottom: "transform-8-/Transpose_14:0"
+  top: "/Reshape_29:0"
+    scale_param {
+    "InputShapes": "232x2x5x5"
+    "OutputShape": "464x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "491"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_30"
+  type: "StrideSlice"
+  bottom: "/Reshape_29:0"
+  top: "/Slice_30:0"
+    scale_param {
+    "InputShapes": "464x5x5"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "492"
+
+  }
+
+}
+layer {
+  name: "StrideSlice: /Slice_31"
+  type: "StrideSlice"
+  bottom: "/Reshape_29:0"
+  top: "/Slice_31:0"
+    scale_param {
+    "InputShapes": "464x5x5"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "36.25KB"
+    "ScheduleId": "493"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-5-/Slice_30"
+  type: "Transform"
+  bottom: "/Slice_30:0"
+  top: "transform-5-/Slice_30:0"
+    scale_param {
+    "InputShapes": "232x5x5"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "6.25KB"
+    "ScheduleId": "494"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-7-/Slice_31"
+  type: "Transform"
+  bottom: "/Slice_31:0"
+  top: "transform-7-/Slice_31:0"
+    scale_param {
+    "InputShapes": "232x5x5"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "6.25KB"
+    "ScheduleId": "495"
+
+  }
+
+}
+layer {
+  name: "Conv2D: /stage4_3_branch2_0_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "transform-7-/Slice_31:0"
+  top: "/stage4_3_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "232x5x5, 232x232x1x1, 232"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage4_3_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage4_3_branch2_0_bn.layer.bias.uid68:0"
+    "RuntimeMemory": "6.25KB"
+    "ScheduleId": "496"
+
+  }
+  blobs {
+    shape {
+      dim: 232
+      dim: 232
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 232
+    }
+  }
+}
+layer {
+  name: "Relu: /stage4_3_branch2_2/Relu"
+  type: "Relu"
+  bottom: "/stage4_3_branch2_2/Relu:0"
+  top: "/stage4_3_branch2_2/Relu:0"
+    scale_param {
+    "InputShapes": "232x5x5"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage4_3_branch2_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage4_3_branch2_0_bn.layer.bias.uid68:0"
+    "RuntimeMemory": "6.25KB"
+    
+  }
+
+}
+layer {
+  name: "Conv2D: /stage4_3_branch2_3_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage4_3_branch2_2/Relu:0"
+  top: "/stage4_3_branch2_3_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "232x5x5, 232x1x3x3, 232"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [-4.0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage4_3_branch2_3_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage4_3_branch2_3_bn.layer.bias.uid69:0"
+    "RuntimeMemory": "6.25KB"
+    "ScheduleId": "497"
+
+  }
+  blobs {
+    shape {
+      dim: 232
+      dim: 1
+      dim: 3
+      dim: 3
+    }
+  }
+  blobs {
+    shape {
+      dim: 232
+    }
+  }
+}
+layer {
+  name: "Conv2D: /stage4_3_branch2_5_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "/stage4_3_branch2_3_bn/layer/Conv:0"
+  top: "/stage4_3_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "232x5x5, 232x232x1x1, 232"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/stage4_3_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage4_3_branch2_5_bn.layer.bias.uid70:0"
+    "RuntimeMemory": "6.25KB"
+    "ScheduleId": "498"
+
+  }
+  blobs {
+    shape {
+      dim: 232
+      dim: 232
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 232
+    }
+  }
+}
+layer {
+  name: "Relu: /stage4_3_branch2_7/Relu"
+  type: "Relu"
+  bottom: "/stage4_3_branch2_7/Relu:0"
+  top: "/stage4_3_branch2_7/Relu:0"
+    scale_param {
+    "InputShapes": "232x5x5"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/stage4_3_branch2_5_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.stage4_3_branch2_5_bn.layer.bias.uid70:0"
+    "RuntimeMemory": "6.25KB"
+    
+  }
+
+}
+layer {
+  name: "Transform: transform-6-(F)/stage4_3_branch2_5_bn/layer/Conv"
+  type: "Transform"
+  bottom: "/stage4_3_branch2_7/Relu:0"
+  top: "transform-6-(F)/stage4_3_branch2_5_bn/layer/Conv:0"
+    scale_param {
+    "InputShapes": "232x5x5"
+    "OutputShape": "232x5x5"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "6.25KB"
+    "ScheduleId": "499"
+
+  }
+
+}
+layer {
+  name: "Concat: /Concat_18"
+  type: "Concat"
+  bottom: "transform-5-/Slice_30:0"
+  bottom: "transform-6-(F)/stage4_3_branch2_5_bn/layer/Conv:0"
+  top: "/Concat_18:0"
+    scale_param {
+    "InputShapes": "232x5x5, 232x5x5"
+    "OutputShape": "464x5x5"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "11.72KB"
+    "ScheduleId": "500"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-4-/Concat_18"
+  type: "Transform"
+  bottom: "/Concat_18:0"
+  top: "transform-4-/Concat_18:0"
+    scale_param {
+    "InputShapes": "464x5x5"
+    "OutputShape": "464x5x5"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "501"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_30"
+  type: "Reshape"
+  bottom: "transform-4-/Concat_18:0"
+  top: "/Reshape_30:0"
+    scale_param {
+    "InputShapes": "464x5x5"
+    "OutputShape": "2x232x5x5"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "502"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-3-/Reshape_30"
+  type: "Transform"
+  bottom: "/Reshape_30:0"
+  top: "transform-3-/Reshape_30:0"
+    scale_param {
+    "InputShapes": "2x232x5x5"
+    "OutputShape": "2x232x5x5"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "503"
+
+  }
+
+}
+layer {
+  name: "Transpose: /Transpose_15"
+  type: "Transpose"
+  bottom: "transform-3-/Reshape_30:0"
+  top: "/Transpose_15:0"
+    scale_param {
+    "InputShapes": "2x232x5x5"
+    "OutputShape": "232x2x5x5"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "504"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-2-/Transpose_15"
+  type: "Transform"
+  bottom: "/Transpose_15:0"
+  top: "transform-2-/Transpose_15:0"
+    scale_param {
+    "InputShapes": "232x2x5x5"
+    "OutputShape": "232x2x5x5"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "72.50KB"
+    "ScheduleId": "505"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Reshape_31"
+  type: "Reshape"
+  bottom: "transform-2-/Transpose_15:0"
+  top: "/Reshape_31:0"
+    scale_param {
+    "InputShapes": "232x2x5x5"
+    "OutputShape": "464x5x5"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "73.00KB"
+    "ScheduleId": "506"
+
+  }
+
+}
+layer {
+  name: "Transform: transform-1-/Reshape_31"
+  type: "Transform"
+  bottom: "/Reshape_31:0"
+  top: "transform-1-/Reshape_31:0"
+    scale_param {
+    "InputShapes": "464x5x5"
+    "OutputShape": "464x5x5"
+    "Quantize[mn,mx]": [0, 4.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "11.72KB"
+    "ScheduleId": "507"
+
+  }
+
+}
+layer {
+  name: "Conv2D: /conv5_0_bn/layer/Conv"
+  type: "Convolution"
+  bottom: "transform-1-/Reshape_31:0"
+  top: "/conv5_2/Relu:0"
+    scale_param {
+    "InputShapes": "464x5x5, 1024x464x1x1, 1024"
+    "OutputShape": "1024x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 16
+    "ConstInputs": "/conv5_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.conv5_0_bn.layer.bias.uid71:0"
+    "RuntimeMemory": "25.00KB"
+    "ScheduleId": "508"
+
+  }
+  blobs {
+    shape {
+      dim: 1024
+      dim: 464
+      dim: 1
+      dim: 1
+    }
+  }
+  blobs {
+    shape {
+      dim: 1024
+    }
+  }
+}
+layer {
+  name: "Relu: /conv5_2/Relu"
+  type: "Relu"
+  bottom: "/conv5_2/Relu:0"
+  top: "/conv5_2/Relu:0"
+    scale_param {
+    "InputShapes": "1024x5x5"
+    "OutputShape": "1024x5x5"
+    "Quantize[mn,mx]": [0, 2.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/conv5_0_bn/WeightsSymmetricQuantizer:0"
+    "ConstInputs": "Variable.conv5_0_bn.layer.bias.uid71:0"
+    "RuntimeMemory": "25.00KB"
+    
+  }
+
+}
+layer {
+  name: "ReduceMean: /GlobalAveragePool"
+  type: "ReduceMean"
+  bottom: "/conv5_2/Relu:0"
+  top: "/GlobalAveragePool:0"
+    scale_param {
+    "InputShapes": "1024x5x5"
+    "OutputShape": "1024x1x1"
+    "Quantize[mn,mx]": [0, 1.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "1.00KB"
+    "ScheduleId": "509"
+
+  }
+
+}
+layer {
+  name: "Reshape: /Flatten"
+  type: "Reshape"
+  bottom: "/GlobalAveragePool:0"
+  top: "/Flatten:0"
+    scale_param {
+    "InputShapes": "1024x1x1"
+    "OutputShape": "1024"
+    "Quantize[mn,mx]": [0, 1.0]
+    "QuantizeBits": 8
+    "HasScratch": "true"
+    
+    "RuntimeMemory": "1.00KB"
+    "ScheduleId": "510"
+
+  }
+
+}
+layer {
+  name: "MatMulBias: /fc/layer/Gemm"
+  type: "MatMulBias"
+  bottom: "/Flatten:0"
+  top: "/fc/layer/Gemm:0"
+    scale_param {
+    "InputShapes": "1024, 1024x8, 8"
+    "OutputShape": "8"
+    "Quantize[mn,mx]": [-16.0, 16.0]
+    "QuantizeBits": 8
+    "ConstInputs": "/fc/layer/Gemm_sr_adapted:0"
+    "ConstInputs": "Variable.fc.layer.bias.uid72:0"
+    "RuntimeMemory": "32B"
+    "ScheduleId": "511"
+
+  }
+  blobs {
+    shape {
+      dim: 1024
+      dim: 8
+    }
+  }
+  blobs {
+    shape {
+      dim: 8
+    }
+  }
+}
+layer {
+  name: "Transform: transform-0-/fc/layer/Gemm"
+  type: "Transform"
+  bottom: "/fc/layer/Gemm:0"
+  top: "transform-0-/fc/layer/Gemm:0"
+    scale_param {
+    "InputShapes": "8"
+    "OutputShape": "8"
+    "Quantize[mn,mx]": [-16.0, 16.0]
+    "QuantizeBits": 8
+    
+    "RuntimeMemory": "32B"
+    "ScheduleId": "512"
+
+  }
+
+}
+layer {
+  name: "Output: Output.output.uid73"
+  type: "Output"
+  bottom: "transform-0-/fc/layer/Gemm:0"
+  
+    scale_param {
+    "InputShapes": "8"
+    
+    
+    
+    "RuntimeMemory": "0B"
+    "ScheduleId": "513"
+
+  }
+
+}
+layer{
+  name: "modelo"
+  type: "MemoryReport"
+  scale_param {
+   
+    RuntimeMemoryPhysicalSize: "371.00KB"
+    ModelMemoryPhysicalSize: "1.51MB"
+    ReservedMemory: "1.00KB"
+    MemoryUsage: "1.87MB"
+    TotalMemoryAvailableOnChip: "8.00MB"
+    MemoryUtilization: "24%"
+    FitInChip: "true"
+    InputPersistent: "true"
+    Hash: "modelo"
+    InputPersistenceCost: "79.00KB"
+      
+   LargestLayer: "(F)/conv1_0_bn/layer/Conv"
+  }
+}

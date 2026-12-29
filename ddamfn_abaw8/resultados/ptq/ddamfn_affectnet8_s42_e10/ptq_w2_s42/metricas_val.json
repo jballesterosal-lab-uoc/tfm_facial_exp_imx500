@@ -1,0 +1,137 @@
+{
+  "n": 18262,
+  "f1_macro": 0.053523006068953646,
+  "exactitud": 0.27236885335669697,
+  "por_clase": {
+    "Neutral": {
+      "soporte": 4974,
+      "precision": 0.2724136042499589,
+      "exhaustividad": 1.0,
+      "f1": 0.42818404855162917
+    },
+    "Anger": {
+      "soporte": 352,
+      "precision": 0.0,
+      "exhaustividad": 0.0,
+      "f1": 0.0
+    },
+    "Disgust": {
+      "soporte": 158,
+      "precision": 0.0,
+      "exhaustividad": 0.0,
+      "f1": 0.0
+    },
+    "Fear": {
+      "soporte": 306,
+      "precision": 0.0,
+      "exhaustividad": 0.0,
+      "f1": 0.0
+    },
+    "Happiness": {
+      "soporte": 2525,
+      "precision": 0.0,
+      "exhaustividad": 0.0,
+      "f1": 0.0
+    },
+    "Sadness": {
+      "soporte": 4520,
+      "precision": 0.0,
+      "exhaustividad": 0.0,
+      "f1": 0.0
+    },
+    "Surprise": {
+      "soporte": 694,
+      "precision": 0.0,
+      "exhaustividad": 0.0,
+      "f1": 0.0
+    },
+    "Other": {
+      "soporte": 4733,
+      "precision": 0.0,
+      "exhaustividad": 0.0,
+      "f1": 0.0
+    }
+  },
+  "matriz_confusion": [
+    [
+      4974,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      352,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      158,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      306,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      2524,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      4519,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      694,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      4732,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  ]
+}

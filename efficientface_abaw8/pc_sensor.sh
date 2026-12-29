@@ -3,10 +3,13 @@
 # Va al sensor ptq_mse con la calibración 42 de la semilla 42 de cada modelo (decisión del 10/12/2026).
 # El PC prepara y publica; la instalación, las pruebas y el análisis se hacen en la Raspberry Pi (pi_sensor.sh).
 #
-#   bash pc_sensor.sh preparar      # crea o completa sensor_pi/ (paquetes de inyección, modelos, manifiesto)
+#   bash pc_sensor.sh preparar [modelo…]    # crea o completa sensor_pi/ (paquetes de inyección, modelos, manifiesto)
+#                                   # por defecto, efficientface y mobilenetv2; también ddamfn_affectnet8 y
+#                                   # efficientface_affectnet8 (comparación ampliada, 26/12/2026)
 #   bash pc_sensor.sh repositorio   # copia el código de efficientface_abaw8 y sensor_pi/ al clon y hace commit local
 #   bash pc_sensor.sh publicar      # comprueba los commits pendientes y hace git push
-#   bash pc_sensor.sh empaquetar    # sensor_pi_tensores.tar con los tensores, para llevarlos en un USB
+#   bash pc_sensor.sh empaquetar [modelo…]  # .tar para el USB: tensores y modelos que no se publican. Sin modelos,
+#                                   # todo (sensor_pi_tensores.tar); con ellos, solo esos
 #   bash pc_sensor.sh recoger       # git pull y copia de los resultados de la Pi a sensor_pi/ (carpeta local)
 #
 # Repositorio: el público tfm_facial_exp_imx500, clonado en $REPO (por defecto ~/tfm_facial_exp_imx500). Su
@@ -21,7 +24,15 @@
 # Las rutas de los datos son las de lanzar_ptq.sh (variables particiones, expr y recortes). preparar usa
 # preparar_subconjunto_sensor.py (cadena del 28/11) sin cambios: 2.400 fotogramas del test en proporción a cada
 # clase con un mínimo de 150, semilla 42, bytes en orden CHW (el del paquete del piloto) y referencias fp32,
-# ptq_torch y ptq_onnx. Los dos modelos comparten fotogramas y bytes; preparar lo comprueba.
+# ptq_torch y ptq_onnx. Todos los modelos comparten fotogramas, y los que tienen la misma resolución de entrada,
+# también bytes (160 × 160 en MobileNetV2 y EfficientFace; 112 × 112 en DDAMFN); preparar lo comprueba.
+#
+# DDAMFN (AffectNet-8): VARIANTE=mp_w75_s42 si ptq_mse no cabe en la cámara. Su referencia ONNX tarda unos 3,3 s por
+# fotograma de uno en uno (unas 2,5 h); se intenta en lotes de LOTE_ONNX_DDAMFN (32), que solo se usan si dan
+# exactamente lo mismo. No lo prepares mientras corre la PTQ: la RAM va al límite y la PTQ reescribe pred_test.npz.
+#
+# Los modelos que parten de pesos de terceros derivados de MS-Celeb-1M (DDAMFN y EfficientFace con AffectNet-8) no se
+# publican: su packerOut.zip va a la Pi en el .tar, con los tensores, y repositorio y publicar lo bloquean.
 set -euo pipefail
 cd "$(dirname "$0")"
 particiones="${particiones:-../tfm_facial_imx500/datos_abaw_v2/particiones.json}"
@@ -30,11 +41,14 @@ recortes="${recortes:-$HOME/datasets/abaw8_alineados}"
 export TORCH_HOME="${TORCH_HOME:-/tmp/tfm-abaw8-torch}"
 VARIANTE=${VARIANTE:-ptq_mse_s42}
 DESTINO=sensor_pi
-TAR=${TAR:-sensor_pi_tensores.tar}
+TAR=${TAR:-}
+LOTE_ONNX_DDAMFN=${LOTE_ONNX_DDAMFN:-32}
 REPO=${REPO:-$HOME/tfm_facial_exp_imx500}
 CUANT=../tfm_facial_imx500/cuantizacion
 export PYTHONPATH="$CUANT:../tfm_facial_imx500${PYTHONPATH:+:$PYTHONPATH}"
-MODELOS=(efficientface mobilenetv2)
+MODELOS=(efficientface mobilenetv2)      # los de preparar sin argumentos
+CONOCIDOS=(efficientface mobilenetv2 efficientface_affectnet8 ddamfn_affectnet8)
+PRIVADOS='(^|/)modelos/(ddamfn|efficientface_affectnet8)_[^/]*/packerOut\.zip$'   # rutas que no se publican
 # Scripts que usa la Pi, con su ruta relativa a sensor_pi/ (la misma en el PC, en el clon y en la Pi)
 SCRIPTS_PI=(../pi_sensor.sh ../resumir_sensor.py
             ../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py
@@ -45,11 +59,29 @@ SCRIPTS_PI=(../pi_sensor.sh ../resumir_sensor.py
 COMUNES=(abaw.py metricas.py modelo_facial.py)
 # Resultados ligeros de efficientface_abaw8 que se publican (sin pesos, ONNX, predicciones ni paquetes)
 EXT_LIGERAS='json|md|csv|log|txt|png|pdf|xml|pbtxt'
+PRIVADOS_MANIFIESTO='  modelos/(ddamfn|efficientface_affectnet8)_[^/]*/packerOut\.zip$'   # los mismos, en el manifiesto
+
+comprobar_nombres() {  # comprobar_nombres <modelo…>: todos conocidos
+  local m
+  for m in "$@"; do
+    if [[ " ${CONOCIDOS[*]} " != *" $m "* ]]; then echo "Modelo desconocido: $m (usa ${CONOCIDOS[*]})" >&2; exit 1; fi
+  done
+}
+
+carpeta_ptq() {  # carpeta_ptq <modelo>: PTQ de la semilla 42, época 10
+  case "$1" in
+    ddamfn_*) echo "../ddamfn_abaw8/resultados/ptq/${1}_s42_e10" ;;
+    *) echo "resultados/ptq/${1}_s42_e10" ;;
+  esac
+}
 
 preparar() {
+  if [ "$#" -gt 0 ]; then comprobar_nombres "$@"; MODELOS=("$@"); fi
   mkdir -p "$DESTINO"/{modelos,paquetes}
   for m in "${MODELOS[@]}"; do
-    local run="resultados/ptq/${m}_s42_e10" nombre="${m}_${VARIANTE}"
+    local run nombre="${m}_${VARIANTE}" lote_onnx=1
+    run=$(carpeta_ptq "$m")
+    if [[ "$m" == ddamfn_* ]]; then lote_onnx=$LOTE_ONNX_DDAMFN; fi
     local paquete="$DESTINO/paquetes/$nombre" modelo="$DESTINO/modelos/$nombre"
     if [ ! -e "$run/$VARIANTE/conversor/packerOut.zip" ]; then
       echo "Falta $run/$VARIANTE/conversor/packerOut.zip" >&2; exit 1
@@ -62,6 +94,7 @@ preparar() {
         --partitions "$particiones" --expr-root "$expr" \
         --images "$recortes/cropped_aligned" "$recortes/cropped_aligned_new_50_vids" \
         --salida "$paquete" --disposicion chw --n 2400 --min-por-clase 150 --semilla 42 --onnx \
+        --lote-onnx "$lote_onnx" \
         2>&1 | tee "$DESTINO/preparar_${nombre}.log"
     fi
     mkdir -p "$modelo"
@@ -95,22 +128,28 @@ if datos["packerOut_sha256"] != sha(run / variante.name / "conversor" / "packerO
 print(f"{modelo.name}: packerOut {datos['packerOut_sha256'][:12]}…, memoria {datos['memoria']['Memory Usage']}")
 PY
   done
-  python - "$DESTINO/paquetes" "${MODELOS[@]/%/_$VARIANTE}" <<'PY'
+  python - "$DESTINO/paquetes" <<'PY'
 import json, sys
 from pathlib import Path
-base, nombres = Path(sys.argv[1]), sys.argv[2:]
-paquetes = {n: json.loads((base / n / "test.json").read_text(encoding="utf-8")) for n in nombres}
-claves = ("image_id", "expected_index", "tensor_sha256", "video", "frame", "grupo")
+base = Path(sys.argv[1])   # todos los paquetes de sensor_pi/, no solo los preparados ahora
+paquetes = {f.parent.name: json.loads(f.read_text(encoding="utf-8")) for f in sorted(base.glob("*/test.json"))}
+nombres = list(paquetes)
+claves = ("image_id", "expected_index", "video", "frame", "grupo")
 filas = {n: [tuple(s[k] for k in claves) for s in p["samples"]] for n, p in paquetes.items()}
-primero = filas[nombres[0]]
-for n in nombres[1:]:
-    if filas[n] != primero:
-        raise SystemExit(f"{n}: los fotogramas o los bytes no coinciden con {nombres[0]}")
+huellas = {n: [s["tensor_sha256"] for s in p["samples"]] for n, p in paquetes.items()}
+por_tam = {}   # tamaño de entrada -> primer paquete con ese tamaño
+for n in nombres:
+    if filas[n] != filas[nombres[0]]:
+        raise SystemExit(f"{n}: los fotogramas no coinciden con {nombres[0]}")
+    ref = por_tam.setdefault(tuple(paquetes[n]["input_shape_chw"]), n)
+    if huellas[n] != huellas[ref]:
+        raise SystemExit(f"{n}: los bytes no coinciden con {ref}, que tiene la misma resolución de entrada")
 for n, p in paquetes.items():
     r = p["reference_metrics"]
     print(f"{n}: {len(p['samples'])} fotogramas; F1 macro en el subconjunto (PC): "
           + ", ".join(f"{k} {v['f1_macro']:.4f}" for k, v in r.items()))
-print("Los dos paquetes tienen los mismos fotogramas y los mismos bytes")
+print(f"Los {len(nombres)} paquetes tienen los mismos fotogramas y, con la misma resolución de entrada, los mismos bytes ("
+      + ", ".join(f"{t[1]} × {t[2]}: {sum(tuple(p['input_shape_chw']) == t for p in paquetes.values())}" for t in por_tam) + ")")
 PY
   for s in scripts pi_sensor.sh; do  # restos de la versión anterior (copias): ya no se usan
     [ -e "$DESTINO/$s" ] && echo "AVISO $DESTINO/$s es de la versión anterior y ya no se usa: bórralo" >&2
@@ -133,12 +172,12 @@ comprobar_clon() {
 # Revisa una lista de rutas (relativas a la raíz del clon) y falla si alguna no debe publicarse
 revisar_rutas() {
   local malas tens imgs
-  tens=$(printf '%s\n' "$1" | grep -E '(^|/)tensores/|\.(bin|tar)$' || true)
+  tens=$(printf '%s\n' "$1" | grep -E "(^|/)tensores/|\.(bin|tar)\$|$PRIVADOS" || true)
   imgs=$(printf '%s\n' "$1" | grep -iE '\.(png|jpe?g|bmp|webp)$' \
          | grep -vE '^(efficientface_abaw8|tfm_facial_imx500)/resultados/' || true)
   malas=$(printf '%s\n%s\n' "$tens" "$imgs" | sed '/^$/d')
   if [ -n "$malas" ]; then
-    echo "ERROR: estos archivos no deben publicarse (tensores, .bin, .tar o imágenes fuera de resultados/):" >&2
+    echo "ERROR: estos archivos no deben publicarse (tensores, .bin, .tar, modelos con pesos de terceros o imágenes fuera de resultados/):" >&2
     echo "$malas" >&2
     return 1
   fi
@@ -235,18 +274,21 @@ repositorio() {
   copiar_a "$ef" "${ligeros[@]}"
   # 3. sensor_pi/: modelos, paquetes sin tensores y manifiesto (los resultados vienen de la Pi, no del PC)
   local sensor=()
-  mapfile -t sensor < <(find "$DESTINO/modelos" "$DESTINO/paquetes" -type f -not -path '*/tensores/*'; \
+  mapfile -t sensor < <(find "$DESTINO/modelos" "$DESTINO/paquetes" -type f -not -path '*/tensores/*' \
+                          | grep -vE "$PRIVADOS"; \
                         echo "$DESTINO/MANIFIESTO.sha256")
   copiar_a "$ef" "${sensor[@]}"
   printf '%s\n' '# Recortes de caras de Aff-Wild2: no se suben; van a la Pi en un USB (pc_sensor.sh empaquetar)' \
     'paquetes/*/tensores/' '*.tar' 'preparar_*.log' '# Generado en la Pi por imx500-package' 'modelos/*/network.rpk' \
+    '# Modelos con pesos de terceros derivados de MS-Celeb-1M: no se suben; van a la Pi en el USB' \
+    'modelos/ddamfn_*/packerOut.zip' 'modelos/efficientface_affectnet8_*/packerOut.zip' \
     > "$ef/$DESTINO/.gitignore"
   [ -e "$REPO/.gitignore" ] || printf '%s\n' '# Recortes de caras de Aff-Wild2: nunca en el repositorio' \
     '**/tensores/' '*.tar' '__pycache__/' > "$REPO/.gitignore"
   # Sin conversión de fin de línea: los archivos deben llegar a la Pi idénticos a los del manifiesto
   [ -e "$REPO/.gitattributes" ] || printf '* -text\n' > "$REPO/.gitattributes"
   # 4. Comprobaciones en el clon: lo que usará la Pi es idéntico a lo del PC
-  (cd "$ef/$DESTINO" && grep -v '/tensores/' MANIFIESTO.sha256 | sha256sum -c --quiet -) \
+  (cd "$ef/$DESTINO" && grep -v '/tensores/' MANIFIESTO.sha256 | grep -vE "$PRIVADOS_MANIFIESTO" | sha256sum -c --quiet -) \
     || { echo "ERROR: el clon no coincide con el manifiesto (¿cuantizacion/ distinta en tfm_facial_imx500/?)" >&2
          deshacer_copia; }
   local c
@@ -260,7 +302,7 @@ repositorio() {
   revisar_rutas "$(git -C "$REPO" diff --cached --name-only --diff-filter=AM)" || deshacer_copia
   if git -C "$REPO" diff --cached --quiet; then echo "Sin cambios que guardar"
   else
-    git -C "$REPO" commit -q -m "EfficientFace, PTQ de los dos modelos y evaluación de $VARIANTE en el IMX500 ($(date -I))"
+    git -C "$REPO" commit -q -m "EfficientFace, PTQ de los dos modelos y evaluación en el IMX500 ($(date -I))"
     git -C "$REPO" show --stat --format='%h %s' HEAD | tail -n 3
   fi
   echo "Revisa lo que se va a publicar (git -C $REPO log --stat @{u}..) y luego: bash pc_sensor.sh publicar"
@@ -278,8 +320,21 @@ publicar() {
 
 empaquetar() {
   if [ ! -e "$DESTINO/MANIFIESTO.sha256" ]; then echo "Primero: bash pc_sensor.sh preparar" >&2; exit 1; fi
-  (cd "$DESTINO" && find paquetes -path '*/tensores/*' -type f -print0 | sort -z | tar --null -T - -cf "../$TAR")
-  echo "$TAR: $(du -h "$TAR" | cut -f1), $(tar -tf "$TAR" | wc -l) tensores"
+  local m filtro='.*'
+  if [ "$#" -gt 0 ]; then
+    comprobar_nombres "$@"
+    filtro=$(printf '|%s' "$@")
+    # modelos/<modelo>_<variante>/… y paquetes/<modelo>_<variante>/…; la variante empieza por ptq, mp o gptq
+    filtro="^(modelos|paquetes)/(${filtro:1})_(ptq|mp|gptq)[^/]*/"
+    TAR=${TAR:-sensor_pi_tensores_$(IFS=_; echo "$*").tar}
+  fi
+  TAR=${TAR:-sensor_pi_tensores.tar}
+  local lista
+  lista=$(cd "$DESTINO" && find modelos paquetes -type f | grep -E "/tensores/|$PRIVADOS" | { grep -E "$filtro" || true; } | LC_ALL=C sort)
+  if [ -z "$lista" ]; then echo "No hay nada que empaquetar: bash pc_sensor.sh preparar $*" >&2; exit 1; fi
+  printf '%s\n' "$lista" | (cd "$DESTINO" && tar -T - -cf "../$TAR")
+  echo "$TAR: $(du -h "$TAR" | cut -f1), $(grep -c /tensores/ <<< "$lista" || true) tensores y" \
+       "$(grep -cE "$PRIVADOS" <<< "$lista" || true) modelos que no se publican"
   sha256sum "$TAR" | tee "$TAR.sha256"
   echo "Copia $TAR al USB. En la Pi: tar -xf <USB>/$TAR -C ~/tfm_facial_exp_imx500/efficientface_abaw8/$DESTINO"
 }
@@ -299,10 +354,10 @@ recoger() {
 }
 
 case "${1:-}" in
-  preparar) preparar ;;
+  preparar) shift; preparar "$@" ;;
   repositorio) repositorio ;;
   publicar) publicar ;;
-  empaquetar) empaquetar ;;
+  empaquetar) shift; empaquetar "$@" ;;
   recoger) recoger ;;
-  *) echo "Uso: bash pc_sensor.sh preparar|repositorio|publicar|empaquetar|recoger" >&2; exit 1 ;;
+  *) echo "Uso: bash pc_sensor.sh preparar [modelo…]|repositorio|publicar|empaquetar [modelo…]|recoger" >&2; exit 1 ;;
 esac

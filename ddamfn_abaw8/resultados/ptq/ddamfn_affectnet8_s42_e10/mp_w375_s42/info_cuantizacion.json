@@ -1,0 +1,2765 @@
+{
+  "variante": "mp_w375",
+  "semilla_calib": 42,
+  "metodo": "ptq",
+  "act": "MSE",
+  "pesos": "MSE",
+  "mp": 0.375,
+  "descripcion": "Precisión mixta de pesos, 37,5 % de W8",
+  "config_cuantizacion": {
+    "act": "MSE",
+    "pesos": "MSE",
+    "z_threshold": 16.0
+  },
+  "ru_max_bytes_pesos": 4059168.0,
+  "objetivo_bytes_pesos": 1522188.0,
+  "segundos_cuantizacion": 1671.5,
+  "mct": {
+    "final_resource_utilization": {
+      "weights_memory": 1522176.0,
+      "activation_memory": Infinity,
+      "total_memory": Infinity,
+      "bops": Infinity
+    },
+    "mixed_precision_cfg": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      2,
+      2,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      2,
+      2,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      2,
+      2,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      2,
+      2,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      0,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      0,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      0,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      0,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      1,
+      2,
+      2,
+      1,
+      1,
+      0,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      0,
+      1,
+      2,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      0,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1
+    ]
+  },
+  "bits": {
+    "parametros_por_bits": {
+      "2": 2272256,
+      "4": 1665600,
+      "8": 121312
+    },
+    "bytes_pesos_teoricos": 1522176.0,
+    "parametros_no_cuantizados": 70640,
+    "activaciones_por_bits": {
+      "8": 800,
+      "16": 61
+    },
+    "capas": [
+      {
+        "capa": "features_0_conv_bn",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 1728,
+        "niveles_max_canal": 27
+      },
+      {
+        "capa": "features_0_prelu_lineal",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 64,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_0_prelu_positiva",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 64,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_1_conv_bn",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 576,
+        "niveles_max_canal": 9
+      },
+      {
+        "capa": "features_1_prelu_lineal",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 64,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_1_prelu_positiva",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 64,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_2_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 8192,
+        "niveles_max_canal": 42
+      },
+      {
+        "capa": "features_2_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 128,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_2_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 128,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_2_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 576,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_2_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 800,
+        "niveles_max_canal": 25
+      },
+      {
+        "capa": "features_2_conv_dw_mixed_depthwise_conv_2",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 1568,
+        "niveles_max_canal": 44
+      },
+      {
+        "capa": "features_2_ca_conv1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 1024,
+        "niveles_max_canal": 69
+      },
+      {
+        "capa": "features_2_ca_conv2",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1024,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_2_ca_conv3",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1024,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_2_project_conv_bn",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 8192,
+        "niveles_max_canal": 75
+      },
+      {
+        "capa": "features_3_model_0_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 8192,
+        "niveles_max_canal": 15
+      },
+      {
+        "capa": "features_3_model_0_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 128,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_3_model_0_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 128,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_3_model_0_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 864,
+        "niveles_max_canal": 9
+      },
+      {
+        "capa": "features_3_model_0_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 800,
+        "niveles_max_canal": 25
+      },
+      {
+        "capa": "features_3_model_0_ca_conv1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 1024,
+        "niveles_max_canal": 41
+      },
+      {
+        "capa": "features_3_model_0_ca_conv2",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1024,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_3_model_0_ca_conv3",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1024,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_3_model_0_project_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 8192,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_3_model_1_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 8192,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_3_model_1_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 128,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_3_model_1_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 128,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_3_model_1_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 864,
+        "niveles_max_canal": 9
+      },
+      {
+        "capa": "features_3_model_1_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 800,
+        "niveles_max_canal": 25
+      },
+      {
+        "capa": "features_3_model_1_ca_conv1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 1024,
+        "niveles_max_canal": 66
+      },
+      {
+        "capa": "features_3_model_1_ca_conv3",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1024,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_3_model_1_ca_conv2",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1024,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_3_model_1_project_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 8192,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_3_model_2_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 8192,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_3_model_2_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 128,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_3_model_2_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 128,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_3_model_2_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 864,
+        "niveles_max_canal": 9
+      },
+      {
+        "capa": "features_3_model_2_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 800,
+        "niveles_max_canal": 25
+      },
+      {
+        "capa": "features_3_model_2_ca_conv1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 1024,
+        "niveles_max_canal": 69
+      },
+      {
+        "capa": "features_3_model_2_ca_conv3",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1024,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_3_model_2_ca_conv2",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1024,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_3_model_2_project_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 8192,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_3_model_3_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 8192,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_3_model_3_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 128,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_3_model_3_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 128,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_3_model_3_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 864,
+        "niveles_max_canal": 9
+      },
+      {
+        "capa": "features_3_model_3_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 800,
+        "niveles_max_canal": 25
+      },
+      {
+        "capa": "features_3_model_3_ca_conv1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 1024,
+        "niveles_max_canal": 84
+      },
+      {
+        "capa": "features_3_model_3_ca_conv2",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1024,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_3_model_3_ca_conv3",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1024,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_3_model_3_project_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 8192,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_3_model_4_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 8192,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_3_model_4_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 128,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_3_model_4_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 128,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_3_model_4_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 864,
+        "niveles_max_canal": 9
+      },
+      {
+        "capa": "features_3_model_4_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 800,
+        "niveles_max_canal": 13
+      },
+      {
+        "capa": "features_3_model_4_ca_conv1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 1024,
+        "niveles_max_canal": 80
+      },
+      {
+        "capa": "features_3_model_4_ca_conv2",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1024,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_3_model_4_ca_conv3",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1024,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_3_model_4_project_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 8192,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_3_model_5_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 8192,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_3_model_5_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 128,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_3_model_5_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 128,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_3_model_5_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 864,
+        "niveles_max_canal": 9
+      },
+      {
+        "capa": "features_3_model_5_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 800,
+        "niveles_max_canal": 25
+      },
+      {
+        "capa": "features_3_model_5_ca_conv1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 1024,
+        "niveles_max_canal": 79
+      },
+      {
+        "capa": "features_3_model_5_ca_conv2",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1024,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_3_model_5_ca_conv3",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 1024,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_3_model_5_project_conv_bn",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 8192,
+        "niveles_max_canal": 95
+      },
+      {
+        "capa": "features_3_model_6_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 8192,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_3_model_6_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 128,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_3_model_6_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 128,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_3_model_6_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 864,
+        "niveles_max_canal": 9
+      },
+      {
+        "capa": "features_3_model_6_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 800,
+        "niveles_max_canal": 24
+      },
+      {
+        "capa": "features_3_model_6_ca_conv1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 1024,
+        "niveles_max_canal": 72
+      },
+      {
+        "capa": "features_3_model_6_ca_conv2",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1024,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_3_model_6_ca_conv3",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1024,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_3_model_6_project_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 8192,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_3_model_7_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 8192,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_3_model_7_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 128,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_3_model_7_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 128,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_3_model_7_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 864,
+        "niveles_max_canal": 9
+      },
+      {
+        "capa": "features_3_model_7_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 800,
+        "niveles_max_canal": 25
+      },
+      {
+        "capa": "features_3_model_7_ca_conv1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 1024,
+        "niveles_max_canal": 87
+      },
+      {
+        "capa": "features_3_model_7_ca_conv2",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1024,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_3_model_7_ca_conv3",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1024,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_3_model_7_project_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 8192,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_3_model_8_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 8192,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_3_model_8_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 128,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_3_model_8_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 128,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_3_model_8_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 864,
+        "niveles_max_canal": 9
+      },
+      {
+        "capa": "features_3_model_8_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 800,
+        "niveles_max_canal": 24
+      },
+      {
+        "capa": "features_3_model_8_ca_conv1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 1024,
+        "niveles_max_canal": 77
+      },
+      {
+        "capa": "features_3_model_8_ca_conv2",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1024,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_3_model_8_ca_conv3",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1024,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_3_model_8_project_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 8192,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_4_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 16384,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_4_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_4_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_4_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1152,
+        "niveles_max_canal": 9
+      },
+      {
+        "capa": "features_4_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1600,
+        "niveles_max_canal": 13
+      },
+      {
+        "capa": "features_4_conv_dw_mixed_depthwise_conv_2",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 3136,
+        "niveles_max_canal": 44
+      },
+      {
+        "capa": "features_4_ca_conv1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 2048,
+        "niveles_max_canal": 100
+      },
+      {
+        "capa": "features_4_ca_conv2",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 2048,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_4_ca_conv3",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 2048,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_4_project_conv_bn",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 32768,
+        "niveles_max_canal": 142
+      },
+      {
+        "capa": "features_5_model_0_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_0_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_0_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_0_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1728,
+        "niveles_max_canal": 9
+      },
+      {
+        "capa": "features_5_model_0_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1600,
+        "niveles_max_canal": 14
+      },
+      {
+        "capa": "features_5_model_0_ca_conv1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 2048,
+        "niveles_max_canal": 102
+      },
+      {
+        "capa": "features_5_model_0_ca_conv2",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 2048,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_5_model_0_ca_conv3",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 2048,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_5_model_0_project_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_1_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_1_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_1_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_1_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1728,
+        "niveles_max_canal": 9
+      },
+      {
+        "capa": "features_5_model_1_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1600,
+        "niveles_max_canal": 13
+      },
+      {
+        "capa": "features_5_model_1_ca_conv1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 2048,
+        "niveles_max_canal": 106
+      },
+      {
+        "capa": "features_5_model_1_ca_conv2",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 2048,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_5_model_1_ca_conv3",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 2048,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_5_model_1_project_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_2_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_2_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_2_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_2_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1728,
+        "niveles_max_canal": 9
+      },
+      {
+        "capa": "features_5_model_2_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1600,
+        "niveles_max_canal": 13
+      },
+      {
+        "capa": "features_5_model_2_ca_conv1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 2048,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_2_ca_conv3",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 2048,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_5_model_2_ca_conv2",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 2048,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_5_model_2_project_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_3_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_3_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_3_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_3_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1728,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_5_model_3_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1600,
+        "niveles_max_canal": 14
+      },
+      {
+        "capa": "features_5_model_3_ca_conv1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 2048,
+        "niveles_max_canal": 111
+      },
+      {
+        "capa": "features_5_model_3_ca_conv2",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 2048,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_5_model_3_ca_conv3",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 2048,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_5_model_3_project_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_4_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_4_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_4_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_4_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1728,
+        "niveles_max_canal": 9
+      },
+      {
+        "capa": "features_5_model_4_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1600,
+        "niveles_max_canal": 14
+      },
+      {
+        "capa": "features_5_model_4_ca_conv1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 2048,
+        "niveles_max_canal": 125
+      },
+      {
+        "capa": "features_5_model_4_ca_conv2",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 2048,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_5_model_4_ca_conv3",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 2048,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_5_model_4_project_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_5_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_5_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_5_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_5_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1728,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_5_model_5_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1600,
+        "niveles_max_canal": 14
+      },
+      {
+        "capa": "features_5_model_5_ca_conv1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 2048,
+        "niveles_max_canal": 120
+      },
+      {
+        "capa": "features_5_model_5_ca_conv2",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 2048,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_5_model_5_ca_conv3",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 2048,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_5_model_5_project_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_6_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_6_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_6_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_6_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1728,
+        "niveles_max_canal": 9
+      },
+      {
+        "capa": "features_5_model_6_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1600,
+        "niveles_max_canal": 14
+      },
+      {
+        "capa": "features_5_model_6_ca_conv1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 2048,
+        "niveles_max_canal": 15
+      },
+      {
+        "capa": "features_5_model_6_ca_conv2",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 2048,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_5_model_6_ca_conv3",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 2048,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_5_model_6_project_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_7_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_7_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_7_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_7_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1728,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_5_model_7_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1600,
+        "niveles_max_canal": 14
+      },
+      {
+        "capa": "features_5_model_7_ca_conv1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 2048,
+        "niveles_max_canal": 139
+      },
+      {
+        "capa": "features_5_model_7_ca_conv2",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 2048,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_5_model_7_ca_conv3",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 2048,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_5_model_7_project_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_8_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_8_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_8_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_8_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1728,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_5_model_8_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1600,
+        "niveles_max_canal": 15
+      },
+      {
+        "capa": "features_5_model_8_ca_conv1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 2048,
+        "niveles_max_canal": 143
+      },
+      {
+        "capa": "features_5_model_8_ca_conv2",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 2048,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_5_model_8_ca_conv3",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 2048,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_5_model_8_project_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_9_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_9_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_9_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_9_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1728,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_5_model_9_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1600,
+        "niveles_max_canal": 13
+      },
+      {
+        "capa": "features_5_model_9_ca_conv1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 2048,
+        "niveles_max_canal": 116
+      },
+      {
+        "capa": "features_5_model_9_ca_conv2",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 2048,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_5_model_9_ca_conv3",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 2048,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_5_model_9_project_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_10_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_10_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_10_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_10_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1728,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_5_model_10_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1600,
+        "niveles_max_canal": 13
+      },
+      {
+        "capa": "features_5_model_10_ca_conv1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 2048,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_10_ca_conv2",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 2048,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_5_model_10_ca_conv3",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 2048,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_5_model_10_project_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_11_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_11_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_11_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_11_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1728,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_5_model_11_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1600,
+        "niveles_max_canal": 14
+      },
+      {
+        "capa": "features_5_model_11_ca_conv1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 2048,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_11_ca_conv2",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 2048,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_5_model_11_ca_conv3",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 2048,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_5_model_11_project_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_12_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_12_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_12_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_12_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1728,
+        "niveles_max_canal": 9
+      },
+      {
+        "capa": "features_5_model_12_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1600,
+        "niveles_max_canal": 13
+      },
+      {
+        "capa": "features_5_model_12_ca_conv1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 2048,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_12_ca_conv2",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 2048,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_5_model_12_ca_conv3",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 2048,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_5_model_12_project_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_13_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_13_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_13_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_13_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1728,
+        "niveles_max_canal": 9
+      },
+      {
+        "capa": "features_5_model_13_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1600,
+        "niveles_max_canal": 15
+      },
+      {
+        "capa": "features_5_model_13_ca_conv1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 2048,
+        "niveles_max_canal": 15
+      },
+      {
+        "capa": "features_5_model_13_ca_conv2",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 2048,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_5_model_13_ca_conv3",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 2048,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_5_model_13_project_conv_bn",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 32768,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_5_model_14_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_14_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_14_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_14_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1728,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_5_model_14_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1600,
+        "niveles_max_canal": 12
+      },
+      {
+        "capa": "features_5_model_14_ca_conv1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 2048,
+        "niveles_max_canal": 124
+      },
+      {
+        "capa": "features_5_model_14_ca_conv2",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 2048,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_5_model_14_ca_conv3",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 2048,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_5_model_14_project_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_15_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_5_model_15_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_15_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 256,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_5_model_15_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1728,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_5_model_15_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1600,
+        "niveles_max_canal": 12
+      },
+      {
+        "capa": "features_5_model_15_ca_conv1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 2048,
+        "niveles_max_canal": 100
+      },
+      {
+        "capa": "features_5_model_15_ca_conv2",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 2048,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_5_model_15_ca_conv3",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 2048,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_5_model_15_project_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_6_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 131072,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_6_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 1024,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_6_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 1024,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_6_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 2304,
+        "niveles_max_canal": 9
+      },
+      {
+        "capa": "features_6_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 6400,
+        "niveles_max_canal": 14
+      },
+      {
+        "capa": "features_6_conv_dw_mixed_depthwise_conv_2",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 12544,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_6_conv_dw_mixed_depthwise_conv_3",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 20736,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_6_ca_conv1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 32768,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_6_ca_conv2",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 32768,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_6_ca_conv3",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 32768,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_6_project_conv_bn",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 262144,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_7_model_0_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 131072,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_7_model_0_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 512,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_7_model_0_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 512,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_7_model_0_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1548,
+        "niveles_max_canal": 9
+      },
+      {
+        "capa": "features_7_model_0_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 4250,
+        "niveles_max_canal": 13
+      },
+      {
+        "capa": "features_7_model_0_conv_dw_mixed_depthwise_conv_2",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 8330,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_7_model_0_ca_conv1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 8192,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_7_model_0_ca_conv2",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 8192,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_7_model_0_ca_conv3",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 8192,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_7_model_0_project_conv_bn",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 131072,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_7_model_1_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 131072,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_7_model_1_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 512,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_7_model_1_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 512,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_7_model_1_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1548,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_7_model_1_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 4250,
+        "niveles_max_canal": 13
+      },
+      {
+        "capa": "features_7_model_1_conv_dw_mixed_depthwise_conv_2",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 8330,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_7_model_1_ca_conv1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 8192,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_7_model_1_ca_conv2",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 8192,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_7_model_1_ca_conv3",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 8192,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_7_model_1_project_conv_bn",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 131072,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_7_model_2_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 131072,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_7_model_2_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 512,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_7_model_2_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 512,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_7_model_2_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1548,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_7_model_2_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 4250,
+        "niveles_max_canal": 14
+      },
+      {
+        "capa": "features_7_model_2_conv_dw_mixed_depthwise_conv_2",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 8330,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_7_model_2_ca_conv1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 8192,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_7_model_2_ca_conv2",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 8192,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_7_model_2_ca_conv3",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 8192,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_7_model_2_project_conv_bn",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 131072,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_7_model_3_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 131072,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_7_model_3_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 512,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_7_model_3_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 512,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_7_model_3_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1548,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_7_model_3_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 4250,
+        "niveles_max_canal": 13
+      },
+      {
+        "capa": "features_7_model_3_conv_dw_mixed_depthwise_conv_2",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 8330,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_7_model_3_ca_conv1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 8192,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_7_model_3_ca_conv2",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 8192,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_7_model_3_ca_conv3",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 8192,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_7_model_3_project_conv_bn",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 131072,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_7_model_4_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 131072,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_7_model_4_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 512,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_7_model_4_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 512,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_7_model_4_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1548,
+        "niveles_max_canal": 9
+      },
+      {
+        "capa": "features_7_model_4_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 4250,
+        "niveles_max_canal": 13
+      },
+      {
+        "capa": "features_7_model_4_conv_dw_mixed_depthwise_conv_2",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 8330,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_7_model_4_ca_conv1",
+        "atributo": "weight",
+        "bits": 8,
+        "n_parametros": 8192,
+        "niveles_max_canal": 148
+      },
+      {
+        "capa": "features_7_model_4_ca_conv2",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 8192,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_7_model_4_ca_conv3",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 8192,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_7_model_4_project_conv_bn",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 131072,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_7_model_5_conv_conv_bn",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 131072,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_7_model_5_conv_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 512,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_7_model_5_conv_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 512,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_7_model_5_conv_dw_mixed_depthwise_conv_0",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 1548,
+        "niveles_max_canal": 8
+      },
+      {
+        "capa": "features_7_model_5_conv_dw_mixed_depthwise_conv_1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 4250,
+        "niveles_max_canal": 13
+      },
+      {
+        "capa": "features_7_model_5_conv_dw_mixed_depthwise_conv_2",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 8330,
+        "niveles_max_canal": 15
+      },
+      {
+        "capa": "features_7_model_5_ca_conv1",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 8192,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "features_7_model_5_ca_conv2",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 8192,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_7_model_5_ca_conv3",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 8192,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_7_model_5_project_conv_bn",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 131072,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_8_conv_bn",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 131072,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "features_8_prelu_lineal",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 512,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "features_8_prelu_positiva",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 512,
+        "niveles_max_canal": 1
+      },
+      {
+        "capa": "cat_head0_coord_att_linear_h_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 3584,
+        "niveles_max_canal": 7
+      },
+      {
+        "capa": "cat_head0_coord_att_linear_w_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 3584,
+        "niveles_max_canal": 7
+      },
+      {
+        "capa": "cat_head1_coord_att_linear_h_conv_bn",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 3584,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "cat_head1_coord_att_linear_w_conv_bn",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 3584,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "cat_head0_coord_att_conv1",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 8192,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "cat_head1_coord_att_conv1",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 8192,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "cat_head0_coord_att_conv2",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 8192,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "cat_head0_coord_att_conv3",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 8192,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "cat_head1_coord_att_conv2",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 8192,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "cat_head1_coord_att_conv3",
+        "atributo": "weight",
+        "bits": 2,
+        "n_parametros": 8192,
+        "niveles_max_canal": 4
+      },
+      {
+        "capa": "linear_conv_bn",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 25088,
+        "niveles_max_canal": 16
+      },
+      {
+        "capa": "fc",
+        "atributo": "weight",
+        "bits": 4,
+        "n_parametros": 4096,
+        "niveles_max_canal": 16
+      }
+    ]
+  },
+  "onnx_bytes": 18303991,
+  "onnx_sha256": "2a322f0aebec586a3bcc402606560c183bc60db23c5805d16ab240e3b391755c",
+  "lote_eval_cuantizado": 32,
+  "segundos_eval_val": 270.2,
+  "gpu_pico_mib_eval_val": 6585,
+  "f1_val": 0.11132819452998319,
+  "segundos_eval_test": 2754.1,
+  "gpu_pico_mib_eval_test": 6585,
+  "f1_test": 0.11341066958619853,
+  "vs_fp32_test": {
+    "concordancia": 0.36963492273430826,
+    "n_discrepancias": 176344,
+    "ref_bien_var_mal": 85802,
+    "ref_mal_var_bien": 31999
+  },
+  "conversor": {
+    "comando": "imxconv-pt -i ../ddamfn_abaw8/resultados/ptq/ddamfn_affectnet8_s42_e10/mp_w375_s42/modelo.onnx -o ../ddamfn_abaw8/resultados/ptq/ddamfn_affectnet8_s42_e10/mp_w375_s42/conversor",
+    "codigo_salida": 0,
+    "segundos": 297.5,
+    "archivos": [
+      "conversor/dnnParams.xml",
+      "conversor/modelo.pbtxt",
+      "conversor/modelo_MemoryReport.json",
+      "conversor/packerOut.zip"
+    ]
+  },
+  "estado": "ok"
+}

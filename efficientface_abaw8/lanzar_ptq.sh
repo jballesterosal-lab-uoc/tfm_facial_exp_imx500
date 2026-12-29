@@ -21,6 +21,23 @@
 #                                         # ejecuciones FP32 que aún no existan. Sin fase 2 (decisión del 14/12/2026)
 #   bash lanzar_ptq.sh medir_ddamfn      # mide la velocidad y la memoria de GPU al evaluar el DDAMFN cuantizado con
 #                                         # los lotes de LOTES_MEDIDA (por defecto, 16 32 64 96). No es un resultado
+#   bash lanzar_ptq.sh prueba_bits [variantes…]  # prueba corta del perfil propio de precisión única (23/12/2026):
+#                                         # semilla 42, calibración 42, 2.000 fotogramas; por defecto, ptq_mse (control)
+#                                         # y ptq_w8 ptq_w6 ptq_w4 ptq_w3 en EfficientFace (SOLO=mobilenetv2_s42 para el
+#                                         # otro modelo). Termina con comprobar_bits.py. No es un resultado
+#   bash lanzar_ptq.sh prueba_barrido     # prueba corta de memoria y tiempo de la precisión mixta en DDAMFN
+#                                         # (AffectNet-8) s42: mp_w50, 2.000 fotogramas, con conversor. No es un resultado
+#   bash lanzar_ptq.sh barrido [variantes…]  # barrido de bits (petición del tutor, 17/12/2026): semilla 42, calibración
+#                                         # 42, validación y test completos. Curvas de precisión única (ptq_w<N>) y mixta
+#                                         # (mp_w<fracción>) en EfficientFace, MobileNetV2 y DDAMFN (AffectNet-8), en la
+#                                         # carpeta <modelo>_s42_e10. Orden: puntos de 6, 4 y 3 bits de los modelos
+#                                         # pequeños, los de DDAMFN y, al final, los de 7 y 5 bits (los primeros en
+#                                         # recortarse), con ptq_w2 (mínimo que admite el IMX500; con 2 bits
+#                                         # de media, la precisión mixta coincide con la única). El punto de 8 bits es ptq_mse; en los modelos pequeños, mp_w75
+#                                         # (6) y mp_w50 (4) son los de la fase 2. Un proceso por variante, con marcador
+#                                         # barrido_<variante>.ok: si se corta, se relanza y sigue. SOLO=<regex> limita
+#                                         # los modelos; con argumentos, solo esas variantes. El conversor se omite en
+#                                         # ptq_w3, w5, w6 y w7: rechaza esos anchos (prueba del 23/12/2026)
 #
 # DDAMFN (17/12/2026): el modelo cuantizado de MCT guarda en memoria la salida de cada uno de sus ~1.000 nodos
 # durante la inferencia, así que con el lote de evaluación de 256 se queda sin memoria de GPU (CUDA out of memory
@@ -262,6 +279,89 @@ case "$fase" in
       exit 1
     fi
     ;;
+  prueba_bits)
+    shift
+    variantes=("$@")
+    if [ ${#variantes[@]} -eq 0 ]; then variantes=(ptq_mse ptq_w8 ptq_w6 ptq_w4 ptq_w3); fi
+    hechas=0
+    for e in "${EJECUCIONES[@]}"; do
+      nombre=${e%%|*}
+      [[ "$nombre" =~ ${SOLO:-^efficientface_s42$} ]] || continue
+      run="resultados/ptq/prueba_bits_${nombre}"
+      if [ -e "$run" ]; then echo "Ya existe $run: bórralo o renómbralo para repetir la prueba." >&2; exit 1; fi
+      lanzar "$nombre" "${e#*|}" "$run" --variantes "${variantes[@]}" --semillas-calib 42 --limite-fotogramas 2000
+      python comprobar_bits.py "$run" | tee -a "$run/ejecucion.log"
+      hechas=$((hechas + 1))
+    done
+    if [ "$hechas" -eq 0 ]; then echo "Ninguna ejecución coincide con SOLO=$SOLO" >&2; exit 1; fi
+    ;;
+  prueba_barrido)
+    ejecucion=../ddamfn_abaw8/resultados/fp32_ddamfn_affectnet8_s42
+    resultados=${ejecucion%/*}
+    run="$resultados/ptq/prueba_barrido_ddamfn_affectnet8_s42"
+    if [ -e "$run" ]; then echo "Ya existe $run: bórralo o renómbralo para repetir la prueba." >&2; exit 1; fi
+    exportar_nueva "$ejecucion"
+    lanzar ddamfn_affectnet8_s42 "$ejecucion" "$run" --epoca-final "$resultados/evaluacion_epoca_final" \
+      --lote-eval-cuantizado "$LOTE_EVAL_DDAMFN" --verificar-onnx 0 --variantes mp_w50 --semillas-calib 42 \
+      --limite-fotogramas 2000
+    echo "Memoria (MiB): RAM disponible mínima $(awk 'NR>1{print $3}' "$run"/memoria_*.log | sort -n | head -n 1)," \
+         "swap máxima $(awk 'NR>1{print $4}' "$run"/memoria_*.log | sort -n | tail -n 1)," \
+         "GPU máxima $(awk 'NR>1{print $5}' "$run"/memoria_*.log | sort -n | tail -n 1)" | tee -a "$run/ejecucion.log"
+    if ! variante_ok "$run" mp_w50 42; then echo "mp_w50 no ha terminado bien: ver $run/mp_w50_s42/error.txt" >&2; exit 1; fi
+    ;;
+  barrido)
+    shift
+    pedidas=("$@")
+    # modelo|variantes, en orden de prioridad
+    BLOQUES=(
+      "efficientface_s42|ptq_w6 ptq_w4 ptq_w3 mp_w375"
+      "mobilenetv2_s42|ptq_w6 ptq_w4 ptq_w3 mp_w375"
+      "ddamfn_affectnet8_s42|ptq_w6 ptq_w4 ptq_w3 mp_w75 mp_w50 mp_w375"
+      "efficientface_s42|ptq_w7 ptq_w5 mp_w875 mp_w625 ptq_w2"
+      "mobilenetv2_s42|ptq_w7 ptq_w5 mp_w875 mp_w625 ptq_w2"
+      "ddamfn_affectnet8_s42|ptq_w7 ptq_w5 mp_w875 mp_w625 ptq_w2"
+    )
+    fallos=()
+    carpetas=()
+    for b in "${BLOQUES[@]}"; do
+      nombre=${b%%|*}
+      if [ -n "$SOLO" ] && ! [[ "$nombre" =~ $SOLO ]]; then continue; fi
+      ejecucion=""
+      for e in "${EJECUCIONES[@]}" "${EJECUCIONES_NUEVAS[@]}"; do
+        if [ "${e%%|*}" = "$nombre" ]; then ejecucion=${e#*|}; fi
+      done
+      base=(--semillas-calib 42)
+      if [[ "$nombre" == ddamfn_* ]]; then
+        run="${ejecucion%/*}/ptq/${nombre}_e10"
+        base+=(--epoca-final "${ejecucion%/*}/evaluacion_epoca_final" --lote-eval-cuantizado "$LOTE_EVAL_DDAMFN" --verificar-onnx 0)
+      else
+        run="resultados/ptq/${nombre}_e10"
+      fi
+      if [ ! -e "$run/fase1.ok" ]; then echo "$nombre: falta la fase 1" >&2; exit 1; fi
+      if [[ " ${carpetas[*]} " != *" $run "* ]]; then carpetas+=("$run"); fi
+      read -r -a variantes <<< "${b#*|}"
+      for v in "${variantes[@]}"; do
+        if [ ${#pedidas[@]} -gt 0 ] && [[ " ${pedidas[*]} " != *" $v "* ]]; then continue; fi
+        if [ -e "$run/barrido_$v.ok" ]; then echo "$nombre: $v ya terminada, se omite"; continue; fi
+        extra=()
+        case "$v" in ptq_w3|ptq_w5|ptq_w6|ptq_w7) extra=(--convertir-cmd "") ;; esac
+        if lanzar "$nombre" "$ejecucion" "$run" "${base[@]}" "${extra[@]}" --variantes "$v" && variante_ok "$run" "$v" 42; then
+          touch "$run/barrido_$v.ok"
+        else
+          fallos+=("$nombre $v")
+        fi
+      done
+    done
+    for run in "${carpetas[@]}"; do
+      if compgen -G "$run/ptq_w[2-8]_s42/info_cuantizacion.json" > /dev/null; then
+        python comprobar_bits.py "$run" | tee "$run/comprobar_bits.txt" || fallos+=("comprobar_bits en $run")
+      fi
+    done
+    if [ ${#fallos[@]} -gt 0 ]; then
+      printf 'Sin terminar o con comprobaciones sin pasar (ver ejecucion.log y memoria_*.log): %s\n' "${fallos[@]}" >&2
+      exit 1
+    fi
+    ;;
   medir_ddamfn)
     # Velocidad y pico de memoria de GPU de la evaluación del DDAMFN (AffectNet-8, s42) cuantizado, por lote.
     # Para que sea corta: 64 fotogramas de calibración, 4.000 de validación y de test, sin ONNX Runtime ni conversor.
@@ -300,7 +400,7 @@ for c in sorted(map(Path, sys.argv[1:]), key=lambda p: int(p.name.removeprefix("
 PY
     ;;
   *)
-    echo "Uso: bash lanzar_ptq.sh prueba|fase1|prueba2 [variantes…]|fase2|prueba_nuevas|fase1_nuevas|medir_ddamfn" >&2
+    echo "Uso: bash lanzar_ptq.sh prueba|fase1|prueba2 [variantes…]|fase2|prueba_nuevas|fase1_nuevas|medir_ddamfn|prueba_bits [variantes…]|prueba_barrido|barrido [variantes…]" >&2
     exit 1
     ;;
 esac

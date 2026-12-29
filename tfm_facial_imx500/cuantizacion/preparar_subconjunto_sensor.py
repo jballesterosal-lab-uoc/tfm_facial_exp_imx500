@@ -6,8 +6,8 @@ piloto). Se elige un subconjunto estratificado y reproducible y se escribe en el
 formato que lee evaluar_test_sensor.py:
 
   <salida>/test.json            clases, formato de entrada, muestras y referencias del PC
-  <salida>/tensores/<id>.bin    bytes uint8 de cada entrada (3 × 160 × 160), con la disposición
-                                del piloto (--disposicion)
+  <salida>/tensores/<id>.bin    bytes uint8 de cada entrada (3 × 160 × 160, o 3 × 112 × 112 en DDAMFN), con la
+                                disposición del piloto (--disposicion)
   <salida>/resumen.json         parámetros, soporte por clase y F1 del PC en el subconjunto
 
 Referencias por muestra (logits y clase predicha): `fp32`, `ptq_torch` (simulación de
@@ -17,6 +17,14 @@ Muestreo: por clase, max(--min-por-clase, proporción × --n) fotogramas, repart
 igual entre vídeos y al azar dentro de cada vídeo, con semilla fija. Con el mínimo por
 clase, el F1 del subconjunto NO es comparable con el del test completo: sirve para
 comparar sensor, FP32 y PTQ sobre los mismos bytes.
+
+Tamaño de entrada (26/12/2026): es el que cuantizar_modelo.py registró en <run>/origen_ptq.json ("tam_entrada",
+112 en DDAMFN) o, si el registro es anterior y no lo tiene, 160. La elección de fotogramas no depende del tamaño:
+todos los modelos usan los mismos.
+
+--lote-onnx N evalúa el ONNX en lotes de N. En DDAMFN, de uno en uno tarda unos 3,3 s por fotograma (medido en la PTQ:
+850 s para 256). Los lotes solo se usan si en el primero dan exactamente los mismos logits que de uno en uno; si no,
+se avisa y se sigue de uno en uno. test.json registra el lote usado.
 
 Disposición de los bytes: debe ser la del paquete del piloto, que dio un 100 % de
 concordancia con FP32. Si no la recuerdas:
@@ -67,7 +75,18 @@ def a_bytes(u8_hwc: np.ndarray, disposicion: str) -> bytes:
     return (u8_hwc.transpose(2, 0, 1) if disposicion == "chw" else u8_hwc).tobytes()
 
 
-def desde_bytes(datos: bytes, disposicion: str, alto: int = ad.TAM_ENTRADA, ancho: int = ad.TAM_ENTRADA) -> np.ndarray:
+def fijar_tam_entrada(run: Path) -> int:
+    """Pone adaptador_datos.TAM_ENTRADA al tamaño de entrada del modelo cuantizado (como cuantizar_modelo.py)."""
+    origen = run / "origen_ptq.json"
+    tam = int(json.loads(origen.read_text(encoding="utf-8")).get("tam_entrada", 160)) if origen.exists() else 160
+    if tam != ad.TAM_ENTRADA:
+        ad.TAM_ENTRADA = tam
+        ad._transformacion.cache_clear()
+    return tam
+
+
+def desde_bytes(datos: bytes, disposicion: str, alto: int | None = None, ancho: int | None = None) -> np.ndarray:
+    alto, ancho = alto or ad.TAM_ENTRADA, ancho or ad.TAM_ENTRADA
     a = np.frombuffer(datos, dtype=np.uint8)
     return a.reshape(3, alto, ancho).transpose(1, 2, 0) if disposicion == "chw" else a.reshape(alto, ancho, 3)
 
@@ -92,12 +111,35 @@ def inspeccionar_piloto(carpeta: Path) -> None:
     print("Comprueba a ojo cuál de las dos imágenes es una foto normal y pásala con --disposicion.")
 
 
-def logits_onnx(ruta_onnx: Path, entradas_u8: np.ndarray) -> np.ndarray:
+def logits_onnx(ruta_onnx: Path, entradas_u8: np.ndarray, lote: int = 1) -> tuple[np.ndarray, int]:
+    """Logits del ONNX y tamaño de lote usado (1 si los lotes no reproducen exactamente la evaluación de uno en uno)."""
     import mct_quantizers as mctq
     import onnxruntime as ort
     sesion = ort.InferenceSession(str(ruta_onnx), mctq.get_ort_session_options(), providers=["CPUExecutionProvider"])
     nombre = sesion.get_inputs()[0].name
-    return np.stack([sesion.run(None, {nombre: ad.uint8_a_entrada(u8)[None]})[0][0] for u8 in entradas_u8])
+
+    def ejecutar(bloque: np.ndarray) -> np.ndarray:
+        return sesion.run(None, {nombre: np.stack([ad.uint8_a_entrada(u8) for u8 in bloque])})[0]
+
+    if lote > 1:
+        primero = entradas_u8[:lote]
+        sueltos = np.concatenate([ejecutar(primero[i:i + 1]) for i in range(len(primero))])
+        try:
+            juntos = ejecutar(primero)
+            iguales = juntos.shape == sueltos.shape and np.array_equal(juntos, sueltos)
+            motivo = "" if iguales else "los logits no son idénticos"
+        except Exception as e:  # p. ej., un ONNX con el tamaño de lote fijo
+            iguales, motivo = False, f"{type(e).__name__}: {str(e)[:200]}"
+        if not iguales:
+            print(f"AVISO: el ONNX se evalúa de uno en uno ({motivo} con lotes de {lote})", flush=True)
+            lote = 1
+    salidas = []
+    for i in range(0, len(entradas_u8), lote):
+        salidas.append(ejecutar(entradas_u8[i:i + lote]))
+        hechos = min(i + lote, len(entradas_u8))
+        if hechos % 256 < lote or hechos == len(entradas_u8):
+            print(f"ONNX: {hechos}/{len(entradas_u8)} fotogramas", flush=True)
+    return np.concatenate(salidas), lote
 
 
 def main() -> None:
@@ -114,6 +156,7 @@ def main() -> None:
     p.add_argument("--min-por-clase", type=int, default=150)
     p.add_argument("--semilla", type=int, default=42)
     p.add_argument("--onnx", action="store_true", help="añadir la referencia del ONNX exportado (ptq_onnx)")
+    p.add_argument("--lote-onnx", type=int, default=1, help="lote para evaluar el ONNX (ver arriba)")
     args = p.parse_args()
     if args.inspeccionar_piloto:
         inspeccionar_piloto(args.inspeccionar_piloto)
@@ -124,6 +167,9 @@ def main() -> None:
         p.error("faltan argumentos: " + ", ".join("--" + a.replace("_", "-") for a in faltan))
     if (args.salida / "test.json").exists():
         p.error(f"{args.salida} ya contiene un paquete: usa otra carpeta")
+    if args.lote_onnx < 1:
+        p.error("--lote-onnx debe ser 1 o más")
+    print(f"Tamaño de entrada: {fijar_tam_entrada(args.run)} × {ad.TAM_ENTRADA}", flush=True)
 
     ref = np.load(args.run / "fp32" / "pred_test.npz", allow_pickle=False)
     var = np.load(args.run / args.variante / "pred_test.npz", allow_pickle=False)
@@ -138,7 +184,7 @@ def main() -> None:
     videos = ref["video"].astype(str)
     idx = elegir(etiquetas, videos, args.n, args.min_por_clase, args.semilla)
 
-    (args.salida / "tensores").mkdir(parents=True)
+    (args.salida / "tensores").mkdir(parents=True, exist_ok=True)  # existe si una preparación anterior se cortó
     entradas = np.empty((len(idx), ad.TAM_ENTRADA, ad.TAM_ENTRADA, 3), dtype=np.uint8)
     for k, i in enumerate(idx):
         entradas[k] = ad.cargar_imagen_uint8(fot[i].ruta)
@@ -146,8 +192,9 @@ def main() -> None:
             raise AssertionError("La serialización de los bytes no es reversible")
 
     referencias = {"fp32": ref["logits"][idx], "ptq_torch": var["logits"][idx]}
+    lote_onnx = None
     if args.onnx:
-        referencias["ptq_onnx"] = logits_onnx(args.run / args.variante / "modelo.onnx", entradas)
+        referencias["ptq_onnx"], lote_onnx = logits_onnx(args.run / args.variante / "modelo.onnx", entradas, args.lote_onnx)
 
     muestras = []
     for k, i in enumerate(idx):
@@ -171,7 +218,7 @@ def main() -> None:
         "samples": muestras,
         "reference_metrics": {n: {"accuracy": m["exactitud"], "f1_macro": m["f1_macro"]} for n, m in metricas_ref.items()},
         "origen": {"run": str(args.run), "variante": args.variante, "semilla": args.semilla, "n": args.n,
-                   "min_por_clase": args.min_por_clase, "comando": " ".join(sys.argv)},
+                   "min_por_clase": args.min_por_clase, "lote_onnx": lote_onnx, "comando": " ".join(sys.argv)},
     }
     (args.salida / "test.json").write_text(json.dumps(paquete, ensure_ascii=False) + "\n", encoding="utf-8")
     resumen = {

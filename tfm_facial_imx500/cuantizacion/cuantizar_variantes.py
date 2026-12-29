@@ -18,7 +18,11 @@ Rutas (todas son post-entrenamiento; ninguna reentrena con etiquetas):
   mp_w75       precisión mixta de pesos con el 75 % de la memoria de pesos a 8 bits
   mp_w50       precisión mixta de pesos con el 50 %
   mp_w50_gptq  precisión mixta al 50 % + GPTQ
-  mp_wNN[_gptq] cualquier otro objetivo (p. ej. mp_w25_gptq), para explorar menos bits
+  mp_wNN[_gptq] cualquier otro objetivo (p. ej. mp_w25_gptq), para explorar menos bits. Con tres cifras, en tanto
+               por mil: mp_w375 = 37,5 % (3 bits de media), mp_w625 = 62,5 % (5) y mp_w875 = 87,5 % (7)
+  ptq_wN       precisión única: todos los pesos a N bits (2-8) con un perfil propio derivado del TPC del IMX500
+               (perfil_precision_unica); activaciones a 8 bits. Solo simulación en PyTorch: el IMX500 no admite
+               pesos de 3, 5, 6 ni 7 bits
 
 Escrito según la API documentada de MCT 2.6.0 (el proyecto usa 2.5.1) y sin ejecutar todavía:
 haz primero la prueba de humo de la guía.
@@ -68,14 +72,22 @@ VARIANTES = {
 
 
 def definir_variante(nombre: str) -> dict:
-    """Variante por nombre. Además de las fijas, acepta mp_w<porcentaje>[_gptq] (p. ej. mp_w25_gptq)."""
+    """Variante por nombre. Además de las fijas, acepta mp_w<porcentaje>[_gptq] (p. ej. mp_w25_gptq)
+    y ptq_w<bits> (precisión única con perfil propio, 2-8 bits)."""
     if nombre in VARIANTES:
         return VARIANTES[nombre]
-    m = re.fullmatch(r"mp_w(\d{1,3})(_gptq)?", nombre)
-    if not m or not 0 < int(m.group(1)) < 100:
-        raise ValueError(f"Variante desconocida: {nombre}. Usa {list(VARIANTES)} o mp_w<1-99>[_gptq].")
-    pct, gptq = int(m.group(1)), bool(m.group(2))
-    return dict(metodo="gptq" if gptq else "ptq", act="MSE", pesos="MSE", mp=pct / 100,
+    m = re.fullmatch(r"ptq_w([2-8])", nombre)
+    if m:
+        n = int(m.group(1))
+        return dict(metodo="ptq", act="MSE", pesos="MSE", mp=None, bits_unica=n,
+                    descripcion=f"PTQ W{n}A8 de precisión única, umbrales MSE (perfil propio)")
+    m = re.fullmatch(r"mp_w(\d{1,2}|\d{2}[1-9])(_gptq)?", nombre)  # tres cifras: tanto por mil (mp_w375 = 37,5 %)
+    if not m or int(m.group(1)) == 0:
+        raise ValueError(f"Variante desconocida: {nombre}. Usa {list(VARIANTES)}, mp_w<1-99>[_gptq], "
+                         "mp_w<tanto por mil de 3 cifras>[_gptq] (p. ej. mp_w375) o ptq_w<2-8>.")
+    fraccion, gptq = int(m.group(1)) / (1000 if len(m.group(1)) == 3 else 100), bool(m.group(2))
+    pct = f"{100 * fraccion:g}".replace(".", ",")
+    return dict(metodo="gptq" if gptq else "ptq", act="MSE", pesos="MSE", mp=fraccion,
                 descripcion=f"Precisión mixta de pesos, {pct} % de W8" + (" + GPTQ" if gptq else ""))
 
 
@@ -184,6 +196,52 @@ def volcar_tpc(tpc, ruta: Path) -> dict:
     return {"bits_pesos": sorted(bits_pesos), "bits_activaciones": sorted(bits_act)}
 
 
+def perfil_precision_unica(tpc, bits: int):
+    """Copia del TPC en la que todos los pesos que se cuantizan van a `bits` bits.
+
+    Sin precisión mixta, MCT 2.5.1 crea un solo candidato por nodo a partir de base_config
+    (core/common/quantization/set_node_quantization_config.py), así que basta con cambiar ahí weights_n_bits. Todo lo
+    demás (método simétrico por canal, activaciones a 8 bits, sesgos sin cuantizar, fusiones) queda como en el
+    original. Si el TPC ya ofrece ese ancho (2, 4 y 8), se usa su propia configuración, con su simd_size.
+    Los objetos del esquema son inmutables: se copian con model_copy y el TPC recibido no cambia.
+    """
+    def bits_nucleo(cfg):
+        return {c.weights_n_bits for c in cfg.attr_weights_configs_mapping.values() if c.enable_weights_quantization}
+
+    operadores, cambiados = [], []
+    for op in tpc.operator_set:
+        qco = getattr(op, "qc_options", None)
+        base = getattr(qco, "base_config", None)
+        if base is None or not bits_nucleo(base):
+            operadores.append(op)
+            continue
+        nativas = [c for c in qco.quantization_configurations
+                   if bits_nucleo(c) == {bits} and c.activation_n_bits == base.activation_n_bits]
+        nueva = nativas[0] if nativas else base.model_copy(update={"attr_weights_configs_mapping": {
+            nombre: (c.model_copy(update={"weights_n_bits": bits}) if c.enable_weights_quantization else c)
+            for nombre, c in base.attr_weights_configs_mapping.items()}})
+        opciones = type(qco)(quantization_configurations=(nueva,), base_config=nueva)
+        operadores.append(op.model_copy(update={"qc_options": opciones}))
+        cambiados.append(str(getattr(op.name, "value", op.name)))
+    if not cambiados:
+        raise ValueError("El TPC no tiene operadores con pesos cuantizados: el esquema no es el esperado.")
+    return tpc.model_copy(update={"operator_set": tuple(operadores)}), cambiados
+
+
+def niveles_por_canal(q, t) -> int | None:
+    """Máximo de valores distintos por canal de salida (eje 0) tras aplicar el cuantizador q al peso t.
+
+    Comprueba los bits en los valores de los pesos, no en el num_bits declarado: con N bits no puede pasar de 2^N.
+    """
+    import torch
+    try:
+        with torch.no_grad():
+            v = q(t.detach()).flatten(1).sort(dim=1).values
+            return int((v[:, 1:] != v[:, :-1]).sum(dim=1).max()) + 1
+    except Exception:  # es solo una comprobación: no debe detener la variante
+        return None
+
+
 def resumen_bits(qmodelo) -> dict:
     """Anchos de bit y memoria teórica de pesos del modelo cuantizado por MCT.
 
@@ -208,7 +266,8 @@ def resumen_bits(qmodelo) -> dict:
                 if isinstance(t, torch.Tensor):
                     ids_cuantizados.add(id(t))
                 param_por_bits[bits] += n
-                capas.append({"capa": nombre, "atributo": attr, "bits": bits, "n_parametros": n})
+                capas.append({"capa": nombre, "atributo": attr, "bits": bits, "n_parametros": n,
+                              "niveles_max_canal": niveles_por_canal(q, t) if isinstance(t, torch.Tensor) else None})
         aq = getattr(mod, "activation_holder_quantizer", None)
         if aq is not None:
             act_por_bits[getattr(aq, "num_bits", None)] += 1
@@ -364,11 +423,19 @@ def cuantizar(variante: dict, modelo_fp32, repr_gen, tpc, args) -> tuple:
     modelo = copy.deepcopy(modelo_fp32)
     t0 = time.perf_counter()
     if variante["metodo"] == "gptq":
-        gcfg = mct.gptq.get_pytorch_gptq_config(n_epochs=args.gptq_epocas)
+        extra_config, extra_datos = {}, {}
+        if args.gptq_lote and args.gptq_lote != args.lote_calib:
+            # Mismas imágenes en el mismo orden, en lotes menores, solo para GPTQ (ajuste y hessiano). La calibración y
+            # la sensibilidad siguen con --lote-calib. Con el lote por defecto, la llamada es la de siempre.
+            entradas = np.concatenate([lote[0] for lote in repr_gen()])
+            extra_datos["gptq_representative_data_gen"] = generador_representativo(entradas, args.gptq_lote)
+            extra_config["hessian_batch_size"] = args.gptq_lote
+        gcfg = mct.gptq.get_pytorch_gptq_config(n_epochs=args.gptq_epocas, **extra_config)
         info["gptq_epocas"] = args.gptq_epocas
+        info["gptq_lote"] = args.gptq_lote or args.lote_calib
         qmodelo, qinfo = mct.gptq.pytorch_gradient_post_training_quantization(
             modelo, repr_gen, target_resource_utilization=objetivo, core_config=core,
-            gptq_config=gcfg, target_platform_capabilities=tpc)
+            gptq_config=gcfg, target_platform_capabilities=tpc, **extra_datos)
     else:
         qmodelo, qinfo = mct.ptq.pytorch_post_training_quantization(
             modelo, repr_gen, target_resource_utilization=objetivo, core_config=core,
@@ -433,12 +500,16 @@ def argumentos():
     p.add_argument("--forzar", action="store_true", help="continuar aunque falle la comprobación FP32")
     p.add_argument("--run", type=Path, default=None, help="carpeta de salida")
     p.add_argument("--variantes", nargs="+", default=list(VARIANTES),
-                   help=f"{', '.join(VARIANTES)} o mp_w<porcentaje>[_gptq] (p. ej. mp_w25 mp_w25_gptq)")
+                   help=f"{', '.join(VARIANTES)}, mp_w<porcentaje>[_gptq] (p. ej. mp_w25 mp_w25_gptq) o "
+                        "ptq_w<bits> (precisión única, 2-8)")
     p.add_argument("--semillas-calib", nargs="+", type=int, default=[42, 43, 44])
     p.add_argument("--n-calib", type=int, default=1024)
     p.add_argument("--lote-calib", type=int, default=32)
     p.add_argument("--z-threshold", type=float, default=16.0, help="igual que en el piloto")
     p.add_argument("--gptq-epocas", type=int, default=10)
+    p.add_argument("--gptq-lote", type=int, default=None,
+                   help="lote de GPTQ, para el ajuste y el hessiano (por defecto, --lote-calib). Un lote menor necesita "
+                        "menos memoria de GPU, pero da más pasos por época: hay que declararlo")
     p.add_argument("--mp-imagenes", type=int, default=64, help="imágenes para la sensibilidad de precisión mixta")
     p.add_argument("--tpc-version", default="4.0")
     p.add_argument("--device", default="cuda")
@@ -543,15 +614,32 @@ def main() -> None:
             print(f"\n=== {clave}: {variante['descripcion']} ===", flush=True)
             registro = {"variante": nombre_var, "semilla_calib": semilla, **variante}
             try:
+                tpc_variante = tpc
+                if variante.get("bits_unica"):
+                    tpc_variante, registro["operadores_perfil_propio"] = perfil_precision_unica(tpc, variante["bits_unica"])
+                    volcar_tpc(tpc_variante, carpeta / "tpc_precision_unica.json")
                 fijar_semillas(semilla)
-                qmodelo, info = cuantizar(variante, modelo_fp32, repr_gen, tpc, args)
+                if torch.cuda.is_available():
+                    torch.cuda.reset_peak_memory_stats()
+                qmodelo, info = cuantizar(variante, modelo_fp32, repr_gen, tpc_variante, args)
                 registro.update(info)
+                if torch.cuda.is_available():
+                    registro["gpu_pico_mib_cuantizacion"] = round(torch.cuda.max_memory_allocated() / 2**20)
                 registro["bits"] = resumen_bits(qmodelo)
 
                 ruta_onnx = carpeta / "modelo.onnx"
-                exportar_onnx(qmodelo, entradas, ruta_onnx)
-                registro["onnx_bytes"] = ruta_onnx.stat().st_size
-                registro["onnx_sha256"] = sha256(ruta_onnx)
+                hay_onnx = True
+                try:
+                    exportar_onnx(qmodelo, entradas, ruta_onnx)
+                    registro["onnx_bytes"] = ruta_onnx.stat().st_size
+                    registro["onnx_sha256"] = sha256(ruta_onnx)
+                except Exception as e:
+                    if not variante.get("bits_unica"):
+                        raise
+                    # Precisión única: el resultado es la simulación en PyTorch; el ONNX no hace falta
+                    hay_onnx = False
+                    registro["onnx_error"] = f"{type(e).__name__}: {e}"
+                    print(f"AVISO en {clave}: sin ONNX ({registro['onnx_error'][:200]})", flush=True)
 
                 lote_q = args.lote_eval_cuantizado or args.lote_eval
                 registro["lote_eval_cuantizado"] = lote_q
@@ -571,13 +659,13 @@ def main() -> None:
                     registro[f"f1_{nombre}"] = m["f1_macro"]
                     if nombre == "test":
                         registro["vs_fp32_test"] = comparar_predicciones(y, logits_test_fp32.argmax(1), logits.argmax(1))
-                        if args.verificar_onnx:
+                        if args.verificar_onnx and hay_onnx:
                             t_ort = time.perf_counter()
                             registro["onnx_vs_torch"] = verificar_onnx(ruta_onnx, fot, logits, args.verificar_onnx)
                             registro["onnx_vs_torch"]["segundos"] = round(time.perf_counter() - t_ort, 1)
                     print(f"{clave} {nombre}: F1 macro {m['f1_macro']:.4f} · exactitud {m['exactitud']:.4f}", flush=True)
 
-                if args.convertir_cmd and k_semilla == 0:
+                if args.convertir_cmd and k_semilla == 0 and hay_onnx:
                     registro["conversor"] = convertir(args.convertir_cmd, ruta_onnx, carpeta)
                 registro["estado"] = "ok"
             except Exception as e:  # una variante fallida no detiene el resto

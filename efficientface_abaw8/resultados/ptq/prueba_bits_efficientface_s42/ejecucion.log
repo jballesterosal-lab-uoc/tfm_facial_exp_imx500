@@ -1,0 +1,103 @@
+=== efficientface_s42 -> resultados/ptq/prueba_bits_efficientface_s42 (2026-12-23T14:39:26+01:00) · GPTQ_SLA=1
+GPTQ: use_hessian_sample_attention=True · GPTQHessianScoresConfig(per_sample=True, hessians_num_samples=None, norm_scores=False, log_norm=False, scale_log_norm=False, hessian_batch_size=32)
+Modelo: efficientface (1,276,318 parámetros), época 10, semilla 42
+{"entrenamiento": [474693, 210], "validacion": [2000, 31], "test": [2000, 69]}
+FP32 val: F1 macro 0.1843 · exactitud 0.3560 · n=2000
+FP32 test: F1 macro 0.2358 · exactitud 0.3520 · n=2000
+AVISO: --limite-fotogramas activo; se omite la comprobación FP32. Solo sirve para probar la cadena.
+TPC 4.0 (edgemdt_tpc): {'bits_pesos': [2, 4, 8, 16, 32], 'bits_activaciones': [8, 16]}
+
+=== ptq_mse_s42: PTQ W8A8, umbrales MSE (por defecto) ===
+WARNING:Model Compression Toolkit:OperatorSetNames.DEPTHWISE_CONV is not in model.
+Statistics Collection: 0it [00:00, ?it/s]Statistics Collection: 1it [00:02,  2.67s/it]Statistics Collection: 2it [00:05,  2.57s/it]Statistics Collection: 3it [00:07,  2.50s/it]Statistics Collection: 4it [00:10,  2.55s/it]Statistics Collection: 5it [00:13,  2.69s/it]Statistics Collection: 6it [00:16,  2.84s/it]Statistics Collection: 7it [00:19,  2.99s/it]Statistics Collection: 8it [00:22,  2.91s/it]Statistics Collection: 9it [00:25,  2.88s/it]Statistics Collection: 10it [00:28,  2.89s/it]Statistics Collection: 11it [00:30,  2.79s/it]Statistics Collection: 12it [00:32,  2.66s/it]Statistics Collection: 13it [00:35,  2.60s/it]Statistics Collection: 14it [00:38,  2.59s/it]Statistics Collection: 15it [00:40,  2.65s/it]Statistics Collection: 16it [00:43,  2.66s/it]Statistics Collection: 17it [00:45,  2.58s/it]Statistics Collection: 18it [00:48,  2.51s/it]Statistics Collection: 19it [00:50,  2.53s/it]Statistics Collection: 20it [00:53,  2.52s/it]Statistics Collection: 21it [00:55,  2.55s/it]Statistics Collection: 22it [00:58,  2.57s/it]Statistics Collection: 23it [01:00,  2.54s/it]Statistics Collection: 24it [01:03,  2.54s/it]Statistics Collection: 25it [01:05,  2.52s/it]Statistics Collection: 26it [01:09,  2.67s/it]Statistics Collection: 27it [01:11,  2.70s/it]Statistics Collection: 28it [01:14,  2.62s/it]Statistics Collection: 29it [01:16,  2.59s/it]Statistics Collection: 30it [01:19,  2.56s/it]Statistics Collection: 31it [01:21,  2.55s/it]Statistics Collection: 32it [01:24,  2.50s/it]Statistics Collection: 32it [01:24,  2.63s/it]
+Calculating quantization parameters:   0%|          | 0/260 [00:00<?, ?it/s]Calculating quantization parameters:  17%|█▋        | 44/260 [00:00<00:00, 340.91it/s]Calculating quantization parameters:  30%|███       | 79/260 [00:00<00:00, 308.87it/s]Calculating quantization parameters:  55%|█████▌    | 144/260 [00:00<00:00, 442.33it/s]Calculating quantization parameters:  73%|███████▎  | 190/260 [00:00<00:00, 420.57it/s]Calculating quantization parameters:  90%|█████████ | 234/260 [00:02<00:00, 59.43it/s] Calculating quantization parameters: 100%|██████████| 260/260 [00:07<00:00, 36.65it/s]
+/home/jorgeba/venvs/imx/lib/python3.12/site-packages/mct_quantizers/pytorch/quantizers/weights_inferable_quantizers/weights_symmetric_inferable_quantizer.py:52: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  threshold = torch.tensor(threshold, dtype=torch.float32).to(get_working_device())
+ptq_mse_s42 val: F1 macro 0.1787 · exactitud 0.3455
+ptq_mse_s42 test: F1 macro 0.2329 · exactitud 0.3400
+
+=== ptq_w8_s42: PTQ W8A8 de precisión única, umbrales MSE (perfil propio) ===
+WARNING:Model Compression Toolkit:OperatorSetNames.DEPTHWISE_CONV is not in model.
+Statistics Collection: 0it [00:00, ?it/s]Statistics Collection: 1it [00:02,  2.75s/it]Statistics Collection: 2it [00:05,  2.62s/it]Statistics Collection: 3it [00:07,  2.62s/it]Statistics Collection: 4it [00:10,  2.61s/it]Statistics Collection: 5it [00:13,  2.60s/it]Statistics Collection: 6it [00:15,  2.64s/it]Statistics Collection: 7it [00:18,  2.63s/it]Statistics Collection: 8it [00:20,  2.59s/it]Statistics Collection: 9it [00:23,  2.58s/it]Statistics Collection: 10it [00:26,  2.57s/it]Statistics Collection: 11it [00:28,  2.57s/it]Statistics Collection: 12it [00:31,  2.57s/it]Statistics Collection: 13it [00:33,  2.54s/it]Statistics Collection: 14it [00:35,  2.48s/it]Statistics Collection: 15it [00:38,  2.46s/it]Statistics Collection: 16it [00:40,  2.49s/it]Statistics Collection: 17it [00:43,  2.50s/it]Statistics Collection: 18it [00:46,  2.54s/it]Statistics Collection: 19it [00:48,  2.52s/it]Statistics Collection: 20it [00:50,  2.46s/it]Statistics Collection: 21it [00:53,  2.44s/it]Statistics Collection: 22it [00:55,  2.47s/it]Statistics Collection: 23it [00:58,  2.52s/it]Statistics Collection: 24it [01:00,  2.52s/it]Statistics Collection: 25it [01:03,  2.53s/it]Statistics Collection: 26it [01:06,  2.52s/it]Statistics Collection: 27it [01:08,  2.46s/it]Statistics Collection: 28it [01:10,  2.45s/it]Statistics Collection: 29it [01:13,  2.62s/it]Statistics Collection: 30it [01:16,  2.67s/it]Statistics Collection: 31it [01:19,  2.62s/it]Statistics Collection: 32it [01:21,  2.59s/it]Statistics Collection: 32it [01:21,  2.55s/it]
+Calculating quantization parameters:   0%|          | 0/260 [00:00<?, ?it/s]Calculating quantization parameters:  17%|█▋        | 44/260 [00:00<00:00, 320.70it/s]Calculating quantization parameters:  30%|██▉       | 77/260 [00:00<00:00, 286.21it/s]Calculating quantization parameters:  52%|█████▏    | 136/260 [00:00<00:00, 401.04it/s]Calculating quantization parameters:  74%|███████▍  | 192/260 [00:00<00:00, 379.65it/s]Calculating quantization parameters:  89%|████████▉ | 232/260 [00:02<00:00, 62.04it/s] Calculating quantization parameters:  99%|█████████▉| 258/260 [00:05<00:00, 27.97it/s]Calculating quantization parameters: 100%|██████████| 260/260 [00:07<00:00, 34.17it/s]
+/home/jorgeba/venvs/imx/lib/python3.12/site-packages/mct_quantizers/pytorch/quantizers/weights_inferable_quantizers/weights_symmetric_inferable_quantizer.py:52: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  threshold = torch.tensor(threshold, dtype=torch.float32).to(get_working_device())
+ptq_w8_s42 val: F1 macro 0.1787 · exactitud 0.3455
+ptq_w8_s42 test: F1 macro 0.2329 · exactitud 0.3400
+
+=== ptq_w6_s42: PTQ W6A8 de precisión única, umbrales MSE (perfil propio) ===
+WARNING:Model Compression Toolkit:OperatorSetNames.DEPTHWISE_CONV is not in model.
+Statistics Collection: 0it [00:00, ?it/s]Statistics Collection: 1it [00:02,  2.81s/it]Statistics Collection: 2it [00:05,  2.76s/it]Statistics Collection: 3it [00:08,  2.71s/it]Statistics Collection: 4it [00:10,  2.62s/it]Statistics Collection: 5it [00:13,  2.65s/it]Statistics Collection: 6it [00:15,  2.56s/it]Statistics Collection: 7it [00:18,  2.60s/it]Statistics Collection: 8it [00:20,  2.54s/it]Statistics Collection: 9it [00:23,  2.58s/it]Statistics Collection: 10it [00:26,  2.57s/it]Statistics Collection: 11it [00:28,  2.68s/it]Statistics Collection: 12it [00:31,  2.64s/it]Statistics Collection: 13it [00:34,  2.64s/it]Statistics Collection: 14it [00:36,  2.69s/it]Statistics Collection: 15it [00:39,  2.64s/it]Statistics Collection: 16it [00:42,  2.63s/it]Statistics Collection: 17it [00:44,  2.71s/it]Statistics Collection: 18it [00:47,  2.76s/it]Statistics Collection: 19it [00:50,  2.74s/it]Statistics Collection: 20it [00:53,  2.81s/it]Statistics Collection: 21it [00:56,  2.85s/it]Statistics Collection: 22it [00:59,  2.84s/it]Statistics Collection: 23it [01:02,  2.82s/it]Statistics Collection: 24it [01:04,  2.84s/it]Statistics Collection: 25it [01:07,  2.88s/it]Statistics Collection: 26it [01:10,  2.87s/it]Statistics Collection: 27it [01:13,  2.87s/it]Statistics Collection: 28it [01:16,  2.87s/it]Statistics Collection: 29it [01:19,  2.88s/it]Statistics Collection: 30it [01:22,  2.92s/it]Statistics Collection: 31it [01:25,  2.94s/it]Statistics Collection: 32it [01:28,  2.96s/it]Statistics Collection: 32it [01:28,  2.76s/it]
+Calculating quantization parameters:   0%|          | 0/260 [00:00<?, ?it/s]Calculating quantization parameters:  14%|█▍        | 37/260 [00:00<00:00, 357.32it/s]Calculating quantization parameters:  28%|██▊       | 73/260 [00:00<00:00, 230.98it/s]Calculating quantization parameters:  48%|████▊     | 125/260 [00:00<00:00, 328.88it/s]Calculating quantization parameters:  70%|███████   | 182/260 [00:00<00:00, 406.71it/s]Calculating quantization parameters:  87%|████████▋ | 227/260 [00:02<00:00, 68.92it/s] Calculating quantization parameters:  99%|█████████▉| 257/260 [00:05<00:00, 26.77it/s]Calculating quantization parameters: 100%|██████████| 260/260 [00:08<00:00, 30.93it/s]
+/home/jorgeba/venvs/imx/lib/python3.12/site-packages/mct_quantizers/pytorch/quantizers/weights_inferable_quantizers/weights_symmetric_inferable_quantizer.py:52: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  threshold = torch.tensor(threshold, dtype=torch.float32).to(get_working_device())
+ptq_w6_s42 val: F1 macro 0.1819 · exactitud 0.3240
+ptq_w6_s42 test: F1 macro 0.2033 · exactitud 0.3000
+
+=== ptq_w4_s42: PTQ W4A8 de precisión única, umbrales MSE (perfil propio) ===
+WARNING:Model Compression Toolkit:OperatorSetNames.DEPTHWISE_CONV is not in model.
+Statistics Collection: 0it [00:00, ?it/s]Statistics Collection: 1it [00:04,  4.34s/it]Statistics Collection: 2it [00:07,  3.64s/it]Statistics Collection: 3it [00:10,  3.42s/it]Statistics Collection: 4it [00:13,  3.21s/it]Statistics Collection: 5it [00:16,  3.01s/it]Statistics Collection: 6it [00:18,  2.87s/it]Statistics Collection: 7it [00:22,  3.08s/it]Statistics Collection: 8it [00:25,  3.05s/it]Statistics Collection: 9it [00:27,  2.94s/it]Statistics Collection: 10it [00:30,  2.90s/it]Statistics Collection: 11it [00:33,  2.86s/it]Statistics Collection: 12it [00:36,  2.81s/it]Statistics Collection: 13it [00:38,  2.77s/it]Statistics Collection: 14it [00:41,  2.73s/it]Statistics Collection: 15it [00:44,  2.66s/it]Statistics Collection: 16it [00:46,  2.62s/it]Statistics Collection: 17it [00:49,  2.66s/it]Statistics Collection: 18it [00:52,  2.67s/it]Statistics Collection: 19it [00:54,  2.67s/it]Statistics Collection: 20it [00:57,  2.77s/it]Statistics Collection: 21it [01:00,  2.69s/it]Statistics Collection: 22it [01:02,  2.66s/it]Statistics Collection: 23it [01:05,  2.74s/it]Statistics Collection: 24it [01:08,  2.70s/it]Statistics Collection: 25it [01:10,  2.65s/it]Statistics Collection: 26it [01:13,  2.62s/it]Statistics Collection: 27it [01:15,  2.58s/it]Statistics Collection: 28it [01:18,  2.67s/it]Statistics Collection: 29it [01:21,  2.65s/it]Statistics Collection: 30it [01:24,  2.65s/it]Statistics Collection: 31it [01:26,  2.66s/it]Statistics Collection: 32it [01:29,  2.68s/it]Statistics Collection: 32it [01:29,  2.80s/it]
+Calculating quantization parameters:   0%|          | 0/260 [00:00<?, ?it/s]Calculating quantization parameters:  15%|█▌        | 40/260 [00:00<00:00, 398.68it/s]Calculating quantization parameters:  31%|███       | 80/260 [00:00<00:00, 255.03it/s]Calculating quantization parameters:  55%|█████▌    | 144/260 [00:00<00:00, 385.35it/s]Calculating quantization parameters:  73%|███████▎  | 190/260 [00:00<00:00, 408.10it/s]Calculating quantization parameters:  90%|█████████ | 235/260 [00:02<00:00, 52.76it/s] Calculating quantization parameters: 100%|██████████| 260/260 [00:07<00:00, 32.71it/s]
+/home/jorgeba/venvs/imx/lib/python3.12/site-packages/mct_quantizers/pytorch/quantizers/weights_inferable_quantizers/weights_symmetric_inferable_quantizer.py:52: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  threshold = torch.tensor(threshold, dtype=torch.float32).to(get_working_device())
+ptq_w4_s42 val: F1 macro 0.0618 · exactitud 0.1500
+ptq_w4_s42 test: F1 macro 0.0764 · exactitud 0.1410
+
+=== ptq_w3_s42: PTQ W3A8 de precisión única, umbrales MSE (perfil propio) ===
+WARNING:Model Compression Toolkit:OperatorSetNames.DEPTHWISE_CONV is not in model.
+Statistics Collection: 0it [00:00, ?it/s]Statistics Collection: 1it [00:02,  2.62s/it]Statistics Collection: 2it [00:05,  2.55s/it]Statistics Collection: 3it [00:07,  2.57s/it]Statistics Collection: 4it [00:10,  2.52s/it]Statistics Collection: 5it [00:12,  2.47s/it]Statistics Collection: 6it [00:14,  2.44s/it]Statistics Collection: 7it [00:17,  2.42s/it]Statistics Collection: 8it [00:19,  2.38s/it]Statistics Collection: 9it [00:21,  2.34s/it]Statistics Collection: 10it [00:24,  2.31s/it]Statistics Collection: 11it [00:26,  2.32s/it]Statistics Collection: 12it [00:28,  2.29s/it]Statistics Collection: 13it [00:30,  2.31s/it]Statistics Collection: 14it [00:33,  2.29s/it]Statistics Collection: 15it [00:35,  2.31s/it]Statistics Collection: 16it [00:37,  2.30s/it]Statistics Collection: 17it [00:40,  2.30s/it]Statistics Collection: 18it [00:42,  2.30s/it]Statistics Collection: 19it [00:44,  2.31s/it]Statistics Collection: 20it [00:47,  2.31s/it]Statistics Collection: 21it [00:49,  2.30s/it]Statistics Collection: 22it [00:51,  2.30s/it]Statistics Collection: 23it [00:53,  2.30s/it]Statistics Collection: 24it [00:56,  2.30s/it]Statistics Collection: 25it [00:58,  2.31s/it]Statistics Collection: 26it [01:00,  2.30s/it]Statistics Collection: 27it [01:03,  2.29s/it]Statistics Collection: 28it [01:05,  2.30s/it]Statistics Collection: 29it [01:07,  2.31s/it]Statistics Collection: 30it [01:10,  2.29s/it]Statistics Collection: 31it [01:12,  2.29s/it]Statistics Collection: 32it [01:14,  2.28s/it]Statistics Collection: 32it [01:14,  2.33s/it]
+Calculating quantization parameters:   0%|          | 0/260 [00:00<?, ?it/s]Calculating quantization parameters:  17%|█▋        | 44/260 [00:00<00:00, 362.61it/s]Calculating quantization parameters:  31%|███       | 81/260 [00:00<00:00, 342.58it/s]Calculating quantization parameters:  56%|█████▌    | 146/260 [00:00<00:00, 468.97it/s]Calculating quantization parameters:  75%|███████▍  | 194/260 [00:00<00:00, 344.02it/s]Calculating quantization parameters:  90%|████████▉ | 233/260 [00:02<00:00, 65.31it/s] Calculating quantization parameters: 100%|█████████▉| 259/260 [00:04<00:00, 29.18it/s]Calculating quantization parameters: 100%|██████████| 260/260 [00:06<00:00, 38.99it/s]
+/home/jorgeba/venvs/imx/lib/python3.12/site-packages/mct_quantizers/pytorch/quantizers/weights_inferable_quantizers/weights_symmetric_inferable_quantizer.py:52: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  threshold = torch.tensor(threshold, dtype=torch.float32).to(get_working_device())
+ptq_w3_s42 val: F1 macro 0.0306 · exactitud 0.0690
+ptq_w3_s42 test: F1 macro 0.0417 · exactitud 0.0665
+
+Terminado. Resultados en resultados/ptq/prueba_bits_efficientface_s42
+
+real	23m29.773s
+user	59m35.645s
+sys	2m41.664s
+
+=== Comprobación del perfil propio: resultados/ptq/prueba_bits_efficientface_s42 ===
+
+ptq_w8_s42
+  [OK] pesos a 8 bits: {'8': 1258053}
+  [OK] activaciones a 8 bits: {'8': 113}
+  [OK] como máximo 256 niveles por canal: máximo medido: 196
+  [OK] mismas capas que ptq_mse: 71 capas; control, 71
+  [OK] logits idénticos a ptq_mse: diferencia máxima 0; misma predicción en el 100.0 %
+  ONNX: exportado; concordancia con PyTorch 100.0 %
+  Conversor: código 0 (ver ptq_w8_s42/conversor.log)
+  Pesos: 1,258,053 bytes teóricos · MCT 93 s · F1 val 0.1787 · test 0.2329
+
+ptq_w6_s42
+  [OK] pesos a 6 bits: {'6': 1258053}
+  [OK] activaciones a 8 bits: {'8': 113}
+  [OK] como máximo 64 niveles por canal: máximo medido: 64
+  [OK] mismas capas que ptq_mse: 71 capas; control, 71
+  [OK] logits distintos de ptq_mse: diferencia máxima 6.5; misma predicción en el 76.3 %
+  ONNX: exportado; concordancia con PyTorch 99.6 %
+  Conversor: código 1 (ver ptq_w6_s42/conversor.log)
+  Pesos: 943,540 bytes teóricos · MCT 128 s · F1 val 0.1819 · test 0.2033
+
+ptq_w4_s42
+  [OK] pesos a 4 bits: {'4': 1258053}
+  [OK] activaciones a 8 bits: {'8': 113}
+  [OK] como máximo 16 niveles por canal: máximo medido: 16
+  [OK] mismas capas que ptq_mse: 71 capas; control, 71
+  [OK] logits distintos de ptq_mse: diferencia máxima 9.75; misma predicción en el 32.6 %
+  ONNX: exportado; concordancia con PyTorch 100.0 %
+  Conversor: código 0 (ver ptq_w4_s42/conversor.log)
+  Pesos: 629,026 bytes teóricos · MCT 107 s · F1 val 0.0618 · test 0.0764
+
+ptq_w3_s42
+  [OK] pesos a 3 bits: {'3': 1258053}
+  [OK] activaciones a 8 bits: {'8': 113}
+  [OK] como máximo 8 niveles por canal: máximo medido: 8
+  [OK] mismas capas que ptq_mse: 71 capas; control, 71
+  [OK] logits distintos de ptq_mse: diferencia máxima 11.6; misma predicción en el 15.0 %
+  ONNX: exportado; concordancia con PyTorch 99.6 %
+  Conversor: código 1 (ver ptq_w3_s42/conversor.log)
+  Pesos: 471,770 bytes teóricos · MCT 85 s · F1 val 0.0306 · test 0.0417
+
+TODO CORRECTO

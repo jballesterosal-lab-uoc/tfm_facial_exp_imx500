@@ -4,12 +4,19 @@
 # (python3-picamera2 de apt). Trabaja sobre sensor_pi/ y usa los scripts de ../tfm_facial_imx500/cuantizacion y
 # resumir_sensor.py del propio repositorio. Los tensores llegan aparte, en un USB:
 #   tar -xf <USB>/sensor_pi_tensores.tar -C ~/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi
+# El de DDAMFN (sensor_pi_tensores_ddamfn_affectnet8.tar) trae también su packerOut.zip, que no se publica.
+#
+# Modelos: los que haya en sensor_pi/modelos/. SOLO=<expresión regular> limita la orden a algunos:
+#   SOLO=ddamfn bash pi_sensor.sh inyeccion
+# SOLO no afecta a analizar cuando resume: comparar_sensor.py solo se repite para esos modelos, pero el resumen incluye
+# todos los que ya estén analizados.
 #
 #   bash pi_sensor.sh comprobar   # kernel y módulos, bypass-cache, Picamera2 con inyección, cámara, archivos íntegros
 #   bash pi_sensor.sh instalar    # packerOut.zip -> network.rpk con imx500-package (como en el piloto) y huellas
 #   bash pi_sensor.sh humo        # 10 s en vivo por modelo: la red carga y responde
 #   bash pi_sensor.sh inyeccion   # 2 ejecuciones del subconjunto por modelo (unos 50 min cada una); reanudable
-#   bash pi_sensor.sh vivo        # 3 ejecuciones de 60 s en vivo por modelo, con la misma escena fija
+#   bash pi_sensor.sh vivo        # 3 ejecuciones de 60 s en vivo por modelo, con la misma escena fija (a 12 fps, en
+#                                 # resultados/vivo; con FPS=30, en resultados/vivo_30fps)
 #   bash pi_sensor.sh demo        # 30 s con vista previa y recorte centrado, para una cara (solo cualitativo)
 #   bash pi_sensor.sh analizar    # comparar_sensor.py por modelo y resumen de los dos (analisis/resumen_sensor.md)
 #   bash pi_sensor.sh subir       # git add/commit/push de resultados/ y analisis/ (en el PC: pc_sensor.sh recoger)
@@ -25,13 +32,21 @@ cd "$(dirname "$0")"
 if [ ! -d sensor_pi ]; then echo "No encuentro sensor_pi/ junto a pi_sensor.sh: ¿git pull?" >&2; exit 1; fi
 cd sensor_pi
 CUANT=../../tfm_facial_imx500/cuantizacion   # scripts de la cadena del 28/11 (mismos SHA-256 que en el manifiesto)
-MODELOS=(efficientface_ptq_mse_s42 mobilenetv2_ptq_mse_s42)
+SOLO=${SOLO:-}
+MODELOS=()
+for d in modelos/*/; do
+  d=$(basename "$d")
+  if [ -z "$SOLO" ] || [[ "$d" =~ $SOLO ]]; then MODELOS+=("$d"); fi
+done
+if [ ${#MODELOS[@]} -eq 0 ]; then echo "Ningún modelo de sensor_pi/modelos/ coincide con SOLO=$SOLO" >&2; exit 1; fi
 KERNEL_ESPERADO=${KERNEL_ESPERADO:-6.18.60+rpt-rpi-2712}
 MODULOS=${MODULOS:-$HOME/imx500_patch/modulos.sh}
 read -r -a EJECUCIONES <<< "${EJECUCIONES:-01 02}"
 FPS=${FPS:-12}
 REANUDACIONES=${REANUDACIONES:-30}
 R=resultados
+VIVO="$R/vivo"
+if [ "$FPS" != 12 ]; then VIVO="$R/vivo_${FPS}fps"; fi
 
 registrar_entorno() {
   mkdir -p "$R"
@@ -82,10 +97,16 @@ PY
     if grep -qi imx500 <<< "$camaras"; then echo "OK    cámara IMX500 detectada"
     else echo "FALLO rpicam-hello no lista la cámara IMX500 (conector, cable, config.txt)"; fallos=1; fi
   fi
-  if ! compgen -G "paquetes/*/tensores/*.bin" > /dev/null; then
-    echo "FALLO faltan los tensores: tar -xf <USB>/sensor_pi_tensores.tar -C $PWD"; fallos=1
-  fi
-  if sha256sum -c --quiet MANIFIESTO.sha256; then echo "OK    archivos idénticos a los del PC (MANIFIESTO.sha256)"
+  local m patron
+  for m in "${MODELOS[@]}"; do
+    if ! compgen -G "paquetes/$m/tensores/*.bin" > /dev/null || [ ! -e "modelos/$m/packerOut.zip" ]; then
+      echo "FALLO $m: faltan los tensores o packerOut.zip: tar -xf <USB>/<archivo .tar> -C $PWD"; fallos=1
+    fi
+  done
+  # Del manifiesto se comprueban los scripts y los modelos elegidos (con SOLO, no hacen falta los tensores del resto)
+  patron=$(printf '|%s' "${MODELOS[@]}")
+  if grep -E "  (\.\./|(modelos|paquetes)/(${patron:1})/)" MANIFIESTO.sha256 | sha256sum -c --quiet -; then
+    echo "OK    archivos idénticos a los del PC (MANIFIESTO.sha256; modelos: ${MODELOS[*]})"
   else echo "FALLO hay archivos distintos de los del PC o que faltan: git pull y vuelve a extraer el tar del USB"; fallos=1; fi
   echo "Espacio libre: $(df -h . | awk 'NR==2{print $4}')"
   registrar_entorno
@@ -114,10 +135,10 @@ vivo_una() {  # vivo_una <modelo> <segundos> <salida> [opciones de prueba_en_viv
 }
 
 humo() {
-  mkdir -p "$R/vivo"
+  mkdir -p "$VIVO"
   for m in "${MODELOS[@]}"; do
     echo "=== $m: prueba de humo (10 s)"
-    vivo_una "$m" 10 "$R/vivo/${m}_humo_$(date +%Y%m%d_%H%M%S).json"
+    vivo_una "$m" 10 "$VIVO/${m}_humo_$(date +%Y%m%d_%H%M%S).json"
   done
 }
 
@@ -160,10 +181,10 @@ inyeccion() {
 }
 
 vivo() {
-  mkdir -p "$R/vivo"
+  mkdir -p "$VIVO"
   for m in "${MODELOS[@]}"; do
     for i in 1 2 3; do
-      local out="$R/vivo/${m}_escena_$i.json"
+      local out="$VIVO/${m}_escena_$i.json"
       if [ -e "$out" ]; then echo "$out ya existe, se omite"; continue; fi
       echo "=== $m: en vivo $i de 3 (60 s, FrameRate $FPS)"
       vivo_una "$m" 60 "$out"
@@ -202,8 +223,9 @@ subir() {
   [ -d analisis ] && rutas+=(analisis)
   compgen -G "modelos/*/huellas.sha256" > /dev/null && rutas+=(modelos/*/huellas.sha256)
   git add "${rutas[@]}"
-  if grep -qE '(^|/)tensores/|\.(bin|tar)$' <<< "$(git diff --cached --name-only)"; then  # el repositorio es público
-    git reset -q; echo "ERROR: había tensores o archivos .bin/.tar preparados para subir; no se sube nada" >&2; return 1
+  # el repositorio es público
+  if grep -qE '(^|/)tensores/|\.(bin|tar|rpk)$|packerOut\.zip$' <<< "$(git diff --cached --name-only)"; then
+    git reset -q; echo "ERROR: había tensores, modelos o archivos .bin/.tar preparados para subir; no se sube nada" >&2; return 1
   fi
   if git diff --cached --quiet; then echo "Sin cambios que subir"
   else git commit -q -m "Resultados del sensor ($(hostname), $(date -Is))" && git log --oneline -1; fi
@@ -225,7 +247,8 @@ print(f"  {sys.argv[1]}: {r.get('status')} · {len(r.get('samples', []))}/{r.get
 PY
       else echo "  $out: sin empezar"; fi
     done
-    printf '  en vivo: %s de 3\n' "$(find "$R/vivo" -name "${m}_escena_*.json" 2>/dev/null | wc -l)"
+    printf '  en vivo a 12 fps: %s de 3; a 30 fps: %s de 3\n' "$(find "$R/vivo" -name "${m}_escena_*.json" 2>/dev/null | wc -l)" \
+      "$(find "$R/vivo_30fps" -name "${m}_escena_*.json" 2>/dev/null | wc -l)"
   done
 }
 

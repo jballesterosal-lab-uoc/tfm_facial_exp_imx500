@@ -1,0 +1,33 @@
+2026-12-28 18:16:12,320 INFO : Running version 3.18.2 [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/uni/common/logger.py:179]
+2026-12-28 18:16:12,320 INFO : Converting ../ddamfn_abaw8/resultados/ptq/ddamfn_affectnet8_s42_e10/mp_w75_s42/modelo.onnx [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/uni/common/logger.py:179]
+2026-12-28 18:16:35,258 INFO : Wrote outputs to /tmp/tmp8fu1_o57/modelo.uni-pytorch.um.pb [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/uni/common/logger.py:179]
+2026-12-28 18:16:35,267 INFO : Converted successfully [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/uni/common/logger.py:179]
+2026-12-28 18:16:36.187 INFO : CODE: [START] Starting SDSPconv
+2026-12-28 18:18:15.364 INFO : ConvFe conversion finished successfully
+2026-12-28 18:18:19.064 INFO : CBE component - DspConvParser has started conversion.
+2026-12-28 18:18:19.584 INFO : Dsp-Dnn-Parser finished successfully !
+2026-12-28 18:18:31.003 INFO : LogicModel generated successfully ! 
+2026-12-28 18:18:31.006 INFO : DspConvParser runs: 11971 [msec]
+2026-12-28 18:18:31.006 INFO : CBE component - DspConvParser finished conversion.
+2026-12-28 18:18:39.606 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /features_0_conv_bn/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 23 , ML = 1.52587890625E-5 , max(Abs(val)) = 4.410743713378906E-6
+2026-12-28 18:18:39.616 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /features_1_conv_bn/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 23 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.9073486328125E-6
+2026-12-28 18:18:39.618 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /features_1_prelu_lineal/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 57 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7
+2026-12-28 18:18:39.645 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /features_2_conv_dw_mixed_depthwise_conv_0/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 28 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7
+2026-12-28 18:18:39.675 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /features_3_model_0_conv_dw_mixed_depthwise_conv_0/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 13 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7
+2026-12-28 18:18:39.696 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /features_3_model_1_conv_dw_mixed_depthwise_conv_0/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 94 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7
+2026-12-28 18:18:39.714 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /features_3_model_2_conv_dw_mixed_depthwise_conv_0/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 13 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7
+2026-12-28 18:18:39.719 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /features_3_model_2_ca_conv2/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 62 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7
+2026-12-28 18:18:39.720 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /features_3_model_2_ca_conv3/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 62 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7
+2026-12-28 18:18:39.755 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /features_3_model_4_conv_dw_mixed_depthwise_conv_0/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 7 , ML = 1.52587890625E-5 , max(Abs(val)) = 2.384185791015625E-7
+2026-12-28 18:18:39.854 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /features_4_conv_dw_mixed_depthwise_conv_0/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 24 , ML = 1.52587890625E-5 , max(Abs(val)) = 2.384185791015625E-7
+2026-12-28 18:18:39.911 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /features_5_model_0_conv_dw_mixed_depthwise_conv_0/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 52 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7
+2026-12-28 18:18:39.919 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /features_5_model_0_ca_conv3/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 171 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7
+2026-12-28 18:18:39.966 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /features_5_model_1_conv_dw_mixed_depthwise_conv_0/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 151 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7
+2026-12-28 18:18:39.974 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /features_5_model_1_ca_conv3/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 97 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7
+2026-12-28 18:18:40.109 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /features_5_model_3_conv_dw_mixed_depthwise_conv_0/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 93 , ML = 1.52587890625E-5 , max(Abs(val)) = 5.960464477539062E-7
+2026-12-28 18:20:53.677 INFO : Converter Backend successfully completed!
+2026-12-28 18:20:53.677 INFO : Conversion time is 2 Minutes and 22.42 Seconds
+2026-12-28 18:20:58.122 INFO : packer zip successfully generated under /mnt/e/Estudios/Master UOC/TFM/ddamfn_abaw8/resultados/ptq/ddamfn_affectnet8_s42_e10/mp_w75_s42/conversor/packerOut.zip
+2026-12-28 18:21:05.795 INFO : CODE: [OUTPUT] Output is in /mnt/e/Estudios/Master UOC/TFM/efficientface_abaw8/../ddamfn_abaw8/resultados/ptq/ddamfn_affectnet8_s42_e10/mp_w75_s42/conversor
+
+--- stderr ---

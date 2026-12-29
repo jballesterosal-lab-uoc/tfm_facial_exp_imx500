@@ -1,0 +1,64 @@
+
+=== Comprobación del perfil propio: ../ddamfn_abaw8/resultados/ptq/ddamfn_affectnet8_s42_e10 ===
+
+ptq_w7_s42
+  [OK] pesos a 7 bits: {'7': 4059168}
+  [OK] como máximo 128 niveles por canal: máximo medido: 119
+  [OK] mismas activaciones que ptq_mse: {'8': 800, '16': 61}; control, {'8': 800, '16': 61}
+  [OK] mismas capas que ptq_mse: 337 capas; control, 337
+  [OK] logits distintos de ptq_mse: diferencia máxima 5.5; misma predicción en el 93.3 %
+  ONNX: exportado
+  Conversor: no ejecutado
+  Pesos: 3,551,772 bytes teóricos · MCT 873 s · F1 val 0.3923 · test 0.3150
+
+ptq_w6_s42
+  [OK] pesos a 6 bits: {'6': 4059168}
+  [OK] como máximo 64 niveles por canal: máximo medido: 64
+  [OK] mismas activaciones que ptq_mse: {'8': 800, '16': 61}; control, {'8': 800, '16': 61}
+  [OK] mismas capas que ptq_mse: 337 capas; control, 337
+  [OK] logits distintos de ptq_mse: diferencia máxima 4.75; misma predicción en el 92.5 %
+  ONNX: exportado
+  Conversor: no ejecutado
+  Pesos: 3,044,376 bytes teóricos · MCT 843 s · F1 val 0.3945 · test 0.3140
+
+ptq_w5_s42
+  [OK] pesos a 5 bits: {'5': 4059168}
+  [OK] como máximo 32 niveles por canal: máximo medido: 32
+  [OK] mismas activaciones que ptq_mse: {'8': 800, '16': 61}; control, {'8': 800, '16': 61}
+  [OK] mismas capas que ptq_mse: 337 capas; control, 337
+  [OK] logits distintos de ptq_mse: diferencia máxima 6.25; misma predicción en el 89.2 %
+  ONNX: exportado
+  Conversor: no ejecutado
+  Pesos: 2,536,980 bytes teóricos · MCT 874 s · F1 val 0.3851 · test 0.3088
+
+ptq_w4_s42
+  [OK] pesos a 4 bits: {'4': 4059168}
+  [OK] como máximo 16 niveles por canal: máximo medido: 16
+  [OK] mismas activaciones que ptq_mse: {'8': 800, '16': 61}; control, {'8': 800, '16': 61}
+  [OK] mismas capas que ptq_mse: 337 capas; control, 337
+  [OK] logits distintos de ptq_mse: diferencia máxima 10.8; misma predicción en el 81.6 %
+  ONNX: exportado
+  Conversor: código 0 (ver ptq_w4_s42/conversor.log)
+  Pesos: 2,029,584 bytes teóricos · MCT 860 s · F1 val 0.3679 · test 0.2580
+
+ptq_w3_s42
+  [OK] pesos a 3 bits: {'3': 4059168}
+  [OK] como máximo 8 niveles por canal: máximo medido: 8
+  [OK] mismas activaciones que ptq_mse: {'8': 800, '16': 61}; control, {'8': 800, '16': 61}
+  [OK] mismas capas que ptq_mse: 337 capas; control, 337
+  [OK] logits distintos de ptq_mse: diferencia máxima 17.2; misma predicción en el 50.1 %
+  ONNX: exportado
+  Conversor: no ejecutado
+  Pesos: 1,522,188 bytes teóricos · MCT 861 s · F1 val 0.1771 · test 0.1766
+
+ptq_w2_s42
+  [OK] pesos a 2 bits: {'2': 4059168}
+  [OK] como máximo 4 niveles por canal: máximo medido: 4
+  [OK] mismas activaciones que ptq_mse: {'8': 800, '16': 61}; control, {'8': 800, '16': 61}
+  [OK] mismas capas que ptq_mse: 337 capas; control, 337
+  [OK] logits distintos de ptq_mse: diferencia máxima 18.5; misma predicción en el 33.6 %
+  ONNX: exportado
+  Conversor: código 0 (ver ptq_w2_s42/conversor.log)
+  Pesos: 1,014,792 bytes teóricos · MCT 864 s · F1 val 0.0535 · test 0.0570
+
+TODO CORRECTO

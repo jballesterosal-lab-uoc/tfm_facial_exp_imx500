@@ -1,0 +1,106 @@
+2026-12-23 14:53:34,026 INFO : Running version 3.18.2 [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/uni/common/logger.py:179]
+2026-12-23 14:53:34,026 INFO : Converting resultados/ptq/prueba_bits_efficientface_s42/ptq_w6_s42/modelo.onnx [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/uni/common/logger.py:179]
+2026-12-23 14:53:39,508 INFO : Wrote outputs to /tmp/tmpzxp4l5ly/modelo.uni-pytorch.um.pb [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/uni/common/logger.py:179]
+2026-12-23 14:53:39,509 INFO : Converted successfully [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/uni/common/logger.py:179]
+2026-12-23 14:53:40.639 INFO : CODE: [START] Starting SDSPconv
+2026-12-23 14:53:52.109 ERROR: CODE: [GE] Caught exception while converting'modelo': ERROR: CODE: [CNVE] Conversion Error: ConvFE quantization validation fails with following error(s):
+2026-12-23 14:53:52.110 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/conv1_0_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.110 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: /stage2_0_branch1_0_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.110 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage2_0_branch2_0_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.110 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage2_0_branch1_2_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.110 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: /stage2_0_branch2_3_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.110 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage2_0_branch2_5_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.110 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/local_conv4_1_bn/layer/Conv_dm3: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.110 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/local_conv4_1_bn/layer/Conv_dm2: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.110 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/local_conv4_1_bn/layer/Conv_dm1: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.110 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/local_conv4_1_bn/layer/Conv_dm0: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.110 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/local_conv2_1_bn/layer/Conv_dm3: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.110 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/local_conv2_1_bn/layer/Conv_dm2: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.110 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/local_conv2_1_bn/layer/Conv_dm1: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.111 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/local_conv2_1_bn/layer/Conv_dm0: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.111 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/local_conv3_1_bn/layer/Conv_dm3: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.111 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/local_conv3_1_bn/layer/Conv_dm2: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.111 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/local_conv3_1_bn/layer/Conv_dm1: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.111 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/local_conv3_1_bn/layer/Conv_dm0: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.111 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/local_conv1_1_bn/layer/Conv_dm3: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.111 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/local_conv1_1_bn/layer/Conv_dm2: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.111 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/local_conv1_1_bn/layer/Conv_dm1: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.111 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/local_conv1_1_bn/layer/Conv_dm0: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.112 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/local_conv4_2_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.112 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/local_conv2_2_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.112 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/local_conv3_2_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.112 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/local_conv1_2_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.112 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage2_1_branch2_0_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.112 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: /stage2_1_branch2_3_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.112 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage2_1_branch2_5_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.112 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage2_2_branch2_0_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.112 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: /stage2_2_branch2_3_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.112 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage2_2_branch2_5_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.112 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage2_3_branch2_0_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.112 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: /stage2_3_branch2_3_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.113 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage2_3_branch2_5_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.113 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/modulator_spatial_att_gate_s_gate_s_conv_reduce0_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.113 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/modulator_spatial_att_gate_s_gate_s_conv_di_0_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.113 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/modulator_spatial_att_gate_s_gate_s_conv_di_1_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.113 ERROR: CODE: [GE] layer: MATMUL_BIAS_TYPE with flnID: (F)/modulator_channel_att_gate_c_gate_c_fc_0_bn/layer/Conv_fc: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.113 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: /modulator_spatial_att_gate_s_gate_s_conv_final/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.113 ERROR: CODE: [GE] layer: MATMUL_BIAS_TYPE with flnID: /modulator_channel_att_gate_c_gate_c_fc_final/layer/Conv_fc: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.113 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: /stage3_0_branch1_0_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.113 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage3_0_branch2_0_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.113 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage3_0_branch1_2_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.113 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: /stage3_0_branch2_3_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.113 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage3_0_branch2_5_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.113 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage3_1_branch2_0_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.113 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: /stage3_1_branch2_3_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.113 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage3_1_branch2_5_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.113 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage3_2_branch2_0_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.113 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: /stage3_2_branch2_3_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.113 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage3_2_branch2_5_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.114 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage3_3_branch2_0_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.114 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: /stage3_3_branch2_3_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.114 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage3_3_branch2_5_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.114 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage3_4_branch2_0_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.114 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: /stage3_4_branch2_3_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.114 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage3_4_branch2_5_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.114 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage3_5_branch2_0_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.114 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: /stage3_5_branch2_3_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.114 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage3_5_branch2_5_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.114 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage3_6_branch2_0_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.114 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: /stage3_6_branch2_3_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.114 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage3_6_branch2_5_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.114 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage3_7_branch2_0_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.114 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: /stage3_7_branch2_3_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.114 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage3_7_branch2_5_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.114 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: /stage4_0_branch1_0_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.114 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage4_0_branch2_0_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.114 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage4_0_branch1_2_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.114 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: /stage4_0_branch2_3_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.114 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage4_0_branch2_5_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.114 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage4_1_branch2_0_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.114 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: /stage4_1_branch2_3_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.114 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage4_1_branch2_5_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.114 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage4_2_branch2_0_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.114 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: /stage4_2_branch2_3_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.114 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage4_2_branch2_5_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.114 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage4_3_branch2_0_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.115 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: /stage4_3_branch2_3_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.115 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/stage4_3_branch2_5_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.115 ERROR: CODE: [GE] layer: CONV_TYPE with flnID: (F)/conv5_0_bn/layer/Conv: input number 1 not support 6 number of bits
+2026-12-23 14:53:52.115 ERROR: CODE: [GE] layer: MATMUL_BIAS_TYPE with flnID: /fc/layer/Gemm: input number 1 not support 6 number of bits 
+2026-12-23 14:53:52.310 ERROR: CODE: [FEFSUC] Failure in conversion process: 
+2026-12-23 14:53:52,327 ERROR : sdspconv exited with error code: 1, uni files can be found in /tmp/tmpzxp4l5ly [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/imx500_converter/converter/converter.py:60]
+
+--- stderr ---
+Exception in thread "main" sdsp.app.logging.FailureInSubRunningException: ERROR: CODE: [FEFSUC] Failure in conversion process: 
+	at sdsp.app.state.machine.ConvFePhase.nextPhase(ConvFePhase.kt:160)
+	at sdsp.app.StateMachine.run(StateMachine.kt:43)
+	at sdsp.app.ConvMain.run(ConvMain.kt:311)
+	at com.github.ajalt.clikt.parsers.Parser.finalizeAndRun(Parser.kt:348)
+	at com.github.ajalt.clikt.parsers.Parser.parse(Parser.kt:218)
+	at com.github.ajalt.clikt.parsers.Parser.parse(Parser.kt:42)
+	at com.github.ajalt.clikt.core.CliktCommand.parse(CliktCommand.kt:457)
+	at com.github.ajalt.clikt.core.CliktCommand.parse$default(CliktCommand.kt:454)
+	at com.github.ajalt.clikt.core.CliktCommand.main(CliktCommand.kt:474)
+	at com.github.ajalt.clikt.core.CliktCommand.main(CliktCommand.kt:481)
+	at sdsp.app.ConvMain.fixedMain(ConvMain.kt:273)
+	at sdsp.app.AppKt.main(App.kt:27)
