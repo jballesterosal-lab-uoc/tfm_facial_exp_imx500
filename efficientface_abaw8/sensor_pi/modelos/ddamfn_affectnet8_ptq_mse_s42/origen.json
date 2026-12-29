@@ -1,0 +1,37 @@
+{
+  "ejecucion_ptq": "../ddamfn_abaw8/resultados/ptq/ddamfn_affectnet8_s42_e10",
+  "variante": "ptq_mse_s42",
+  "ejecucion_fp32": "../ddamfn_abaw8/resultados/fp32_ddamfn_affectnet8_s42",
+  "checkpoint_sha256": "9010f21da5cf3ba95e7c61879df34b29ad7ccdc2b97ef142ee91bbcab1679569",
+  "packerOut_sha256": "8c184a464f53cab1c941eaf61985fa80b5c4c87e07e1e4233a1be97852074a6a",
+  "onnx_sha256": "d28b8bcba909665aa5d3eb288675ab141c2411caead75ea3878d82886cb9a6e2",
+  "conversor": 0,
+  "bits": {
+    "parametros_por_bits": {
+      "8": 4059168
+    },
+    "activaciones_por_bits": {
+      "8": 800,
+      "16": 61
+    },
+    "parametros_no_cuantizados": 70640,
+    "bytes_pesos_teoricos": 4059168.0
+  },
+  "memoria": {
+    "Memory Usage": "7.15MB",
+    "Total Memory Available On Chip": "8.00MB",
+    "Fit In Chip": true,
+    "Runtime Memory Physical Size": "1.21MB"
+  },
+  "f1_test_completo_pc": 0.3146262254523009,
+  "etiquetas": [
+    "Neutral",
+    "Anger",
+    "Disgust",
+    "Fear",
+    "Happiness",
+    "Sadness",
+    "Surprise",
+    "Other"
+  ]
+}

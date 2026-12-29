@@ -4,3 +4,6 @@ paquetes/*/tensores/
 preparar_*.log
 # Generado en la Pi por imx500-package
 modelos/*/network.rpk
+# Modelos con pesos de terceros derivados de MS-Celeb-1M: no se suben; van a la Pi en el USB
+modelos/ddamfn_*/packerOut.zip
+modelos/efficientface_affectnet8_*/packerOut.zip
