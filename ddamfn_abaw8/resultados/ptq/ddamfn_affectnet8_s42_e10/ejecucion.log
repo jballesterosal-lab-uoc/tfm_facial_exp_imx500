@@ -1198,3 +1198,16 @@ Terminado. Resultados en ../ddamfn_abaw8/resultados/ptq/ddamfn_affectnet8_s42_e1
 real	74m45.544s
 user	75m4.552s
 sys	10m16.113s
+=== ddamfn_affectnet8_s42 -> ../ddamfn_abaw8/resultados/ptq/ddamfn_affectnet8_s42_e10 (2026-12-29T12:46:31+01:00) · cuantizar_modelo.py
+GPTQ: use_hessian_sample_attention=False · GPTQHessianScoresConfig(per_sample=False, hessians_num_samples=32, norm_scores=True, log_norm=True, scale_log_norm=False, hessian_batch_size=32)
+Modelo: ddamfn (4,187,920 parámetros), época 10, semilla 42
+{"entrenamiento": [474693, 210], "validacion": [18262, 31], "test": [279749, 70]}
+FP32 val: F1 macro 0.3914 · exactitud 0.6453 · n=18262
+FP32 test: F1 macro 0.3228 · exactitud 0.5175 · n=279749
+Comprobación FP32: {"f1_test": 0.3228082315355294, "f1_test_esperado": 0.3228082315355294, "f1_coincide": true, "mismo_orden_que_npz": true, "etiquetas_coinciden": true, "max_abs_dif_logits": 0.0, "concordancia_pred": 1.0, "logits_coinciden": true, "ok": true}
+TPC 4.0 (edgemdt_tpc): {'bits_pesos': [2, 4, 8, 16, 32], 'bits_activaciones': [8, 16]}
+
+=== gptq_s42: GPTQ W8A8 ===
+DDAMFN para el IMX500: {'coordatt_mfn': 34, 'coordatt_cabeza': 2, 'mdconv': 34, 'pooling_fijo': 68, 'hswish_a_nn': 36, 'prelu_descompuesta': 71}; máx. dif. de logits frente al grafo entrenado 9.54e-06
+WARNING:Model Compression Toolkit:OperatorSetNames.DEPTHWISE_CONV is not in model.
+Statistics Collection: 0it [00:00, ?it/s]Statistics Collection: 1it [00:27, 27.07s/it]Statistics Collection: 2it [00:53, 26.69s/it]Statistics Collection: 3it [01:19, 26.57s/it]Statistics Collection: 4it [01:46, 26.43s/it]Statistics Collection: 5it [02:11, 26.21s/it]Statistics Collection: 6it [02:38, 26.30s/it]Statistics Collection: 7it [03:04, 26.16s/it]Statistics Collection: 8it [03:30, 26.06s/it]Statistics Collection: 9it [03:56, 26.27s/it]Statistics Collection: 10it [04:22, 26.17s/it]Statistics Collection: 11it [04:49, 26.20s/it]Statistics Collection: 12it [05:16, 26.46s/it]Statistics Collection: 13it [05:43, 26.80s/it]Statistics Collection: 14it [06:09, 26.59s/it]Statistics Collection: 15it [06:36, 26.58s/it]Statistics Collection: 16it [07:02, 26.46s/it]Statistics Collection: 17it [07:29, 26.59s/it]Statistics Collection: 18it [07:58, 27.41s/it]Statistics Collection: 19it [08:24, 27.04s/it]Statistics Collection: 20it [08:51, 26.77s/it]Statistics Collection: 21it [09:17, 26.58s/it]Statistics Collection: 22it [09:43, 26.51s/it]Statistics Collection: 23it [10:13, 27.52s/it]Statistics Collection: 24it [10:44, 28.63s/it]

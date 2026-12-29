@@ -239,11 +239,16 @@ estado() {
     for i in "${EJECUCIONES[@]}"; do
       local out="$R/$m/resultado_sensor_$i.json"
       if [ -e "$out" ]; then
-        python3 - "$out" <<'PY'
+        python3 - "$out" "paquetes/$m/test.json" <<'PY'
 import json, sys
 r = json.load(open(sys.argv[1], encoding="utf-8"))
 print(f"  {sys.argv[1]}: {r.get('status')} · {len(r.get('samples', []))}/{r.get('expected_sample_count')} muestras"
       + (f" · F1 {r['metrics']['f1_macro']:.4f}" if "metrics" in r else ""))
+if r.get("samples"):   # control rápido durante la inyección: ¿el sensor predice lo mismo que el ONNX?
+    ref = {s["image_id"]: s for s in json.load(open(sys.argv[2], encoding="utf-8"))["samples"]}
+    n = len(r["samples"])
+    igual = sum(s["predicted_index"] == ref[s["image_id"]]["ptq_onnx"]["predicted_index"] for s in r["samples"])
+    print(f"    misma predicción que ptq_onnx: {igual}/{n} ({100 * igual / n:.1f} %)")
 PY
       else echo "  $out: sin empezar"; fi
     done

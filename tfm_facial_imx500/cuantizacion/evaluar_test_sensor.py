@@ -8,6 +8,9 @@ Versión generalizada del evaluador del piloto (validado el 21/11/2026). La inye
 - Valores por defecto de las decisiones del 19 y el 21/11: 600 s de espera de arranque
   y 20 reintentos.
 - El CSV incluye los logits del sensor y las predicciones de todas las referencias.
+- Relleno de alineación (29/12/2026): el sensor espera cada plano con el ancho alineado a 32 bytes y el alto a 2
+  líneas, como hace IMX500.prepare_tensor_for_injection() en Picamera2. Con 160 × 160 no cambia nada; con 112 × 112
+  (DDAMFN) se envían 3 × 112 × 128 bytes. Sin él, la transferencia no se completa y el controlador devuelve el error 11.
 """
 
 import argparse
@@ -83,6 +86,15 @@ def load_test(folder):
     return dataset, payloads
 
 
+def align_payload(payload, channels, height, width):
+    """Rellena con ceros cada plano: ancho múltiplo de 32 bytes y alto múltiplo de 2 líneas (como Picamera2)."""
+    extra_height, extra_width = -height % 2, -width % 32
+    if not extra_height and not extra_width:
+        return payload
+    planes = np.frombuffer(payload, dtype=np.uint8).reshape(channels, height, width)
+    return np.pad(planes, ((0, 0), (0, extra_height), (0, extra_width))).tobytes()
+
+
 def inject_and_wait(camera, picam, payload, class_count, timeout, retries):
     # Estas dos APIs privadas son las usadas por el ejemplo oficial de Picamera2.
     set_input = camera._IMX500__set_input_tensor
@@ -145,10 +157,12 @@ def evaluate(args, dataset, payloads, report):
         raise RuntimeError("Esta versión de Picamera2 carece de las APIs de inyección requeridas. Consulta PRUEBA_SENSOR.md")
     camera = IMX500(str(args.model), tensor_injection=True)
     config = camera.config["input_tensor"]
-    _, height, width = dataset["input_shape_chw"]
+    channels, height, width = dataset["input_shape_chw"]
     if camera.get_input_size() != (width, height) or config["dtype"] != "unsigned" or config["input_format"] != "RGB":
         raise ValueError(f"El RPK debe tener entrada RGB uint8 de {width} × {height}, como el paquete")
     report["sensor_input_config"] = config
+    payloads = [align_payload(payload, channels, height, width) for payload in payloads]
+    report["injected_bytes"] = len(payloads[0])
     try:
         report["picamera2_version"] = version("picamera2")
     except PackageNotFoundError:

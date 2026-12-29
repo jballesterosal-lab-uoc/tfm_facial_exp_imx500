@@ -1,0 +1,6 @@
+Lote 32: cabe, con un pico de 8352 MiB en la GPU
+  gptq: unas 1.8 h (acumulado, 1.8 h)
+  mp_w50_gptq: unas 1.9 h (acumulado, 3.8 h)
+  mp_w75_gptq: unas 1.9 h (acumulado, 5.7 h)
+  mp_w375_gptq: unas 2.0 h (acumulado, 7.7 h)
+Época de GPTQ: 95 s; hessiano y preparación: 1235 s. No incluye la evaluación FP32 previa de cada variante (unos minutos)

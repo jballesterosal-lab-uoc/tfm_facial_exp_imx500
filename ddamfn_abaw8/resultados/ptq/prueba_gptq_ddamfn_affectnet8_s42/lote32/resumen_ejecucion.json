@@ -1,0 +1,57 @@
+{
+  "ejecuciones": {
+    "gptq_s42": {
+      "variante": "gptq",
+      "semilla_calib": 42,
+      "metodo": "gptq",
+      "act": "MSE",
+      "pesos": "MSE",
+      "mp": null,
+      "descripcion": "GPTQ W8A8",
+      "config_cuantizacion": {
+        "act": "MSE",
+        "pesos": "MSE",
+        "z_threshold": 16.0
+      },
+      "gptq_epocas": 1,
+      "gptq_lote": 32,
+      "segundos_cuantizacion": 2267.2,
+      "mct": {
+        "mixed_precision_cfg": []
+      },
+      "gpu_pico_mib_cuantizacion": 8352,
+      "onnx_bytes": 18365865,
+      "onnx_sha256": "068896c3aefdd2ef9f3dcfe1f1da5911306ad8340b0db13d8d5b4ff43d166cbd",
+      "lote_eval_cuantizado": 32,
+      "segundos_eval_val": 28.9,
+      "gpu_pico_mib_eval_val": 6738,
+      "f1_val": 0.4018696991462824,
+      "segundos_eval_test": 263.3,
+      "gpu_pico_mib_eval_test": 6738,
+      "f1_test": 0.3101648544229224,
+      "vs_fp32_test": {
+        "concordancia": 0.876,
+        "n_discrepancias": 248,
+        "ref_bien_var_mal": 82,
+        "ref_mal_var_bien": 68
+      },
+      "estado": "ok",
+      "bytes_pesos_teoricos": 4059168.0
+    }
+  },
+  "checkpoint_sha256": "9010f21da5cf3ba95e7c61879df34b29ad7ccdc2b97ef142ee91bbcab1679569",
+  "tpc_via": "edgemdt_tpc",
+  "tpc_bits": {
+    "bits_pesos": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "bits_activaciones": [
+      8,
+      16
+    ]
+  }
+}
