@@ -1,0 +1,1115 @@
+[0:08:30.254409218] [3097]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:08:30.265070145] [3102]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:08:30.273144813] [3102]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:08:30.280218796] [3102]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:08:30.280240296] [3102]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:08:30.308462818] [3097]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:08:30.309187262] [3102]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:00<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:02<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:04<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:05<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:07<00:03, 715kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:09<00:02, 631kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:10<00:00, 652kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:11<00:00, 597kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:11<00:00, 581kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m14.004s
+user	0m0.857s
+sys	0m11.823s
+Reanudando tras 0 muestras
+[0:08:54.281359114] [3173]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:08:54.291674211] [3177]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:08:54.299953023] [3177]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:08:54.307055533] [3177]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:08:54.307076811] [3177]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:08:54.684793943] [3173]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:08:54.685056703] [3177]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.435s
+user	0m0.789s
+sys	0m12.615s
+Reanudando tras 0 muestras
+[0:09:19.771951752] [3254]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:09:19.782398380] [3258]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:09:19.790640354] [3258]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:09:19.797700100] [3258]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:09:19.797722286] [3258]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:09:20.189189500] [3254]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:09:20.189438149] [3258]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.464s
+user	0m0.798s
+sys	0m12.635s
+Reanudando tras 0 muestras
+[0:09:45.275781659] [3333]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:09:45.286279875] [3337]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:09:45.294505381] [3337]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:09:45.301621347] [3337]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:09:45.301643050] [3337]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:09:45.693401549] [3333]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:09:45.693763846] [3337]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.456s
+user	0m0.812s
+sys	0m12.619s
+Reanudando tras 0 muestras
+[0:10:10.759127860] [3413]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:10:10.769296997] [3417]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:10:10.781639529] [3417]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:10:10.788715603] [3417]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:10:10.788736918] [3417]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:10:11.165634851] [3413]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:10:11.165835648] [3417]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.435s
+user	0m0.742s
+sys	0m12.681s
+Reanudando tras 0 muestras
+[0:10:36.240369904] [3493]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:10:36.250857131] [3497]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:10:36.259712170] [3497]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:10:36.266877427] [3497]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:10:36.266898390] [3497]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:10:36.637509273] [3493]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:10:36.637778089] [3497]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.443s
+user	0m0.801s
+sys	0m12.624s
+Reanudando tras 0 muestras
+[0:11:01.725203374] [3572]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:11:01.735903376] [3576]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:11:01.744371763] [3576]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:11:01.751485314] [3576]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:11:01.751506407] [3576]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:11:02.140057227] [3572]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:11:02.140304616] [3576]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.449s
+user	0m0.793s
+sys	0m12.626s
+Reanudando tras 0 muestras
+[0:11:27.214963855] [3652]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:11:27.225397447] [3656]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:11:27.233937684] [3656]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:11:27.241045715] [3656]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:11:27.241067308] [3656]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:11:27.613042862] [3652]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:11:27.613282418] [3656]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.437s
+user	0m0.831s
+sys	0m12.586s
+Reanudando tras 0 muestras
+[0:11:52.690318640] [3731]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:11:52.700793286] [3735]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:11:52.709315373] [3735]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:11:52.716363144] [3735]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:11:52.716385329] [3735]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:11:53.085762053] [3731]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:11:53.086015998] [3735]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.435s
+user	0m0.828s
+sys	0m12.594s
+Reanudando tras 0 muestras
+[0:12:18.184288038] [3810]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:12:18.195620442] [3814]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:12:18.210096018] [3814]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:12:18.217355362] [3814]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:12:18.217377658] [3814]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:12:18.589229497] [3810]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:12:18.589465349] [3814]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.459s
+user	0m0.828s
+sys	0m12.619s
+Reanudando tras 0 muestras
+[0:12:43.694297875] [3889]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:12:43.705398982] [3893]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:12:43.719192833] [3893]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:12:43.728449308] [3893]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:12:43.728531234] [3893]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:12:44.125225097] [3889]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:12:44.125477282] [3893]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.496s
+user	0m0.814s
+sys	0m12.649s
+Reanudando tras 0 muestras
+[0:13:09.200130384] [3968]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:13:09.211700824] [3972]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:13:09.226565323] [3972]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:13:09.234206795] [3972]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:13:09.234230591] [3972]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:13:09.628970355] [3968]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:13:09.629191430] [3972]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.464s
+user	0m0.794s
+sys	0m12.616s
+Reanudando tras 0 muestras
+[0:13:34.712965776] [4048]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:13:34.723540621] [4052]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:13:34.737404340] [4052]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:13:34.747634333] [4052]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:13:34.747703666] [4052]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:13:35.130751293] [4048]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:13:35.131004719] [4052]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.468s
+user	0m0.811s
+sys	0m12.622s
+Reanudando tras 0 muestras
+[0:14:00.224071409] [4127]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:14:00.235128106] [4131]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:14:00.249036787] [4131]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:14:00.256094035] [4131]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:14:00.256115591] [4131]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:14:00.637460763] [4127]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:14:00.639448265] [4131]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.469s
+user	0m0.799s
+sys	0m12.632s
+Reanudando tras 0 muestras
+[0:14:25.739473116] [4206]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:14:25.751377850] [4210]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:14:25.759933913] [4210]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:14:25.767039532] [4210]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:14:25.767060476] [4210]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:14:26.141533788] [4206]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:14:26.141800103] [4210]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.446s
+user	0m0.770s
+sys	0m12.660s
+Reanudando tras 0 muestras
+[0:14:51.239140956] [4285]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:14:51.250710041] [4289]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:14:51.264924684] [4289]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:14:51.271964338] [4289]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:14:51.271985190] [4289]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:14:51.645291354] [4285]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:14:51.645565114] [4289]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.463s
+user	0m0.840s
+sys	0m12.614s
+Reanudando tras 0 muestras
+[0:15:16.730257725] [4367]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:15:16.741038512] [4371]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:15:16.754838747] [4371]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:15:16.764863830] [4371]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:15:16.764929959] [4371]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:15:17.148466545] [4367]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:15:17.148685434] [4371]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.483s
+user	0m0.821s
+sys	0m12.617s
+Reanudando tras 0 muestras
+[0:15:42.262312545] [4447]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:15:42.273045184] [4451]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:15:42.287037529] [4451]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:15:42.296861445] [4451]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:15:42.296928279] [4451]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:15:42.689235471] [4447]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:15:42.689470268] [4451]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.482s
+user	0m0.785s
+sys	0m12.661s
+Reanudando tras 0 muestras
+[0:16:07.786810397] [4526]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:16:07.798386351] [4530]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:16:07.813428271] [4530]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:16:07.820716037] [4530]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:16:07.820738703] [4530]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:16:08.189260496] [4526]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:16:08.189487941] [4530]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.462s
+user	0m0.808s
+sys	0m12.634s
+Reanudando tras 0 muestras
+[0:16:33.278830685] [4605]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:16:33.290216065] [4609]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:16:33.304434521] [4609]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:16:33.314604974] [4609]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:16:33.314672604] [4609]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:16:33.693056175] [4605]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:16:33.693297786] [4609]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.475s
+user	0m0.825s
+sys	0m12.614s
+Reanudando tras 0 muestras
+[0:16:58.802308456] [4694]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:16:58.812941557] [4698]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:16:58.827552643] [4698]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:16:58.834796945] [4698]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:16:58.834817316] [4698]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:16:59.229357301] [4694]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:16:59.229648727] [4698]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.476s
+user	0m0.792s
+sys	0m12.648s
+Reanudando tras 0 muestras
+[0:17:24.314712272] [4774]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:17:24.325480403] [4778]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:17:24.339456300] [4778]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:17:24.349292319] [4778]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:17:24.349322819] [4778]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:17:24.733425904] [4774]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:17:24.733651608] [4778]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.454s
+user	0m0.828s
+sys	0m12.611s
+Reanudando tras 0 muestras
+[0:17:49.799761211] [4853]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:17:49.810357526] [4857]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:17:49.825236460] [4857]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:17:49.832429566] [4857]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:17:49.832450010] [4857]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:17:50.205184833] [4853]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:17:50.205465852] [4857]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.436s
+user	0m0.836s
+sys	0m12.588s
+Reanudando tras 0 muestras
+[0:18:15.297133816] [4932]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:18:15.308299242] [4936]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:18:15.316698294] [4936]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:18:15.323765232] [4936]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:18:15.323786269] [4936]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:18:15.709555451] [4932]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:18:15.709744377] [4936]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.478s
+user	0m0.836s
+sys	0m12.599s
+Reanudando tras 0 muestras
+[0:18:40.804387991] [5012]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:18:40.816209436] [5016]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:18:40.824758895] [5016]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:18:40.831903833] [5016]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:18:40.831924610] [5016]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:18:41.213211143] [5012]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:18:41.213479847] [5016]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.471s
+user	0m0.782s
+sys	0m12.644s
+Reanudando tras 0 muestras
+[0:19:06.337381319] [5091]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:19:06.348956040] [5095]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:19:06.364163583] [5095]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:19:06.371369261] [5095]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:19:06.371393205] [5095]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:19:06.749710279] [5091]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:19:06.749930557] [5095]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.470s
+user	0m0.827s
+sys	0m12.627s
+Reanudando tras 0 muestras
+[0:19:31.842616213] [5171]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:19:31.853628822] [5175]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:19:31.867653250] [5175]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:19:31.875157169] [5175]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:19:31.875198947] [5175]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:19:32.253384366] [5171]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:19:32.253657459] [5175]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.472s
+user	0m0.852s
+sys	0m12.607s
+Reanudando tras 0 muestras
+[0:19:57.345639738] [5252]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:19:57.356905624] [5256]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:19:57.365501155] [5256]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:19:57.372559703] [5256]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:19:57.372579517] [5256]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:19:57.757233645] [5252]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:19:57.757464145] [5256]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.457s
+user	0m0.800s
+sys	0m12.624s
+Reanudando tras 0 muestras
+[0:20:22.849206549] [5333]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:20:22.860302213] [5337]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:20:22.874951178] [5337]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:20:22.882268336] [5337]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:20:22.882289947] [5337]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:20:23.265696645] [5333]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:20:23.265939775] [5337]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.477s
+user	0m0.851s
+sys	0m12.601s
+Reanudando tras 0 muestras
+[0:20:48.356419420] [5412]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:20:48.368394548] [5416]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:20:48.376906522] [5416]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:20:48.384292087] [5416]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:20:48.384312643] [5416]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:20:48.765367208] [5412]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:20:48.765656282] [5416]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.456s
+user	0m0.811s
+sys	0m12.622s
+Reanudando tras 0 muestras
+[0:21:13.849205229] [5492]  INFO Camera camera_manager.cpp:340 libcamera v0.8.0+rpt20261104
+[0:21:13.860749929] [5496]  INFO RPI pisp.cpp:725 libpisp version v1.8.0 04-11-2026 (13:34:35)
+[0:21:13.875436355] [5496]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/imx500.json
+[0:21:13.882712550] [5496]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a' for pipeline handler rpi/pisp
+[0:21:13.882733309] [5496]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a to CFE device /dev/media3 and ISP device /dev/media1 using PiSP variant BCM2712_D0
+Network Firmware Upload: 0.00bytes [00:00, ?bytes/s][0:21:14.269387069] [5492]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-XBGR8888/sRGB (1) 2028x1520-RGGB_PISP_COMP1/RAW
+[0:21:14.269619661] [5496]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected CFE format: 2028x1520-PC1R/RAW
+Network Firmware Upload:   0%|          | 0.00/6.40M [00:01<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:   0%|          | 0.00/6.40M [00:02<?, ?bytes/s]Network Firmware Upload:  16%|█▌        | 1.00M/6.40M [00:03<00:02, 2.09Mbytes/s]Network Firmware Upload:  31%|███▏      | 2.00M/6.40M [00:05<00:06, 756kbytes/s] Network Firmware Upload:  47%|████▋     | 3.00M/6.40M [00:06<00:04, 728kbytes/s]Network Firmware Upload:  63%|██████▎   | 4.00M/6.40M [00:08<00:03, 630kbytes/s]Network Firmware Upload:  78%|███████▊  | 5.00M/6.40M [00:10<00:02, 653kbytes/s]Network Firmware Upload:  94%|█████████▍| 6.00M/6.40M [00:12<00:00, 602kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 630kbytes/s]Network Firmware Upload: 100%|██████████| 6.40M/6.40M [00:12<00:00, 535kbytes/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 801, in __set_input_tensor
+    fcntl.ioctl(self.device_fd, VIDIOC_S_CTRL, ctrl)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 279, in <module>
+    main()
+    ~~~~^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 256, in main
+    evaluate(args, dataset, payloads, report)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 171, in evaluate
+    result = inject_and_wait(camera, picam, payload, len(dataset["labels"]), args.timeout, args.retries)
+  File "/home/jorge/tfm_facial_exp_imx500/efficientface_abaw8/sensor_pi/../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py", line 97, in inject_and_wait
+    set_input(descriptor)
+    ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/picamera2/devices/imx500/imx500.py", line 803, in __set_input_tensor
+    raise RuntimeError(f'IMX500: Unable to set input tensor fd: {err}') from err
+RuntimeError: IMX500: Unable to set input tensor fd: [Errno 11] Resource temporarily unavailable
+
+real	0m15.461s
+user	0m0.830s
+sys	0m12.607s

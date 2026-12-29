@@ -1,0 +1,18 @@
+{
+  "paquete": "paquetes/ddamfn_affectnet8_ptq_mse_s42",
+  "variante": "ptq_mse_s42",
+  "n_paquete": 2728,
+  "pc": {
+    "fp32": 0.2999533716608051,
+    "ptq_torch": 0.2916966446980355,
+    "ptq_onnx": 0.2944862083813439
+  },
+  "sensor": {
+    "resultado_sensor_01": {
+      "estado": "failed",
+      "n_con_salida": 0,
+      "n_sin_salida": 2728,
+      "model_sha256": "7895c8bc98f2af4a5d177c9b4e4516f9b0b4008ce8cf88256674f8f8e222b80f"
+    }
+  }
+}
