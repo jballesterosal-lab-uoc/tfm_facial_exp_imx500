@@ -1,8 +1,8 @@
 215544077e7847c044472976791dc7d960864a502f7fcbc12efd60477d477538  ../../tfm_facial_imx500/cuantizacion/comparar_sensor.py
-c53499b4a1d340014e8b2397ac93f9f08904dd58e633c4793ccce097670b9d69  ../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py
+5f25c71aded4336a0d164624405be8ef206f0ba7d74dcd223fd39ac6ddfee0e5  ../../tfm_facial_imx500/cuantizacion/evaluar_test_sensor.py
 8ea50adba4c71e18239566ebdd33a757ff951a1a4f988efd2903ec9ce0af3f1d  ../../tfm_facial_imx500/cuantizacion/metricas_ptq.py
 f5872bb2cce7605f573797b419b52bbd5fbe4081e64e7a562a3eddd6296b531c  ../../tfm_facial_imx500/cuantizacion/prueba_en_vivo.py
-a0366590da7f4c41cd5a3bd2188f4fa38afeb72e343c4d989ab6018088f2f442  ../pi_sensor.sh
+3b6584184b6ff03901e55e34a9bc0de2cf54b0bf20d746186d6fffb7c18975b6  ../pi_sensor.sh
 41732363ab974a39ff4e73b7825e68fc8df6b22c30e3b82bf48586d88183806c  ../resumir_sensor.py
 abe3d988d3917e08e5985f787f4470555dcfff66b1c987b304afb80414c3496f  modelos/ddamfn_affectnet8_ptq_mse_s42/etiquetas.txt
 c956b218443b3e6c52c8730b57764c295d96c6891d72c867cfc0e3fdc289ffdc  modelos/ddamfn_affectnet8_ptq_mse_s42/input_format.json
