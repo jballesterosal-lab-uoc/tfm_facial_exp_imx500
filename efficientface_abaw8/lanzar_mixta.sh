@@ -18,6 +18,11 @@
 #                                 # por prioridad). Las mixtas reutilizan la sensibilidad guardada: en MCT 2.5.1, planear
 #                                 # GPTQ solo afecta a la opción HMSE, que no se usa. Pasadas HORAS_MAX (48) desde el primer
 #                                 # lanzamiento, no empieza ninguna variante más
+#   bash lanzar_mixta.sh gptq_calibraciones [variantes…]   # repite variantes GPTQ mixtas de DDAMFN (por defecto,
+#                                 # mp_w50_gptq) con las calibraciones 43 y 44 (30/12/2026), para medir cuánto cambian con
+#                                 # la muestra de calibración. Cada calibración calcula su propia sensibilidad (unas 3 h,
+#                                 # guardada aparte); otra variante de la misma calibración la reutiliza. Sin conversor,
+#                                 # como en la fase 1. CALIBRACIONES="43" limita las calibraciones
 #   bash lanzar_mixta.sh gptq_pequenos   # mp_w75_gptq y mp_w375_gptq (6 y 3 bits) en EfficientFace y MobileNetV2 s42,
 #                                 # para completar la curva (8 y 4 bits son de la fase 2)
 #
@@ -52,10 +57,10 @@ vigilar_memoria() {
   done
 }
 
-variante_ok() {  # variante_ok <carpeta> <variante>: calibración 42 con "estado": "ok"
+variante_ok() {  # variante_ok <carpeta> <variante> [calibración, por defecto 42]: con "estado": "ok"
   python -c 'import json, sys
 try: sys.exit(json.load(open(sys.argv[1], encoding="utf-8")).get("estado") != "ok")
-except (OSError, ValueError): sys.exit(1)' "$1/$2_s42/info_cuantizacion.json"
+except (OSError, ValueError): sys.exit(1)' "$1/$2_s${3:-42}/info_cuantizacion.json"
 }
 
 lanzar() {  # lanzar <nombre> <carpeta FP32> <carpeta de salida> <argumentos…>
@@ -207,6 +212,40 @@ PY
     done
     if [ ${#fallos[@]} -gt 0 ]; then echo "Sin terminar: ${fallos[*]} (ver $run/ejecucion.log)" >&2; exit 1; fi
     ;;
+  gptq_calibraciones)
+    shift
+    libre
+    variantes=("$@")
+    if [ ${#variantes[@]} -eq 0 ]; then variantes=(mp_w50_gptq); fi
+    for v in "${variantes[@]}"; do
+      if ! [[ "$v" =~ ^mp_w[0-9]+_gptq$ ]]; then echo "$v no es una variante mixta con GPTQ" >&2; exit 1; fi
+    done
+    if [ "$MP_IMAGENES" != 64 ]; then echo "Esta fase usa la sensibilidad de 64 imágenes, como la calibración 42" >&2; exit 1; fi
+    if [ ! -s "$PRUEBA_GPTQ/lote_gptq.txt" ]; then echo "Falta la prueba: bash lanzar_mixta.sh prueba_gptq" >&2; exit 1; fi
+    lote=$(cat "$PRUEBA_GPTQ/lote_gptq.txt")
+    run="$DDAMFN/ptq/ddamfn_affectnet8_s42_e10"
+    read -r -a calibraciones <<< "${CALIBRACIONES:-43 44}"
+    fallos=()
+    for v in "${variantes[@]}"; do
+      for c in "${calibraciones[@]}"; do
+        if [ -e "$run/calibracion_${v}_s$c.ok" ]; then echo "$v, calibración $c: ya terminada, se omite"; continue; fi
+        # --semillas-calib va después de COMUNES: argparse se queda con el último valor
+        if lanzar "ddamfn_affectnet8_s42, calibración $c" "$DDAMFN/fp32_ddamfn_affectnet8_s42" "$run" \
+             --cache "$DDAMFN/ptq/cache_sensibilidad/ddamfn_affectnet8_s42_c${c}_img64.jsonl" --evaluaciones 1011 \
+             --semillas-calib "$c" --epoca-final "$DDAMFN/evaluacion_epoca_final" \
+             --lote-eval-cuantizado "$LOTE_EVAL_DDAMFN" --verificar-onnx 0 --convertir-cmd "" \
+             --gptq-sin-sla --gptq-lote "$lote" --variantes "$v" && variante_ok "$run" "$v" "$c"; then
+          touch "$run/calibracion_${v}_s$c.ok"
+        else
+          fallos+=("$v calibración $c")
+        fi
+      done
+    done
+    if [ ${#fallos[@]} -gt 0 ]; then
+      printf 'Sin terminar: %s\n' "${fallos[@]}" >&2
+      echo "Relanza el mismo comando: la sensibilidad calculada está guardada." >&2; exit 1
+    fi
+    ;;
   gptq_pequenos)
     libre
     SCRIPT=cuantizar_modelo.py
@@ -228,7 +267,7 @@ PY
     if [ ${#fallos[@]} -gt 0 ]; then printf 'Sin terminar: %s\n' "${fallos[@]}" >&2; exit 1; fi
     ;;
   estado)
-    python - "$CACHE_DDAMFN" <<'PY'
+    python - "${2:-$(ls -t "$DDAMFN"/ptq/cache_sensibilidad/*.jsonl 2>/dev/null | head -n 1)}" <<'PY'
 import json, sys
 from pathlib import Path
 f = Path(sys.argv[1])
@@ -247,6 +286,6 @@ print(f"{len(filas)} de unas 1.011 evaluaciones; última, {filas[-1]['t']}; {med
 PY
     exit 0
     ;;
-  *) echo "Uso: bash lanzar_mixta.sh prueba|ddamfn [variantes…]|prueba_gptq|gptq [variantes…]|gptq_pequenos|estado" >&2; exit 1 ;;
+  *) echo "Uso: bash lanzar_mixta.sh prueba|ddamfn [variantes…]|prueba_gptq|gptq [variantes…]|gptq_calibraciones [variantes…]|gptq_pequenos|estado" >&2; exit 1 ;;
 esac
 echo "Terminado: $fase"
