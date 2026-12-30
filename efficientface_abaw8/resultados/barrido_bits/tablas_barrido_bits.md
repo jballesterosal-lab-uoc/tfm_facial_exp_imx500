@@ -23,12 +23,12 @@
 
 ## Configuraciones desplegables en el IMX500
 
-Memoria total según el conversor 3.18.2 (sus MB son MiB) y porcentaje de 8.388.480 B.
+Memoria total según el conversor 3.18.2 (sus MB son MiB) y porcentaje de uso que indica su informe.
 
 | Modelo | Variante | Bits medios reales | F1 macro (prueba) | F1 macro (validación) | Memoria (MiB) | % |
 |---|---|---|---|---|---|---|
 | MobileNetV2 | ptq_mse | 8,00 | 0,2137 | 0,2313 | 3,11 | 39 |
-| MobileNetV2 | ptq_w4 | 4,00 | 0,2049 | 0,2377 | 2,03 | 25 |
+| MobileNetV2 | ptq_w4 | 4,00 | 0,2049 | 0,2377 | 2,03 | 26 |
 | MobileNetV2 | ptq_w2 | 2,00 | 0,0568 | 0,0535 | 1,49 | 19 |
 | MobileNetV2 | mp_w875 | 6,98 | 0,2133 | 0,2345 | 2,84 | 36 |
 | MobileNetV2 | mp_w75 | 5,86 | 0,2076 | 0,2304 | 2,55 | 32 |
@@ -39,27 +39,27 @@ Memoria total según el conversor 3.18.2 (sus MB son MiB) y porcentaje de 8.388.
 | MobileNetV2 | mp_w75_gptq | 5,86 | 0,2000 | 0,2299 | 2,55 | 32 |
 | MobileNetV2 | mp_w50_gptq | 3,99 | 0,2130 | 0,2346 | 2,04 | 26 |
 | MobileNetV2 | mp_w375_gptq | 3,00 | 0,1876 | 0,2102 | 1,76 | 22 |
-| EfficientFace | ptq_mse | 8,00 | 0,2198 | 0,1749 | 1,87 | 23 |
+| EfficientFace | ptq_mse | 8,00 | 0,2198 | 0,1749 | 1,87 | 24 |
 | EfficientFace | ptq_w4 | 4,00 | 0,0751 | 0,0663 | 1,16 | 15 |
-| EfficientFace | ptq_w2 | 2,00 | 0,0278 | 0,0344 | 0,81 | 10 |
+| EfficientFace | ptq_w2 | 2,00 | 0,0278 | 0,0344 | 0,81 | 11 |
 | EfficientFace | mp_w875 | 6,49 | 0,2198 | 0,1745 | 1,64 | 21 |
-| EfficientFace | mp_w75 | 5,98 | 0,2244 | 0,1760 | 1,54 | 19 |
+| EfficientFace | mp_w75 | 5,98 | 0,2244 | 0,1760 | 1,54 | 20 |
 | EfficientFace | mp_w625 | 5,00 | 0,2109 | 0,1705 | 1,35 | 17 |
 | EfficientFace | mp_w50 | 4,00 | 0,1946 | 0,1691 | 1,19 | 15 |
-| EfficientFace | mp_w375 | 3,00 | 0,1368 | 0,1495 | 1,00 | 12 |
-| EfficientFace | gptq | 8,00 | 0,2313 | 0,1819 | 1,87 | 23 |
-| EfficientFace | mp_w75_gptq | 5,98 | 0,2278 | 0,1787 | 1,54 | 19 |
+| EfficientFace | mp_w375 | 3,00 | 0,1368 | 0,1495 | 1,00 | 13 |
+| EfficientFace | gptq | 8,00 | 0,2313 | 0,1819 | 1,87 | 24 |
+| EfficientFace | mp_w75_gptq | 5,98 | 0,2278 | 0,1787 | 1,54 | 20 |
 | EfficientFace | mp_w50_gptq | 4,00 | 0,2294 | 0,1775 | 1,19 | 15 |
-| EfficientFace | mp_w375_gptq | 3,00 | 0,2021 | 0,1599 | 1,00 | 12 |
-| DDAMFN (AffectNet-8) | ptq_mse | 8,00 | 0,3146 | 0,3951 | 7,15 | 89 |
+| EfficientFace | mp_w375_gptq | 3,00 | 0,2021 | 0,1599 | 1,00 | 13 |
+| DDAMFN (AffectNet-8) | ptq_mse | 8,00 | 0,3146 | 0,3951 | 7,15 | 90 |
 | DDAMFN (AffectNet-8) | ptq_w4 | 4,00 | 0,2580 | 0,3679 | 4,80 | 60 |
 | DDAMFN (AffectNet-8) | ptq_w2 | 2,00 | 0,0570 | 0,0535 | 3,65 | 46 |
-| DDAMFN (AffectNet-8) | mp_w875 | 7,00 | 0,3082 | 0,3950 | 6,57 | 82 |
+| DDAMFN (AffectNet-8) | mp_w875 | 7,00 | 0,3082 | 0,3950 | 6,57 | 83 |
 | DDAMFN (AffectNet-8) | mp_w75 | 6,00 | 0,3081 | 0,3835 | 5,97 | 75 |
 | DDAMFN (AffectNet-8) | mp_w625 | 5,00 | 0,2957 | 0,3755 | 5,48 | 69 |
 | DDAMFN (AffectNet-8) | mp_w50 | 4,00 | 0,2720 | 0,3431 | 4,93 | 62 |
 | DDAMFN (AffectNet-8) | mp_w375 | 3,00 | 0,1134 | 0,1113 | 4,37 | 55 |
-| DDAMFN (AffectNet-8) | gptq | 8,00 | 0,3150 | 0,3948 | 7,15 | 89 |
+| DDAMFN (AffectNet-8) | gptq | 8,00 | 0,3150 | 0,3948 | 7,15 | 90 |
 | DDAMFN (AffectNet-8) | mp_w75_gptq | 6,00 | 0,3059 | 0,3885 | 5,97 | 75 |
 | DDAMFN (AffectNet-8) | mp_w50_gptq | 4,00 | 0,3284 | 0,3979 | 4,93 | 62 |
 | DDAMFN (AffectNet-8) | mp_w375_gptq | 3,00 | 0,3248 | 0,3821 | 4,37 | 55 |

@@ -70,6 +70,14 @@ def memoria_mib(carpeta):
     return float(valor) / (1024 if unidad == "KB" else 1)
 
 
+def uso_pct(carpeta):
+    """Porcentaje entero de memoria que indica el informe del conversor (redondea hacia arriba)."""
+    informes = list((carpeta / "conversor").glob("*MemoryReport.json"))
+    if not informes:
+        return None
+    return int(json.loads(informes[0].read_text(encoding="utf-8"))["Memory Report"]["Memory Utilization"].rstrip("%"))
+
+
 def leer():
     filas = []
     for modelo, run in MODELOS:
@@ -89,7 +97,7 @@ def leer():
                 "exactitud_test": t["exactitud"], "concordancia_fp32_test": t["concordancia_fp32"],
                 "f1_fp32_val": res["val"]["f1_fp32"], "f1_val": val["f1"], "delta_val": val["delta_fp32"],
                 "ic_inf_val": val["ic95_delta_fp32"][0], "ic_sup_val": val["ic95_delta_fp32"][1],
-                "memoria_mib": memoria_mib(run / f"{v}_s42")})
+                "memoria_mib": memoria_mib(run / f"{v}_s42"), "uso_pct": uso_pct(run / f"{v}_s42")})
     orden = {c: i for i, c in enumerate(CURVAS)}
     return sorted(filas, key=lambda f: ([m for m, _ in MODELOS].index(f["modelo"]), orden[f["curva"]], -f["bits_pedidos"]))
 
@@ -216,20 +224,19 @@ def tablas(filas, salida):
     tex += ["\\bottomrule", "\\end{tabular}", "\\end{table}", ""]
 
     md += ["", "## Configuraciones desplegables en el IMX500", "",
-           "Memoria total según el conversor 3.18.2 (sus MB son MiB) y porcentaje de 8.388.480 B.", "",
+           "Memoria total según el conversor 3.18.2 (sus MB son MiB) y porcentaje de uso que indica su informe.", "",
            "| Modelo | Variante | Bits medios reales | F1 macro (prueba) | F1 macro (validación) | Memoria (MiB) | % |",
            "|---|---|---|---|---|---|---|"]
     tex += ["\\begin{table}[htbp]", "\\centering", "\\footnotesize",
             "\\caption{\\bia{Configuraciones que el conversor admite para el IMX500: bits medios reales por peso, F1 macro "
-            "(semilla 42) y memoria total}}", "\\label{t:barrido-memoria}", "\\begin{tabular}{@{}llrrrrr@{}}", "\\toprule",
+            "(semilla 42), memoria total y porcentaje de uso según el informe del conversor}}", "\\label{t:barrido-memoria}", "\\begin{tabular}{@{}llrrrrr@{}}", "\\toprule",
             "\\textbf{Modelo} & \\textbf{Variante} & \\textbf{Bits} & \\textbf{F1 prueba} & \\textbf{F1 validación} & "
             "\\textbf{MiB} & \\textbf{\\%}\\\\", "\\midrule"]
     for i, m in enumerate(nombres):
         if i:
             tex.append("\\addlinespace")
         for j, f in enumerate(f for f in filas if f["modelo"] == m and f["memoria_mib"] is not None):
-            pct = 100 * f["memoria_mib"] * 2**20 / LIMITE_B
-            datos = [num(f["bits_reales"], 2), num(f["f1_test"]), num(f["f1_val"]), num(f["memoria_mib"], 2), num(pct, 0)]
+            datos = [num(f["bits_reales"], 2), num(f["f1_test"]), num(f["f1_val"]), num(f["memoria_mib"], 2), str(f["uso_pct"])]
             md.append(f"| {m} | {f['variante']} | " + " | ".join(datos) + " |")
             tex.append(f"{m if j == 0 else ''} & \\texttt{{{f['variante'].replace('_', chr(92) + '_')}}} & " + " & ".join(datos) + "\\\\")
     tex += ["\\bottomrule", "\\end{tabular}", "\\end{table}"]
