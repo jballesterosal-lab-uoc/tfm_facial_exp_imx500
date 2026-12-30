@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import gc
 import hashlib
 import importlib.metadata as md
 import json
@@ -108,6 +109,20 @@ def sha256(ruta: Path) -> str:
 
 def guardar_json(ruta: Path, obj) -> None:
     ruta.write_text(json.dumps(obj, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+
+
+def liberar_memoria() -> None:
+    """Recoge ya la memoria que MCT deja sin usar. No cambia ningún cálculo.
+
+    En mp_w75_gptq de DDAMFN (29 y 30/12/2026) seguían ocupados unos 21 GB entre RAM y swap al empezar la evaluación, y
+    el sistema mató el proceso las dos veces; en las demás variantes bajaban a 9-15 GB en ese punto (memoria_*.log).
+    Causa probable, sin comprobar: objetos con referencias circulares, que Python solo libera cuando pasa su recolector
+    completo, algo que depende de cuántos objetos se hayan creado.
+    """
+    import torch
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
 
 
 def fijar_semillas(semilla: int) -> None:
@@ -626,6 +641,7 @@ def main() -> None:
                 if torch.cuda.is_available():
                     registro["gpu_pico_mib_cuantizacion"] = round(torch.cuda.max_memory_allocated() / 2**20)
                 registro["bits"] = resumen_bits(qmodelo)
+                liberar_memoria()
 
                 ruta_onnx = carpeta / "modelo.onnx"
                 hay_onnx = True
@@ -641,6 +657,7 @@ def main() -> None:
                     registro["onnx_error"] = f"{type(e).__name__}: {e}"
                     print(f"AVISO en {clave}: sin ONNX ({registro['onnx_error'][:200]})", flush=True)
 
+                liberar_memoria()   # la exportación también deja objetos grandes
                 lote_q = args.lote_eval_cuantizado or args.lote_eval
                 registro["lote_eval_cuantizado"] = lote_q
                 for nombre, fot in (("val", fot_val), ("test", fot_test)):

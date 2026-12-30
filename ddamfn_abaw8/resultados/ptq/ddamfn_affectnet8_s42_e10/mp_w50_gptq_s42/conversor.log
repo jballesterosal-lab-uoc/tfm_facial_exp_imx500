@@ -1,0 +1,26 @@
+2026-12-29 16:45:19,958 INFO : Running version 3.18.2 [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/uni/common/logger.py:179]
+2026-12-29 16:45:19,958 INFO : Converting ../ddamfn_abaw8/resultados/ptq/ddamfn_affectnet8_s42_e10/mp_w50_gptq_s42/modelo.onnx [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/uni/common/logger.py:179]
+2026-12-29 16:45:39,372 INFO : Wrote outputs to /tmp/tmp_jfczuua/modelo.uni-pytorch.um.pb [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/uni/common/logger.py:179]
+2026-12-29 16:45:39,382 INFO : Converted successfully [/home/jorgeba/venvs/imx/lib/python3.12/site-packages/uni/common/logger.py:179]
+2026-12-29 16:45:40.654 INFO : CODE: [START] Starting SDSPconv
+2026-12-29 16:47:34.288 INFO : ConvFe conversion finished successfully
+2026-12-29 16:47:38.522 INFO : CBE component - DspConvParser has started conversion.
+2026-12-29 16:47:39.116 INFO : Dsp-Dnn-Parser finished successfully !
+2026-12-29 16:47:51.759 INFO : LogicModel generated successfully ! 
+2026-12-29 16:47:51.763 INFO : DspConvParser runs: 13269 [msec]
+2026-12-29 16:47:51.763 INFO : CBE component - DspConvParser finished conversion.
+2026-12-29 16:47:59.888 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /features_0_conv_bn/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 23 , ML = 1.52587890625E-5 , max(Abs(val)) = 4.410743713378906E-6
+2026-12-29 16:47:59.897 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /features_1_conv_bn/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 23 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.9073486328125E-6
+2026-12-29 16:47:59.923 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /features_2_conv_dw_mixed_depthwise_conv_0/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 28 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7
+2026-12-29 16:47:59.950 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /features_3_model_0_conv_dw_mixed_depthwise_conv_0/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 13 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7
+2026-12-29 16:47:59.972 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /features_3_model_1_conv_dw_mixed_depthwise_conv_0/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 94 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7
+2026-12-29 16:47:59.992 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /features_3_model_2_conv_dw_mixed_depthwise_conv_0/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 13 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.1920928955078125E-7
+2026-12-29 16:48:00.035 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /features_3_model_4_conv_dw_mixed_depthwise_conv_0/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 7 , ML = 1.52587890625E-5 , max(Abs(val)) = 2.384185791015625E-7
+2026-12-29 16:48:00.193 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /features_5_model_0_conv_dw_mixed_depthwise_conv_0/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 104 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.9073486328125E-6
+2026-12-29 16:48:00.247 WARN : CODE: [CBE] [ConvQReluQValidation:265] Id = /features_5_model_1_conv_dw_mixed_depthwise_conv_0/layer/Conv: Detect convolution coefficients tensor with suboptimal dynamic range values. ChannelOut = 65 , ML = 1.52587890625E-5 , max(Abs(val)) = 1.9073486328125E-6
+2026-12-29 16:50:09.003 INFO : Converter Backend successfully completed!
+2026-12-29 16:50:09.003 INFO : Conversion time is 2 Minutes and 16.97 Seconds
+2026-12-29 16:50:14.511 INFO : packer zip successfully generated under /mnt/e/Estudios/Master UOC/TFM/ddamfn_abaw8/resultados/ptq/ddamfn_affectnet8_s42_e10/mp_w50_gptq_s42/conversor/packerOut.zip
+2026-12-29 16:50:22.235 INFO : CODE: [OUTPUT] Output is in /mnt/e/Estudios/Master UOC/TFM/efficientface_abaw8/../ddamfn_abaw8/resultados/ptq/ddamfn_affectnet8_s42_e10/mp_w50_gptq_s42/conversor
+
+--- stderr ---

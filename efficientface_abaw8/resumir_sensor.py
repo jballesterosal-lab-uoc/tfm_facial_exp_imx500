@@ -11,6 +11,10 @@ en ptq_torch sobre el subconjunto. Solo se calculan los contrastes A, B y C del 
 cuyos dos modelos estén analizados (D usa DDAMFN desde cero, que no va al sensor). Un modelo sin análisis se omite.
 Con DDAMFN cambian los bytes, no los fotogramas: su entrada es de 112 × 112.
 Es una sola semilla de entrenamiento por modelo: la comparación con 5 semillas es la del PC.
+Si un modelo tiene más de una variante analizada (30/12/2026: DDAMFN con mp_w50_gptq_s42, además de ptq_mse_s42), cada una
+ocupa una columna y se añade su diferencia con la principal en el sensor y en ptq_torch. Los contrastes A, B y C usan
+siempre la principal (--variante). De las capturas en vivo se leen también dsp_ms y las hechas a otros FPS
+(resultados/vivo_<N>fps).
 
 Uso (pi_sensor.sh analizar lo lanza así desde sensor_pi/, en la Pi o en el PC; solo necesita numpy):
     PYTHONPATH=../../tfm_facial_imx500/cuantizacion python3 ../resumir_sensor.py --sensor-pi . \
@@ -51,18 +55,34 @@ def rango(valores, d=2):
     return num(min(valores), d) if min(valores) == max(valores) else f"{num(min(valores), d)}–{num(max(valores), d)}"
 
 
-def buscar(sp: Path, clave: str, variante: str):
-    """Variante analizada del modelo: la pedida o, si no está, la única que haya (p. ej., DDAMFN con mp_w75_s42)."""
+def analizadas(sp: Path, clave: str) -> list:
+    """Variantes del modelo con comparacion_sensor.json."""
     otras = []
     for f in sorted((sp / "analisis").glob(f"{clave}_*_comparacion_sensor.json")):
         v = re.fullmatch(clave + r"_((?:ptq|mp|gptq)(?:_\w+)?_s\d+)_comparacion_sensor\.json", f.name)
         if v:
             otras.append(v.group(1))
+    return otras
+
+
+def buscar(sp: Path, clave: str, variante: str):
+    """Variante principal del modelo: la pedida o, si no está, la única que haya (p. ej., DDAMFN con mp_w75_s42)."""
+    otras = analizadas(sp, clave)
     if variante in otras or not otras:
         return variante if otras else None
     if len(otras) > 1:
         raise SystemExit(f"{clave}: hay varias variantes analizadas ({', '.join(otras)}) y ninguna es {variante}")
     return otras[0]
+
+
+def en_vivo(sp: Path, carpeta: str, nombre: str) -> list:
+    """Resumen de cada captura, con la mediana de dsp_ms (prueba_en_vivo.py la guarda solo por salida)."""
+    capturas = []
+    for f in sorted((sp / "resultados" / carpeta).glob(f"{nombre}_escena_*.json")):
+        d = leer(f)
+        dsp = [r["dsp_ms"] for r in d.get("registros", []) if r.get("dsp_ms") is not None]
+        capturas.append(d["resumen"] | {"dsp_ms_mediana": float(np.median(dsp)) if dsp else None})
+    return capturas
 
 
 def ic(b):
@@ -79,14 +99,19 @@ def main():
     sp = args.sensor_pi
 
     resumen = {"variante": args.variante, "modelos": {}, "entre_modelos": None}
-    datos, titulos = {}, {}
+    datos, titulos, adicionales = {}, {}, []
+    columnas = []   # (clave, título, variante, es la principal)
     for clave, titulo in MODELOS:
-        variante = buscar(sp, clave, args.variante)
-        if variante is None:
+        principal = buscar(sp, clave, args.variante)
+        if principal is None:
             continue
-        if variante != args.variante:
-            titulo += f", {variante}"
-        titulos[clave] = titulo
+        for v in [principal] + [v for v in analizadas(sp, clave) if v != principal]:
+            columnas.append((clave, titulo if v == args.variante else f"{titulo}, {v}", v, v == principal))
+    for clave, titulo, variante, es_principal in columnas:
+        if es_principal:
+            titulos[clave] = titulo
+        else:
+            adicionales.append((titulos[clave], titulo))
         nombre = f"{clave}_{variante}"
         comp = leer(sp / "analisis" / f"{nombre}_comparacion_sensor.json")
         paquete = leer(sp / "paquetes" / nombre / "test.json")
@@ -95,8 +120,12 @@ def main():
         if not completas:
             raise SystemExit(f"{nombre}: ninguna ejecución completa del sensor")
         s = comp["sensor"][completas[0]]
-        vivo = [leer(f)["resumen"] for f in sorted((sp / "resultados" / "vivo").glob(f"{nombre}_escena_*.json"))]
-        vivo30 = [leer(f)["resumen"] for f in sorted((sp / "resultados" / "vivo_30fps").glob(f"{nombre}_escena_*.json"))]
+        vivo, vivo30 = en_vivo(sp, "vivo", nombre), en_vivo(sp, "vivo_30fps", nombre)
+        otros = {}   # FPS pedido -> capturas, para las carpetas vivo_<N>fps distintas de 30
+        for d in sorted((sp / "resultados").glob("vivo_*fps")):
+            n = d.name.removeprefix("vivo_").removesuffix("fps")
+            if n != "30" and (capturas := en_vivo(sp, d.name, nombre)):
+                otros[n] = capturas
         resumen["modelos"][titulo] = {
             "variante": variante, "entrada_chw": paquete["input_shape_chw"],
             "ejecucion_principal": completas[0], "ejecuciones_completas": completas,
@@ -112,10 +141,13 @@ def main():
             "vivo": {"ejecuciones": len(vivo), "fps_pedido": sorted({v.get("fps_pedido") for v in vivo}),
                      "dnn_ms_mediana": [v.get("dnn_ms_mediana") for v in vivo],
                      "dnn_ms_p95": [v.get("dnn_ms_p95") for v in vivo],
+                     "dsp_ms_mediana": [v.get("dsp_ms_mediana") for v in vivo],
                      "salidas_por_segundo": [v.get("salidas_por_segundo") for v in vivo],
                      "sha256_modelo": sorted({v.get("sha256_modelo") for v in vivo})},
             "vivo_30fps": {"ejecuciones": len(vivo30),
                            "salidas_por_segundo": [v.get("salidas_por_segundo") for v in vivo30]},
+            "vivo_otros_fps": {n: {"ejecuciones": len(c), "salidas_por_segundo": [v.get("salidas_por_segundo") for v in c]}
+                               for n, c in otros.items()},
             "memoria_conversor": origen["memoria"], "network_rpk_sha256": s.get("model_sha256"),
             "f1_test_completo_pc": origen.get("f1_test_completo_pc"),
         }
@@ -145,7 +177,17 @@ def main():
             **{fuente: bootstrap_delta_f1(da["y"], da[fuente], db[fuente], da["grupo"], da["k"], args.n_boot)
                for fuente in ("sensor", "fp32", "ptq_torch")},
         }
-    titulos = list(titulos.values())
+    resumen["entre_variantes"] = {}
+    for base, otra in adicionales:
+        da, db = datos[base], datos[otra]
+        if da["ids"] != db["ids"] or not np.array_equal(da["y"], db["y"]) or not np.array_equal(da["fp32"], db["fp32"]):
+            raise SystemExit(f"{base} y {otra} no tienen los mismos fotogramas o el mismo FP32: no se pueden comparar")
+        resumen["entre_variantes"][otra] = {
+            "diferencia": f"{otra} − {base}",
+            **{fuente: bootstrap_delta_f1(da["y"], da[fuente], db[fuente], da["grupo"], da["k"], args.n_boot)
+               for fuente in ("sensor", "ptq_torch")},
+        }
+    titulos = [t for _, t, _, _ in columnas]
 
     md = [f"# {args.variante} en el IMX500: resumen", "",
           "Subconjunto fijo del test (mismos fotogramas para todos los modelos; mismos bytes para los que tienen la "
@@ -168,8 +210,11 @@ def main():
         ("dnn_ms en la inyección: mediana / p95",
          lambda r: f"{num(r['dnn_ms_inyeccion']['mediana'], 2)} / {num(r['dnn_ms_inyeccion']['p95'], 2)}"),
         ("En vivo: dnn_ms mediana (rango entre ejecuciones)", lambda r: rango(r["vivo"]["dnn_ms_mediana"])),
+        ("En vivo: dsp_ms mediana (rango entre ejecuciones)", lambda r: rango(r["vivo"]["dsp_ms_mediana"])),
         ("En vivo: salidas por segundo (rango)", lambda r: rango(r["vivo"]["salidas_por_segundo"])),
         ("En vivo a 30 fps: salidas por segundo (rango)", lambda r: rango(r["vivo_30fps"]["salidas_por_segundo"])),
+        ("En vivo a otros fps pedidos: salidas por segundo (rango)",
+         lambda r: "; ".join(f"{n}: {rango(v['salidas_por_segundo'])}" for n, v in r["vivo_otros_fps"].items()) or "—"),
         ("Ejecuciones en vivo / FrameRate pedido",
          lambda r: f"{r['vivo']['ejecuciones']} / {', '.join(str(f) for f in r['vivo']['fps_pedido']) or '—'}"),
         ("Memoria según el conversor", lambda r: f"{r['memoria_conversor'].get('Memory Usage')} de "
@@ -181,6 +226,9 @@ def main():
     for contraste, e in resumen["entre_modelos"].items():
         md += ["", f"Contraste {contraste}, diferencia entre modelos ({e['diferencia']}, una semilla de entrenamiento): "
                    f"sensor {ic(e['sensor'])}; FP32 en el subconjunto {ic(e['fp32'])}; ptq_torch {ic(e['ptq_torch'])}."]
+    for e in resumen["entre_variantes"].values():
+        md += ["", f"Diferencia entre variantes del mismo modelo ({e['diferencia']}): sensor {ic(e['sensor'])}; "
+                   f"ptq_torch {ic(e['ptq_torch'])}."]
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.with_suffix(".json").write_text(json.dumps(resumen, indent=2, ensure_ascii=False) + "\n",
                                                 encoding="utf-8")

@@ -27,6 +27,13 @@
 # ptq_torch y ptq_onnx. Todos los modelos comparten fotogramas, y los que tienen la misma resolución de entrada,
 # también bytes (160 × 160 en MobileNetV2 y EfficientFace; 112 × 112 en DDAMFN); preparar lo comprueba.
 #
+# Segunda variante de DDAMFN en el sensor (decisión del 29/12/2026, antes de inyectarla): VARIANTE=mp_w50_gptq_s42, precisión
+# mixta de 4 bits de media con GPTQ. Se eligió por tener el mayor F1 macro en la validación propia entre las variantes
+# desplegables de DDAMFN (AffectNet-8) s42, no por el test. La principal sigue siendo ptq_mse_s42.
+#   VARIANTE=mp_w50_gptq_s42 bash pc_sensor.sh preparar ddamfn_affectnet8     # unas 2 h; no a la vez que la PTQ
+#   VARIANTE=mp_w50_gptq_s42 bash pc_sensor.sh empaquetar ddamfn_affectnet8   # .tar solo con esa variante
+# En la Pi, SOLO=mp_w50_gptq limita las órdenes a esa variante (SOLO=ddamfn cogería las dos).
+#
 # DDAMFN (AffectNet-8): VARIANTE=mp_w75_s42 si ptq_mse no cabe en la cámara. Su referencia ONNX tarda unos 3,3 s por
 # fotograma de uno en uno (unas 2,5 h); se intenta en lotes de LOTE_ONNX_DDAMFN (32), que solo se usan si dan
 # exactamente lo mismo. No lo prepares mientras corre la PTQ: la RAM va al límite y la PTQ reescribe pred_test.npz.
@@ -39,6 +46,7 @@ particiones="${particiones:-../tfm_facial_imx500/datos_abaw_v2/particiones.json}
 expr="${expr:-../datasets/ABAW_8th/8th_ABAW_Annotations/8th_ABAW_Annotations/EXPR_Recognition_Challenge}"
 recortes="${recortes:-$HOME/datasets/abaw8_alineados}"
 export TORCH_HOME="${TORCH_HOME:-/tmp/tfm-abaw8-torch}"
+VARIANTE_PEDIDA=${VARIANTE:-}      # vacía si no se indica: empaquetar incluye entonces todas las variantes
 VARIANTE=${VARIANTE:-ptq_mse_s42}
 DESTINO=sensor_pi
 TAR=${TAR:-}
@@ -325,8 +333,8 @@ empaquetar() {
     comprobar_nombres "$@"
     filtro=$(printf '|%s' "$@")
     # modelos/<modelo>_<variante>/… y paquetes/<modelo>_<variante>/…; la variante empieza por ptq, mp o gptq
-    filtro="^(modelos|paquetes)/(${filtro:1})_(ptq|mp|gptq)[^/]*/"
-    TAR=${TAR:-sensor_pi_tensores_$(IFS=_; echo "$*").tar}
+    filtro="^(modelos|paquetes)/(${filtro:1})_${VARIANTE_PEDIDA:-(ptq|mp|gptq)[^/]*}/"
+    TAR=${TAR:-sensor_pi_tensores_$(IFS=_; echo "$*")${VARIANTE_PEDIDA:+_$VARIANTE_PEDIDA}.tar}
   fi
   TAR=${TAR:-sensor_pi_tensores.tar}
   local lista
